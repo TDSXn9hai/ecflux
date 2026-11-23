@@ -83,6 +83,24 @@ def test_ops():
         with torch.no_grad():
             out2 = fm_forward(m2, fb)
     check(torch.allclose(out, out2, atol=1e-6), "save/load pruned transformer roundtrip")
+    # 4) 块合并：参数取平均，保存 / 加载后数值一致；形状不一致时拒绝合并
+    m_merge = copy.deepcopy(m)
+    avg = torch.stack([m.single_transformer_blocks[i].attn.to_out.weight for i in (4, 5, 6)]).mean(0)
+    prune_ops.merge_single_blocks(m_merge, [4, 5, 6])
+    check(len(m_merge.single_transformer_blocks) == 18 and m_merge.ecflux_block_map["single"][4] == 4
+          and torch.allclose(m_merge.single_transformer_blocks[4].attn.to_out.weight, avg), "single block merging")
+    with torch.no_grad():
+        out = fm_forward(m_merge, fb)
+    with tempfile.TemporaryDirectory() as d:
+        prune_ops.save_pruned_transformer(m_merge, d)
+        with torch.no_grad():
+            out2 = fm_forward(load_transformer(d, dtype=torch.float32), fb)
+    check(torch.allclose(out, out2, atol=1e-6), "merged transformer save/load roundtrip")
+    try:
+        prune_ops.merge_single_blocks(copy.deepcopy(m_cut), [2, 3, 4])  # m_cut 的 single 3 已剪枝
+        check(False, "merging blocks of different shapes raises")
+    except ValueError:
+        check(True, "merging blocks of different shapes raises")
 
 
 # ----------------------------------------------------------------------------- 2. 多粒度剪枝 + APRA
@@ -123,7 +141,9 @@ def test_prune():
                        "fixed(no APRA)": {"apra": {"enabled": False}},
                        "uniform+magnitude": {"apra": {"uniform_rate": 0.2},
                                              "prune": {"head_metric": "magnitude", "neuron_metric": "magnitude"}},
-                       "no-modality+block-before": {"prune": {"modality_aware": False}, "block": {"stage": "before"}}}.items():
+                       "no-modality+block-before": {"prune": {"modality_aware": False}, "block": {"stage": "before"}},
+                       "merge+no-block": {"prune": {"prune_blocks": False}, "block": {"merge": [5, 6, 7]}},
+                       "remove-first+no-block": {"prune": {"prune_blocks": False}, "block": {"remove_first": [6, 7]}}}.items():
         mm = tiny_student()
         n0 = count_params(mm)
         ev = build_evaluator("velocity_mse", ref_model=tiny_student(), batches=fm_batches(1, seed=4), device=DEV)

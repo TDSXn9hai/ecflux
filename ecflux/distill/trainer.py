@@ -148,9 +148,50 @@ class Distiller:
         self.s_rec.__exit__(None, None, None)
 
 
+def _dist():
+    """torchrun 多卡数据并行时返回 (dist, rank, world)；单卡返回 (None, 0, 1)。"""
+    import torch.distributed as dist
+
+    if dist.is_available() and dist.is_initialized():
+        return dist, dist.get_rank(), dist.get_world_size()
+    return None, 0, 1
+
+
+def _all_reduce_grads(dist, params, bucket_bytes=256 * 1024**2):
+    """梯度求和（各卡已按全局 micro-batch 数归一化）。按桶拼接，减少 NCCL 调用次数。
+    没有梯度的参数（如 ramp 之前的隐藏层投影）跳过：各卡的损失权重只取决于 step，计算图相同，跳过的集合一致。"""
+    from torch._utils import _flatten_dense_tensors, _unflatten_dense_tensors
+
+    buckets, cur, size = [], [], 0
+    for p in params:
+        if p.grad is None:
+            continue
+        cur.append(p.grad)
+        size += p.grad.numel() * p.grad.element_size()
+        if size >= bucket_bytes:
+            buckets.append(cur)
+            cur, size = [], 0
+    if cur:
+        buckets.append(cur)
+    for grads in buckets:
+        by_dtype = {}
+        for gr in grads:
+            by_dtype.setdefault(gr.dtype, []).append(gr)
+        for gs in by_dtype.values():
+            flat = _flatten_dense_tensors(gs)
+            dist.all_reduce(flat)
+            for gr, synced in zip(gs, _unflatten_dense_tensors(flat, gs)):
+                gr.copy_(synced)
+
+
 def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=None):
-    """encoder 非空时（data.mode=online），dataset 输出原始图文，每个 micro-batch 先在线编码再蒸馏。"""
+    """encoder 非空时（data.mode=online），dataset 输出原始图文，每个 micro-batch 先在线编码再蒸馏。
+
+    torchrun 多卡时为数据并行：全局 batch 的 micro-batch 均分到各卡（不能整除时前几张卡多 1 个），
+    损失按全局 micro-batch 数归一化后梯度求和，各卡优化器状态保持一致。
+    out_dir/resume/ 每 save_every 步覆盖保存一次（权重 + 投影 + 优化器 + 调度器），重启时自动续训。"""
     tcfg = cfg["train"]
+    dist, rank, world = _dist()
     student.to(device).train()
     student.requires_grad_(True)
     if teacher is not None:
@@ -163,19 +204,28 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
     steps = int(tcfg.get("max_steps", 10000))
     sched = build_scheduler(opt, steps, int(tcfg.get("warmup_steps", 200)))
     micro = int(tcfg.get("micro_batch_size", 1))
-    accum = max(1, int(tcfg.get("global_batch_size", 64)) // micro)
+    n_micro = max(1, int(tcfg.get("global_batch_size", 64)) // micro)
+    accum = n_micro // world + (1 if rank < n_micro % world else 0)
+    start = load_resume(student, distiller, opt, sched, out_dir, device)
+    seed = int(cfg.get("seed", 0))
+    # 单卡沿用原来的全局 RNG 打乱；多卡 / 续训时各卡用不同种子，避免数据顺序重复
+    lg = torch.Generator().manual_seed(seed + 1000 * rank + start) if world > 1 or start else None
     loader = DataLoader(dataset, batch_size=micro, shuffle=True, num_workers=int(tcfg.get("num_workers", 2)),
-                        collate_fn=collate_any, drop_last=True)
+                        collate_fn=collate_any, drop_last=True, generator=lg)
     it = infinite(loader)
-    tracker = Tracker(cfg.get("wandb"), cfg)
-    g = torch.Generator().manual_seed(int(cfg.get("seed", 0)))
+    tracker = Tracker(cfg.get("wandb"), cfg) if rank == 0 else None
+    g = torch.Generator().manual_seed(seed + 1000 * rank + start)
     mp = tcfg.get("mixed_precision", "bf16")
     use_amp = device.type == "cuda" and mp != "no"
     amp_dtype = torch.float16 if mp == "fp16" else torch.bfloat16
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp and mp == "fp16")
-    logger.info(f"student params={count_params(student) / 1e6:.1f}M, accum={accum}, steps={steps}")
+    if use_amp and mp == "fp16" and world > 1:
+        raise ValueError("多卡蒸馏只支持 bf16 / no（fp16 的 GradScaler 需要跨卡同步 inf 检查）")
+    logger.info(f"rank {rank}/{world}: student params={count_params(student) / 1e6:.1f}M, "
+                f"micro-batches {accum}/{n_micro} per step, steps {start}->{steps}")
     os.makedirs(out_dir, exist_ok=True)
-    for step in range(steps):
+    save_every = int(tcfg.get("save_every", 2000))
+    for step in range(start, steps):
         agg = {}
         for _ in range(accum):
             batch = next(it)
@@ -183,9 +233,11 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
                 batch = encoder(batch)
             with torch.autocast(device.type, dtype=amp_dtype, enabled=use_amp):
                 loss, logs = distiller.compute(batch, step, g)
-            scaler.scale(loss / accum).backward()
+            scaler.scale(loss / n_micro).backward()
             for k, v in logs.items():
-                agg[k] = agg.get(k, 0.0) + v / accum
+                agg[k] = agg.get(k, 0.0) + v / n_micro
+        if dist is not None:
+            _all_reduce_grads(dist, params)
         scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(params, float(tcfg.get("max_grad_norm", 1.0)))
         scaler.step(opt)
@@ -193,17 +245,63 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
         sched.step()
         opt.zero_grad(set_to_none=True)
         if step % int(tcfg.get("log_every", 10)) == 0 or step == steps - 1:
-            agg.update({"lr": sched.get_last_lr()[0], "peak_mem_gb": peak_memory_gb(device)})
-            tracker.log(agg, step=step)
-        save_every = int(tcfg.get("save_every", 2000))
+            if dist is not None:  # 各卡的 log 键相同（同一份损失配置）
+                keys = sorted(agg)
+                t = torch.tensor([agg[k] for k in keys], device=device, dtype=torch.float64)
+                dist.all_reduce(t)
+                agg = dict(zip(keys, t.tolist()))
+            if rank == 0:
+                agg.update({"lr": sched.get_last_lr()[0], "peak_mem_gb": peak_memory_gb(device)})
+                tracker.log(agg, step=step)
         if save_every > 0 and (step + 1) % save_every == 0 and step + 1 < steps:
-            save_checkpoint(student, distiller, os.path.join(out_dir, f"step_{step + 1}"), cfg)
+            if dist is not None:  # 各卡参数应完全一致；不一致说明梯度同步有问题
+                cs = torch.stack([p.detach().float().sum() for p in params[:: max(1, len(params) // 16)]])
+                lo, hi = cs.clone(), cs.clone()
+                dist.all_reduce(lo, op=dist.ReduceOp.MIN)
+                dist.all_reduce(hi, op=dist.ReduceOp.MAX)
+                if rank == 0:
+                    logger.info(f"param sync check: max |rank diff| = {(hi - lo).abs().max().item():.3e}")
+            if rank == 0:
+                save_checkpoint(student, distiller, os.path.join(out_dir, f"step_{step + 1}"), cfg)
+                save_resume(student, distiller, opt, sched, step + 1, out_dir, cfg)
+            if dist is not None:
+                dist.barrier()
     distiller.close()
     if tcfg.get("gradient_checkpointing", True):
         student.disable_gradient_checkpointing()
-    save_checkpoint(student, distiller, os.path.join(out_dir, "final"), cfg)
-    tracker.finish()
+    if rank == 0:
+        save_checkpoint(student, distiller, os.path.join(out_dir, "final"), cfg)
+        tracker.finish()
+    if dist is not None:
+        dist.barrier()
     return distiller
+
+
+def save_resume(student, distiller, opt, sched, step, out_dir, cfg):
+    """覆盖式续训快照：先写 resume.tmp 再改名，中途被杀不会损坏上一份。"""
+    import shutil
+
+    tmp, dst = os.path.join(out_dir, "resume.tmp"), os.path.join(out_dir, "resume")
+    shutil.rmtree(tmp, ignore_errors=True)
+    save_checkpoint(student, distiller, tmp, cfg)
+    torch.save({"step": step, "opt": opt.state_dict(), "sched": sched.state_dict()}, os.path.join(tmp, "state.pt"))
+    shutil.rmtree(dst, ignore_errors=True)
+    os.replace(tmp, dst)
+
+
+def load_resume(student, distiller, opt, sched, out_dir, device) -> int:
+    from safetensors.torch import load_file
+
+    d = os.path.join(out_dir, "resume")
+    if not os.path.exists(os.path.join(d, "state.pt")):
+        return 0
+    student.load_state_dict(load_file(os.path.join(d, "model.safetensors"), device=str(device)))
+    distiller.projectors.load_state_dict(torch.load(os.path.join(d, "projectors.pt"), map_location=device))
+    st = torch.load(os.path.join(d, "state.pt"), map_location=device, weights_only=False)
+    opt.load_state_dict(st["opt"])
+    sched.load_state_dict(st["sched"])
+    logger.info(f"resumed from {d} at step {st['step']}")
+    return int(st["step"])
 
 
 def save_checkpoint(student, distiller, path, cfg):

@@ -62,10 +62,14 @@ def hps_and_samples(model, vae, scorer, prompts, embeds, neg, device, sample_dir
     return sum(scores) / len(scores)
 
 
-def checkpoints(root, name):
-    out = [(0, f"outputs/stage2_v2/{name}/pruned")]
-    out += [(s, f"{root}/{name}/step_{s}") for s in (1000, 2000, 3000)]
-    out.append((4000, f"{root}/{name}/final"))
+def checkpoints(root, name, src="outputs/stage2_v2", final_step=4000):
+    """step 0 = <src>/<name>/pruned（src 本身是剪枝模型目录时直接用 src）；其余按 <root>/<name>/step_* 自动发现。"""
+    step0 = src if os.path.exists(os.path.join(src, "prune_spec.json")) else f"{src}/{name}/pruned"
+    out = [(0, step0)]
+    d = f"{root}/{name}"
+    found = sorted(int(n[5:]) for n in (os.listdir(d) if os.path.isdir(d) else []) if n.startswith("step_") and n[5:].isdigit())
+    out += [(s, f"{d}/step_{s}") for s in found if s < final_step]
+    out.append((final_step, f"{d}/final"))
     return out
 
 
@@ -73,6 +77,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", default="outputs/stage3_blockrec")
     p.add_argument("--names", nargs="*", default=[])
+    p.add_argument("--src", default="outputs/stage2_v2", help="step 0（未蒸馏剪枝模型）：<src>/<name>/pruned，或直接给剪枝模型目录")
+    p.add_argument("--final_step", type=int, default=4000, help="final/ 对应的步数（蒸馏 max_steps）")
     p.add_argument("--baselines", action="store_true")
     a = p.parse_args()
     setup_logging()
@@ -115,7 +121,7 @@ def main():
     for name in a.names:
         mp = f"{a.root}/{name}/metrics.json"
         res = json.load(open(mp)) if os.path.exists(mp) else {}
-        for step, path in checkpoints(a.root, name):
+        for step, path in checkpoints(a.root, name, a.src, a.final_step):
             if str(step) in res or not os.path.exists(os.path.join(path, "prune_spec.json")):
                 continue
             model = load_transformer(path).to(device).eval().requires_grad_(False)

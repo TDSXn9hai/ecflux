@@ -2,10 +2,12 @@
 
 python scripts/distill.py --config configs/distill.yaml --out outputs/distill/full
 python scripts/distill.py --config configs/distill.yaml --out outputs/distill/no_attn --set distill.use_attn=false
+CUDA_VISIBLE_DEVICES=1,3,4 torchrun --nproc_per_node 3 scripts/distill.py ...   # 多卡数据并行（每卡一份学生 + 在线教师）
 """
 
 import os
 
+import torch
 from _common import base_parser, init
 
 from ecflux.data import build_train_data
@@ -19,6 +21,11 @@ def main():
     cfg = init(args)
     out = args.out or os.path.join(cfg["paths"]["output_root"], "distill", "default")
     device = get_device(cfg.get("device"))
+    if "LOCAL_RANK" in os.environ:  # torchrun
+        local = int(os.environ["LOCAL_RANK"])
+        torch.cuda.set_device(local)
+        torch.distributed.init_process_group("nccl", device_id=torch.device("cuda", local))
+        device = torch.device("cuda", local)
     # 学生以 fp32 主权重 + autocast(bf16/fp16) 训练；显存紧张时可 --set dtype=bf16 直接以 bf16 训练
     student_dtype = get_dtype(cfg.get("student_dtype", cfg.get("dtype", "bf16")))
     student = load_transformer(cfg["student"], dtype=student_dtype)
@@ -41,6 +48,8 @@ def main():
     else:
         raise ValueError(tmode)
     train(student, teacher, dataset, cfg, device, out, encoder=encoder)
+    if torch.distributed.is_initialized():
+        torch.distributed.destroy_process_group()
     print(f"done -> {out}/final")
 
 

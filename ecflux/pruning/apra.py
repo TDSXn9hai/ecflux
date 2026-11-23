@@ -144,6 +144,21 @@ def compress(model, calib_batches, recover_iter, evaluator, cfg: dict, tracker=N
     if block_stage == "before":
         do_block_stage()
 
+    merge = bcfg.get("merge")  # NanoFLUX 式块合并：在细粒度剪枝之前进行（此时相邻块形状相同）
+    remove_first = bcfg.get("remove_first")  # 对照：在细粒度剪枝之前按指定下标删块（与 merge 同预算）
+    if merge or remove_first:
+        if merge:
+            removed = prune_ops.merge_single_blocks(model, merge, bcfg.get("merge_out_scale", 1.0))
+            history["merged_single_blocks"] = sorted(int(i) for i in merge)
+        else:
+            removed = sorted(int(i) for i in remove_first)
+            prune_ops.remove_single_blocks(model, removed)
+        steps = rcfg.get("merge_steps", rcfg.get("steps", 2000))
+        logger.info(f"pre-pruning depth reduction: merge={merge} removed={removed}, recover {steps} steps")
+        flow_finetune(model, recover_iter, steps, rcfg, tracker, "merge")
+        trained[0] += steps
+        history["removed_single_blocks"] = removed
+
     score_prev = evaluate()
     history["score_0"] = score_prev
     aux_prev = None

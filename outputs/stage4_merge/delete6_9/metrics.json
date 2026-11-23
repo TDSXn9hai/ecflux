@@ -1,0 +1,32 @@
+{
+  "0": {
+    "hps_abs": 0.23189995922148227,
+    "hps_drop": 0.0558736451715231,
+    "traj": 28.734859842807055,
+    "path": "outputs/stage4_merge/delete6_9/pruned"
+  },
+  "1000": {
+    "hps_abs": 0.2302868228405714,
+    "hps_drop": 0.057486781552433974,
+    "traj": 29.16261361911893,
+    "path": "outputs/stage4_merge/delete6_9/step_1000"
+  },
+  "2000": {
+    "hps_abs": 0.23338297069072722,
+    "hps_drop": 0.054390633702278146,
+    "traj": 27.28596117347479,
+    "path": "outputs/stage4_merge/delete6_9/step_2000"
+  },
+  "3000": {
+    "hps_abs": 0.2359607357531786,
+    "hps_drop": 0.05181286863982676,
+    "traj": 26.819492308422923,
+    "path": "outputs/stage4_merge/delete6_9/step_3000"
+  },
+  "4000": {
+    "hps_abs": 0.23672790579497816,
+    "hps_drop": 0.05104569859802721,
+    "traj": 26.803032411262393,
+    "path": "outputs/stage4_merge/delete6_9/final"
+  }
+}

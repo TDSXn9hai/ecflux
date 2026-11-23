@@ -1,0 +1,32 @@
+{
+  "0": {
+    "hps_abs": 0.24887072324752807,
+    "hps_drop": 0.0389028811454773,
+    "traj": 28.15217866562307,
+    "path": "outputs/stage5_apra/main_rep/pruned"
+  },
+  "1000": {
+    "hps_abs": 0.2428496304899454,
+    "hps_drop": 0.044923973903059966,
+    "traj": 28.372287806123495,
+    "path": "outputs/stage5_apra/main_rep/step_1000"
+  },
+  "2000": {
+    "hps_abs": 0.24768115028738977,
+    "hps_drop": 0.0400924541056156,
+    "traj": 26.621205545961857,
+    "path": "outputs/stage5_apra/main_rep/step_2000"
+  },
+  "3000": {
+    "hps_abs": 0.24624615229666233,
+    "hps_drop": 0.04152745209634304,
+    "traj": 25.94380386173725,
+    "path": "outputs/stage5_apra/main_rep/step_3000"
+  },
+  "4000": {
+    "hps_abs": 0.24716968961060048,
+    "hps_drop": 0.04060391478240488,
+    "traj": 25.912644090130925,
+    "path": "outputs/stage5_apra/main_rep/final"
+  }
+}

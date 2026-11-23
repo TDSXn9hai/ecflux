@@ -76,10 +76,14 @@ block:
   max_blocks: 4
   allow_consecutive: false
   protect: []
+  merge: null                     # NanoFLUX 式块合并（细粒度剪枝之前），如 [5, 6, 7, 8, 9]：参数取平均合成一块；通常配合 prune.prune_blocks=false
+  merge_out_scale: 1.0            # 合并块 to_out 的缩放；1.0 = NanoFLUX 纯平均，k = 近似 k 个块残差增量之和
+  remove_first: null              # 对照：细粒度剪枝之前直接删这些块（与 merge 删同样多的块）
 
 recover:
   steps: 2000
   block_steps: 2000
+  merge_steps: 2000               # block.merge 后的恢复训练步数
   seed: 42                        # 恢复训练的数据顺序 / 噪声种子（与评估种子 seed 解耦）
   lr: 1.0e-5
   warmup_steps: 50

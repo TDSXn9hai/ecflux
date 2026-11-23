@@ -142,6 +142,13 @@ python scripts/prune.py --config configs/prune.yaml --out outputs/prune/full
 
 只做剪枝、不蒸馏的模型 `outputs/prune/full/pruned` 就是表3 中的 Ours-PruneOnly 基线。
 
+降深度的另两种方式（在细粒度剪枝**之前**执行，此时各块形状相同）：
+
+- `block.remove_first=[6,8,10,13]`：先删指定块，再做 APRA，配合 `prune.prune_blocks=false`。这是当前主线（`scripts/run_stage5.sh`，结果见 `outputs/stage5_apra/RESULTS.md`）。
+- `block.merge=[5,6,7,8,9]`：NanoFLUX 式块合并，参数逐元素取平均成 1 块（`block.merge_out_scale` 可缩放合并块的 `to_out`）。在 12000 步恢复 + 4000 步蒸馏的预算下比直接删块差，见 `outputs/stage4_merge/RESULTS.md`。
+
+两者之后都恢复 `recover.merge_steps` 步。D_val 的切分（pexels_aes 留出 1000 条）在 `scripts/run_stage4.sh data`，切分结果 `data/val_prompts.txt`、`data/val_meta.jsonl` 已随仓库提交。
+
 ## 5. 阶段二：语义对齐知识蒸馏
 
 ```bash
@@ -163,6 +170,15 @@ python scripts/distill.py --config configs/distill.yaml --out outputs/distill/fu
 - `progressive=true`：$\lambda_{hid}$ 和 $\lambda_{attn}$ 在 `ramp_start` 到 `ramp_end` 步之间从 0 线性升到目标值，实现由粗到细的递进训练。
 
 训练设置与报告一致：AdamW 8-bit，lr 1e-5，余弦退火，梯度累积到全局 batch 64，开启 gradient checkpointing。产物 `final/` 和剪枝模型格式相同，另外附带 `projectors.pt`。
+
+多卡数据并行（每卡一份学生 + 在线教师，单卡显存约 62GB）：
+
+```bash
+CUDA_VISIBLE_DEVICES=1,3,4 torchrun --nproc_per_node 3 scripts/distill.py --config configs/distill.yaml \
+    --out outputs/stage5_apra/main_long --set student=outputs/stage5_apra/main/pruned
+```
+
+全局 batch 的 micro-batch 均分到各卡（不能整除时前几张卡多 1 个），损失按全局 micro-batch 数归一化后梯度求和，等价于单卡梯度累积。每 `save_every` 步覆盖保存 `<out>/resume/`（权重、投影、优化器、调度器），重新执行同一命令即自动续训。3 张 A800 上 20000 步 × 64 约 61h；batch 64 比 batch 16 的效果好得多（见 `outputs/stage5_apra/RESULTS.md` 第 5 节）。
 
 ## 6. 阶段三：复杂度判别器与端云协同
 

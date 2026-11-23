@@ -1,0 +1,8 @@
+{
+  "0": {
+    "hps_abs": 0.2517852448672056,
+    "hps_drop": 0.03598835952579976,
+    "traj": 23.268686193041503,
+    "path": "outputs/stage2_v2/fixed_ratio/pruned"
+  }
+}

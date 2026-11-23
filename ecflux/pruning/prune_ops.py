@@ -104,6 +104,35 @@ def remove_single_blocks(model, orig_indices):
     model.ecflux_block_map = {"double": list(bm["double"]), "single": [bm["single"][p] for p in keep_pos]}
 
 
+def merge_single_blocks(model, orig_indices, out_scale: float = 1.0) -> list[int]:
+    """NanoFLUX 式块合并：把一段连续 Single Block（原始下标）的参数逐元素取平均，写入第一个块，删除其余块。
+
+    要求这些块形状相同（未做细粒度剪枝，或各块保留的单元数相同）。合并后的块沿用第一个块的原始下标，
+    保存 / 加载走 prune_spec 的删块路径，无需额外字段。返回被删除的原始下标。
+    out_scale：合并后 attn.to_out 再乘的系数。调制（shift/scale/gate）由模型共享，k 个块的残差增量之和约为
+    k × 平均块的增量，取 out_scale=k 即用一个块近似这段残差之和；1.0 为 NanoFLUX 原式（纯平均）。
+    """
+    bm = block_map(model)
+    idx = sorted(int(i) for i in orig_indices)
+    if len(idx) < 2:
+        return []
+    pos = [bm["single"].index(i) for i in idx]
+    if pos != list(range(pos[0], pos[0] + len(pos))):
+        raise ValueError(f"merge_single_blocks 需要当前模型中相邻的块，得到 {idx}")
+    blocks = [model.single_transformer_blocks[p] for p in pos]
+    sds = [b.state_dict() for b in blocks]
+    for k, v in sds[0].items():
+        if any(sd[k].shape != v.shape for sd in sds[1:]):
+            raise ValueError(f"single {idx} 的 {k} 形状不一致，不能取平均（先合并再做细粒度剪枝）")
+    with torch.no_grad():
+        merged = {k: torch.stack([sd[k].float() for sd in sds]).mean(0).to(v.dtype) for k, v in sds[0].items()}
+        blocks[0].load_state_dict(merged)
+        if out_scale != 1.0:
+            blocks[0].attn.to_out.weight.mul_(out_scale)
+    remove_single_blocks(model, idx[1:])
+    return idx[1:]
+
+
 # ----------------------------------------------------------------------------- spec / save / load
 
 
