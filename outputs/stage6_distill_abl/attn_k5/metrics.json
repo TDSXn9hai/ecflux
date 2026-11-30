@@ -1,0 +1,20 @@
+{
+  "0": {
+    "hps_abs": 0.24564180701971053,
+    "hps_drop": 0.04213179737329484,
+    "traj": 28.583793714642525,
+    "path": "outputs/stage5_apra/main/pruned"
+  },
+  "2000": {
+    "hps_abs": 0.25194938443601134,
+    "hps_drop": 0.03582421995699403,
+    "traj": 25.414773169904947,
+    "path": "outputs/stage6_distill_abl/attn_k5/step_2000"
+  },
+  "4000": {
+    "hps_abs": 0.2542604389041662,
+    "hps_drop": 0.03351316548883915,
+    "traj": 24.758876403793693,
+    "path": "outputs/stage6_distill_abl/attn_k5/final"
+  }
+}

@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# ecflux 一键安装脚本：配置环境 + 下载权重 + 下载/构建数据集。
+# ecflux 一键安装脚本：配置环境 + 下载权重 + 下载/构建数据集 + 基准评测环境。
 #
-#   bash install.sh [env] [weights] [data] [all]      # 默认 all
+#   bash install.sh [env] [weights] [data] [bench] [all]      # 默认 all
+#
+# bench 阶段（表2/表3，scripts/run_bench.sh 用）：建 .venv-eval（GenEval / T2I-CompBench 官方评测）与
+# .venv-hpsv3（HPSv3 打分），下载 HPSv3 + Qwen2-VL-7B 权重（≈31GB），并给 T2I-CompBench 打本地补丁。
+# 需要 nvcc（detectron2 源码编译）。依赖 weights / data 阶段的产物。
 #
 # 常用环境变量：
 #   HF_TOKEN                9B 教师为 gated 仓库，设置后才会下载；未设置则跳过
@@ -12,6 +16,7 @@
 #   ECFLUX_HF_ENDPOINT      备选 HF 镜像，如 https://hf-mirror.com
 #
 # 本脚本只在本仓库目录内创建 .venv 和下载文件，不改动机器上其他环境。
+# 例外：bench 阶段在 ~/.cache/clip 不存在时把它链接到 weights/clip_cache（T2I-CompBench / GenEval 的 CLIP 写死读这里）。
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -230,6 +235,25 @@ print('HPSv2 prompts ready')
 PYEOF
   fi
 
+  if [ -f data/benchmarks/hpsv3/Science.txt ]; then log "跳过 HPSv3 benchmark prompt（已存在）"; else
+    log "下载 HPSv3 benchmark prompt（HPDv3，12 类各 1000 条），每类按 seed 42 抽 250 条"
+    "$PY" -c "from huggingface_hub import snapshot_download as s; s('MizzenAI/HPDv3', repo_type='dataset', local_dir='data/benchmarks/hpsv3', allow_patterns=['benchmark/*.json'])"
+    "$PY" - <<'PYEOF'
+import glob, json, os, random
+for f in sorted(glob.glob('data/benchmarks/hpsv3/benchmark/benchmark_*.json')):
+    c = os.path.basename(f)[len('benchmark_'):-len('.json')].replace(' ', '_')
+    p = json.load(open(f))
+    ip = f'data/benchmarks/hpsv3/{c}.idx.json'   # 下标已随仓库提交；缺失时重抽（同 seed 结果一致）
+    if os.path.exists(ip):
+        idx = json.load(open(ip))
+    else:
+        idx = sorted(random.Random(42).sample(range(len(p)), 250))
+        json.dump(idx, open(ip, 'w'))
+    open(f'data/benchmarks/hpsv3/{c}.txt', 'w').write('\n'.join(' '.join(p[i]['caption'].split()) for i in idx) + '\n')
+print('HPSv3 prompts ready')
+PYEOF
+  fi
+
   if [ -f data/router_prompts.txt ] && [ -f data/test_prompts.txt ]; then
     log "跳过 router/test prompt（已存在）"
   else
@@ -270,15 +294,97 @@ stage_data_trainset() {
   "$PY" data/prepare_pexels_aes.py export --src data/raw/i1_pexels_512 --scores data/raw/i1_pexels_512_scores --out data/pexels_aes --num 150000
   log "训练集就绪。原始 tfrecord data/raw/i1_pexels_512 可删除以省空间"
 }
+# ───────────────────────── 基准评测环境 ─────────────────────────
+# 两个独立环境（Python 3.10），依赖与主环境冲突：
+#   .venv-eval  : torch 2.1.2 + mmcv-full 1.7.2 + mmdetection 2.28.2 + detectron2，版本锁定见 requirements.eval.lock.txt
+#   .venv-hpsv3 : torch 2.4.1 + transformers 4.45.2，版本锁定见 requirements.hpsv3.lock.txt
+# 第三方源码按固定 commit 拉到 .wheels/（不入库）。
+EVENV="$HERE/.venv-eval"; EPY="$EVENV/bin/python"
+HVENV="$HERE/.venv-hpsv3"; HPY="$HVENV/bin/python"
+MMCV_WHL=https://download.openmmlab.com/mmcv/dist/cu121/torch2.1.0/mmcv_full-1.7.2-cp310-cp310-manylinux1_x86_64.whl
+SPACY_WHL=https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.5.0/en_core_web_sm-3.5.0-py3-none-any.whl
+clone_at() {  # <url> <dir> <commit>，只取该 commit
+  [ -d "$2/.git" ] && return
+  git init -q "$2"; git -C "$2" remote add origin "$1"
+  git -C "$2" fetch -q --depth 1 origin "$3"; git -C "$2" checkout -q FETCH_HEAD
+}
+stage_bench() {
+  [ -x "$PY" ] || die "未找到 $PY，请先运行 env 阶段"
+  [ -f weights/benchmark_eval/model_base_vqa_capfilt_large.pth ] && [ -d data/benchmarks/T2I-CompBench ] \
+    || die "缺评测器权重或 T2I-CompBench，请先运行 weights 与 data 阶段"
+  mkdir -p .wheels
+
+  if [ -x "$EPY" ] && "$EPY" -c "import mmdet, detectron2, en_core_web_sm" 2>/dev/null; then log "跳过 .venv-eval（已存在）"; else
+    log "创建 .venv-eval（GenEval / T2I-CompBench 官方评测）"
+    uv venv "$EVENV" --python 3.10
+    uv pip install --python "$EPY" --no-deps -r requirements.eval.lock.txt --index-url https://pypi.org/simple
+    uv pip install --python "$EPY" --no-deps "$MMCV_WHL" "$SPACY_WHL"
+    log "mmdetection v2.28.2 / detectron2 源码安装（detectron2 需 nvcc 编译）"
+    clone_at https://github.com/open-mmlab/mmdetection.git .wheels/mmdetection e9cae2d0787cd5c2fc6165a6061f92fa09e48fb1
+    clone_at https://github.com/facebookresearch/detectron2.git .wheels/detectron2 5aeb252b194b93dc2879b4ac34bc51a31b5aee13
+    uv pip install --python "$EPY" --no-deps -e .wheels/mmdetection
+    uv pip install --python "$EPY" --no-deps --no-build-isolation -e .wheels/detectron2
+    "$EPY" -c "import torch, mmcv, mmdet, detectron2, open_clip, spacy; spacy.load('en_core_web_sm'); print('eval env ok: torch', torch.__version__, 'mmcv', mmcv.__version__, 'mmdet', mmdet.__version__)"
+  fi
+
+  if [ -x "$HPY" ] && "$HPY" -c "import hpsv3" 2>/dev/null; then log "跳过 .venv-hpsv3（已存在）"; else
+    log "创建 .venv-hpsv3（HPSv3 打分）"
+    uv venv "$HVENV" --python 3.10
+    uv pip install --python "$HPY" --no-deps -r requirements.hpsv3.lock.txt \
+      --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cu124 --index-strategy unsafe-best-match
+    clone_at https://github.com/MizzenAI/HPSv3.git .wheels/HPSv3 bd0c5fcb5f587617b0169c07222ab78d01e2f3c2
+    uv pip install --python "$HPY" --no-deps -e .wheels/HPSv3
+    "$HPY" -c "from hpsv3 import HPSv3RewardInferencer; print('hpsv3 env ok')"
+  fi
+
+  # HPSv3 奖励模型 + 其底座 Qwen2-VL-7B（scripts/score_hpsv3.py 从 weights/hpsv3 离线加载）
+  if [ -f weights/hpsv3/HPSv3/HPSv3.safetensors ]; then log "跳过 HPSv3 权重（已存在）"; else
+    log "下载 HPSv3 权重（ModelScope，≈15.5GB）"
+    "$PY" scripts/download_hf.py modelscope model MizzenAI/HPSv3 --local-dir weights/hpsv3/HPSv3
+  fi
+  if [ -f weights/hpsv3/Qwen2-VL-7B-Instruct/model-00005-of-00005.safetensors ]; then log "跳过 Qwen2-VL-7B-Instruct（已存在）"; else
+    log "下载 Qwen2-VL-7B-Instruct（ModelScope，≈15.5GB）"
+    "$PY" scripts/download_hf.py modelscope model Qwen/Qwen2-VL-7B-Instruct --local-dir weights/hpsv3/Qwen2-VL-7B-Instruct
+  fi
+
+  log "评测器本地化：CLIP 缓存、BERT tokenizer、UniDet/DPT 权重、T2I-CompBench 补丁"
+  local W="$HERE/weights/benchmark_eval" T="$HERE/data/benchmarks/T2I-CompBench" f
+  mkdir -p weights/clip_cache "$HF_HOME/hub" "$T/UniDet_eval/experts/expert_weights"
+  for f in ViT-B-32.pt ViT-L-14.pt; do ln -sfn "$W/$f" "weights/clip_cache/$f"; done
+  if [ -e ~/.cache/clip ]; then log "~/.cache/clip 已存在，未改动；请确认其中有 ViT-B-32.pt / ViT-L-14.pt"
+  else mkdir -p ~/.cache && ln -s "$HERE/weights/clip_cache" ~/.cache/clip; fi
+  [ -d "$HF_HOME/hub/models--bert-base-uncased" ] || tar xf "$W/models--bert-base-uncased.tar" -C "$HF_HOME/hub"
+  for f in dpt_hybrid-midas-501f0c75.pt Unified_learned_OCIM_R50_6x+2x.pth Unified_learned_OCIM_RS200_6x+2x.pth; do
+    ln -sfn "$W/$f" "$T/UniDet_eval/experts/expert_weights/$f"
+  done
+  # BLIP-VQA 改读本地权重；3_in_1 的每条图片数改由 T2I_NUM_PER_PROMPT 指定（官方写死 10，本项目每条 4 张）
+  W="$W" T="$T" "$PY" - <<'PYEOF'
+import os, re
+W, T = os.environ["W"], os.environ["T"]
+p = f"{T}/BLIPvqa_eval/configs/vqa.yaml"   # 官方文件是 CRLF，读写都保留原换行
+s = open(p, newline="").read()
+open(p, "w", newline="").write(re.sub(r"(?m)^pretrained: [^\r\n]*", f"pretrained: '{W}/model_base_vqa_capfilt_large.pth'", s))
+p = f"{T}/3_in_1_eval/3_in_1.py"
+s = open(p, newline="").read()
+old = "    num=10 #number of images for each prompt"
+new = '    num=int(os.environ.get("T2I_NUM_PER_PROMPT", 10)) #number of images for each prompt（ecflux：按实际每条生成数设置）'
+if old in s:
+    open(p, "w", newline="").write(s.replace(old, new))
+elif new not in s:
+    raise SystemExit(f"{p}: 未找到 num=10，T2I-CompBench 版本可能已变化")
+print("T2I-CompBench patched")
+PYEOF
+  log "基准评测环境就绪：bash scripts/run_bench.sh all（或 scripts/bench_chain.sh）"
+}
 # ───────────────────────── 主流程 ─────────────────────────
 STAGES=("$@")
 [ ${#STAGES[@]} -eq 0 ] && STAGES=(all)
 run=""
 for s in "${STAGES[@]}"; do
   case "$s" in
-    all) run="env weights data"; break ;;
-    env|weights|data) run="$run $s" ;;
-    *) die "未知参数: $s（可用 env / weights / data / all）" ;;
+    all) run="env weights data bench"; break ;;
+    env|weights|data|bench) run="$run $s" ;;
+    *) die "未知参数: $s（可用 env / weights / data / bench / all）" ;;
   esac
 done
 
@@ -288,6 +394,7 @@ for s in $run; do
     env)     stage_env ;;
     weights) stage_weights ;;
     data)    stage_data ;;
+    bench)   stage_bench ;;
   esac
 done
 log "全部完成：$run"

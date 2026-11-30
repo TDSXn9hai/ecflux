@@ -14,6 +14,15 @@ data/*
 !data/prepare_pexels_aes.py
 !data/val_prompts.txt
 !data/val_meta.jsonl
+# HPSv3 benchmark 每类抽样下标（install.sh 据此重建 prompt 列表）
+!data/benchmarks/
+data/benchmarks/*
+!data/benchmarks/hpsv3/
+data/benchmarks/hpsv3/*
+!data/benchmarks/hpsv3/*.idx.json
+
+# 评测环境的第三方源码（install.sh bench 按固定 commit 拉取）
+.wheels/
 
 # 运行产物与日志
 outputs/

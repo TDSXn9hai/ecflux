@@ -33,9 +33,12 @@ ecflux/
     train.py           BCE 训练、预算约束阈值校准、成本质量曲线
     collab.py          端云协同推理（路由 / 级联 / 基线）
 configs/               base / prune / distill / router 四份 YAML
-scripts/               各阶段入口脚本 + run_ablations.sh + download_weights.sh
+scripts/               各阶段入口脚本 + run_ablations.sh + download_weights.sh + run_bench.sh（表2/表3）
+tools/hf_shards/       HF 大文件 Base64 分片的制作 / 上传 / 下载 / 合并校验
 tests/                 smoke_test.py（库级）、smoke_scripts.py（脚本级）、real_weights_check.py
 ```
+
+当前进展与待完成事项见 `PROGRESS.md`。
 
 ## 1. 环境
 
@@ -47,6 +50,12 @@ pip install -r requirements.txt
 ```
 
 Python 3.10 也可运行（NumPy 使用 2.2.x）。硬件按报告设定为单卡 RTX 4090 24GB，显存优化靠 Gradient Checkpointing、AdamW 8-bit 和 bf16/fp16 混合精度。代码要求 Python ≥ 3.10、diffusers ≥ 0.37。报告里写的 diffusers 0.30+ 还没有 FLUX.2 Klein 的类，不能用。
+
+基准评测（第 7 节）另需两个独立环境，依赖与主环境冲突，由 `bash install.sh bench` 搭建（需要 nvcc 编译 detectron2）：
+
+- `.venv-eval`：GenEval / T2I-CompBench 官方评测，torch 2.1.2 + mmcv-full 1.7.2 + mmdetection 2.28.2 + detectron2，完整版本见 `requirements.eval.lock.txt`。
+- `.venv-hpsv3`：HPSv3 打分，torch 2.4.1 + transformers 4.45.2，完整版本见 `requirements.hpsv3.lock.txt`。
+- 同时下载 HPSv3 与 Qwen2-VL-7B-Instruct 权重到 `weights/hpsv3`（ModelScope，约 31GB），并把 T2I-CompBench 的 BLIP / UniDet / DPT 权重指向 `weights/benchmark_eval`。T2I-CompBench 的 CLIP 固定从 `~/.cache/clip` 读取，该目录不存在时会链接到 `weights/clip_cache`。
 
 内网下载可设置：
 
@@ -214,12 +223,22 @@ python scripts/generate.py --pipeline weights/FLUX.2-klein-base-4B --transformer
 python scripts/evaluate.py --images outputs/gen/X --ref_dir data/coco30k_images --metrics fid clip --out outputs/eval/X
 python scripts/evaluate.py --images outputs/gen/X_hps --metrics hps --out outputs/eval/X   # HPSv2 benchmark prompts
 python scripts/evaluate.py --transformer <DiT目录> --metrics efficiency --resolution 1024 --steps 20 --out outputs/eval/X
-# GenEval（含 "text" 子集）/ T2I-CompBench：先按官方格式导出图片，再运行官方评测脚本
+# GenEval / T2I-CompBench（官方 GenEval 只有 6 类，没有 text 子集，论文不报文本渲染准确率）：先按官方格式导出图片，再运行官方评测脚本
 python scripts/generate.py ... --format geneval --prompts <geneval>/prompts/evaluation_metadata.jsonl --n_per_prompt 4 --out outputs/geneval/X
 python scripts/generate.py ... --format t2icompbench --prompts <T2I-CompBench>/examples/dataset/spatial_val.txt --out outputs/t2i/X
 ```
 
 表3 的对比对象：`weights/FLUX.2-klein-base-9B`（教师，即上限）、`weights/FLUX.2-klein-base-4B`（未压缩），以及 `outputs/prune/full/pruned`（Ours-PruneOnly）和 `outputs/distill/full/final`（Ours-Full）。所有对比都固定随机种子和采样步数（默认 20 步）。
+
+论文表2/表3 的完整流程（四个模型 × GenEval 512/1024、T2I-CompBench 8 类、COCO-10k、HPSv2 4 类、HPSv3 12 类、效率）由 `scripts/run_bench.sh` 一次跑完，结果见 `outputs/bench/RESULTS.md`：
+
+```bash
+bash install.sh data bench                 # 评测环境、HPSv3 权重、各 benchmark prompt
+bash scripts/run_bench.sh data             # COCO-30k → data/coco10k*
+GPUS="1 3 4" bash scripts/run_bench.sh all # gen → eval → sum，按任务表领取，中断后重跑会跳过已完成项
+```
+
+HPSv3 benchmark 每类从 HPDv3 的 1000 条中按 seed 42 抽 250 条，下标在 `data/benchmarks/hpsv3/<类>.idx.json`（已随仓库提交）。
 
 ## 8. 消融实验
 
