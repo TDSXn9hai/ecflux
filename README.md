@@ -57,10 +57,10 @@ Python 3.10 也可运行（NumPy 使用 2.2.x）。硬件按报告设定为单�
 - `.venv-hpsv3`：HPSv3 打分，torch 2.4.1 + transformers 4.45.2，完整版本见 `requirements.hpsv3.lock.txt`。
 - 同时下载 HPSv3 与 Qwen2-VL-7B-Instruct 权重到 `weights/hpsv3`（ModelScope，约 31GB），并把 T2I-CompBench 的 BLIP / UniDet / DPT 权重指向 `weights/benchmark_eval`。T2I-CompBench 的 CLIP 固定从 `~/.cache/clip` 读取，该目录不存在时会链接到 `weights/clip_cache`。
 
-内网下载可设置：
+如需通过代理下载，请按当前环境设置：
 
 ```bash
-export https_proxy=http://agent.baidu.com:8891
+export https_proxy="<proxy-url>"
 export http_proxy=$https_proxy
 export HF_ENDPOINT=https://hf-mirror.com
 ```
