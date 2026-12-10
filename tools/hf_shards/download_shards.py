@@ -23,6 +23,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--repo-id", required=True)
     parser.add_argument("--revision", default="main")
     parser.add_argument("--output-root", required=True, type=Path)
+    parser.add_argument("--artifact", action="append", help="Repository path of a sharded artifact, repeatable")
     parser.add_argument("--progress-every", type=int, default=25)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument(
@@ -135,7 +136,7 @@ def main() -> None:
         NET_ARGS.extend(["--connect-to", f"huggingface.co:443:{args.edge}:443"])
     args.output_root.mkdir(parents=True, exist_ok=True)
 
-    artifacts = [
+    artifacts = args.artifact or [
         "stage5_main_long/model.safetensors",
         "stage5_main_long/projectors.pt",
         "stage5_main_pruned/model.safetensors",

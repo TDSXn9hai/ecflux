@@ -53,3 +53,26 @@ python tools/hf_shards/upload_shards.py --repo-id TDSXn9hai/ecflux \
 
 The non-shard files of a checkpoint (`prune_spec.json`, `run_config.json`, ...) are
 small and are uploaded directly with `huggingface_hub`.
+## Restore the V4 and V4H4 confirmation checkpoints
+
+Set `revision` to the Hub commit containing the three manifests. Download only
+these artifacts and merge each one. The merge verifies the decoded bytes and
+full SHA256 before publishing the output file.
+
+```bash
+revision=main  # Or pin the Hub revision containing the manifests.
+root=hf_ecflux_confirmation
+for artifact in \
+  teacher_align_v4_step2000_seed274/model.safetensors \
+  teacher_align_v4h4_step2000_seed275/model.safetensors \
+  teacher_align_v4h4_step2000_seed275/projectors.pt; do
+  python tools/hf_shards/download_shards.py --repo-id TDSXn9hai/ecflux \
+    --revision "$revision" --output-root "$root" --artifact "$artifact"
+  python tools/hf_shards/merge_shards.py \
+    --manifest "$root/$artifact.shards/manifest.json" --output "$root/$artifact"
+done
+```
+
+Download `prune_spec.json` and `config.yaml` from each checkpoint directory at
+the same revision. The student weights require the FLUX.2 Klein 4B Base pipeline
+components. The V4H4 projector is available for hidden-state distillation.
