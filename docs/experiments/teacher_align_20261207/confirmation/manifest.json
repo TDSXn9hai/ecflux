@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/data/train.jsonl": "c00902f1d70cc0bb9a0efbd048ffdab03e6d493e679af5ec97d2ce2db06b91f1",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/data/confirmation.jsonl": "db6d772aa562e081d3db977e045d4fa0143a7b5fe13144fc35aae05558f1930b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/data/composition_confirmation.jsonl": "df0a611455f6a35a5680849686f4f14959fe98bd79fdad81b5a907cd5049503b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/data_manifest.json": "f787743a0bb35ae3fe91bdf817bc42368e21768991a22952282796be3235475d",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/scripts/confirm_teacher_alignment.py": "cfe0967e863551eac6aa824f2ecd12547eea7f89438b9d227346a4ab008cff66",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1_audit.json": "c08e2cbf21aa14423e947ed8537ab1f8a9bd00679247c119e8ae8eb8bb23898f",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/development_summary.json": "73f510794af9d99b9830de2500d12ee5d288e811f2ba6bded0f9f78b31918e59",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/scripts/teacher_alignment_driver.py": "11166233c3404769e9a6027c6d3723d80cf82d67c27f11552315e8d283efd6b5",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/scripts/distill_teacher_alignment.py": "ab079791dc310ee7cc726916aac496d6f50c485c2707f22e45b3a59191d03d35",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/ecflux/distill/trainer.py": "5e9f60e12bc80dc6683fdc109c074e02bf4b401adc280d1e5ec81d92eb8c104a",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/ecflux/distill/losses.py": "77ea78dfd533bc981526be47f049fa418e2d1e8ec6e0caab571d2e640e5e64a6",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/ecflux/distill/stochastic.py": "20e07bd5f52eb813f78da36ac7512e419185f0e6609beecaa2464d2ad46af520",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/scripts/task1_quality.py": "378b17eea9c1f6423512258820deea1b62f579e69d1f2db838f123660b743cd1",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/scripts/task1_composition.py": "f42528a664f67f1b138167d892c0b328e30a54c3b024d3c5c76126901c20460e",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/configs/distill.yaml": "d892e65d501c866c44e958d4cee3d772bd381a129ef02398430346d9ca023601",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/configs/base.yaml": "3ad107ab2d20c4687ffe81cbd3538a3f7c094cbb0833ad100283f24d7139cd92"
+  },
+  "seeds": [
+    273,
+    274,
+    275
+  ],
+  "steps": 2000,
+  "groups": [
+    "V4",
+    "V4H4",
+    "V9"
+  ],
+  "generation_seeds": [
+    2001,
+    2002
+  ],
+  "lambda_hid": {
+    "4": 0.034471500615130254,
+    "9": 0.09028262626683958
+  },
+  "development_gate": {
+    "V4H4_vs_V4": true,
+    "V9_vs_V4": true,
+    "V9H9_vs_V9": false,
+    "P_vs_V9H9": false,
+    "P_vs_V9": false,
+    "M_vs_V9": false,
+    "F_vs_M": false
+  },
+  "confirmation_inputs": {
+    "train.jsonl": "c00902f1d70cc0bb9a0efbd048ffdab03e6d493e679af5ec97d2ce2db06b91f1",
+    "confirmation.jsonl": "db6d772aa562e081d3db977e045d4fa0143a7b5fe13144fc35aae05558f1930b",
+    "composition_confirmation.jsonl": "df0a611455f6a35a5680849686f4f14959fe98bd79fdad81b5a907cd5049503b"
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "note": "Descriptive two-training-seed results; two generation seeds do not increase training replication. C is an operational detector/VQA proxy and does not verify 'no other objects'. No statistical significance claim.",
+  "groups": {
+    "V": {
+      "H": 0.25190369162708526,
+      "C": 0.375,
+      "training_results": [
+        {
+          "training_seed": 42,
+          "H": 0.2516315816094478,
+          "C": 0.37109375,
+          "generation_results": [
+            {
+              "generation_seed": 1001,
+              "H": 0.251273943434159,
+              "C": 0.359375,
+              "categories": {
+                "counting": 0.625,
+                "position": 0.3125,
+                "attribute_binding": 0.375,
+                "multi_object": 0.125
+              }
+            },
+            {
+              "generation_seed": 1002,
+              "H": 0.25198921978473665,
+              "C": 0.3828125,
+              "categories": {
+                "counting": 0.625,
+                "position": 0.125,
+                "attribute_binding": 0.6875,
+                "multi_object": 0.09375
+              }
+            }
+          ]
+        },
+        {
+          "training_seed": 43,
+          "H": 0.25217580164472264,
+          "C": 0.37890625,
+          "generation_results": [
+            {
+              "generation_seed": 1001,
+              "H": 0.25213678397238254,
+              "C": 0.3046875,
+              "categories": {
+                "counting": 0.4375,
+                "position": 0.25,
+                "attribute_binding": 0.375,
+                "multi_object": 0.15625
+              }
+            },
+            {
+              "generation_seed": 1002,
+              "H": 0.2522148193170627,
+              "C": 0.453125,
+              "categories": {
+                "counting": 0.625,
+                "position": 0.25,
+                "attribute_binding": 0.71875,
+                "multi_object": 0.21875
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Legacy": {
+      "H": 0.22505303850707908,
+      "C": 0.150390625,
+      "training_results": [
+        {
+          "training_seed": 42,
+          "H": 0.22841901150842508,
+          "C": 0.15234375,
+          "generation_results": [
+            {
+              "generation_seed": 1001,
+              "H": 0.22858565136790276,
+              "C": 0.140625,
+              "categories": {
+                "counting": 0.40625,
+                "position": 0.03125,
+                "attribute_binding": 0.125,
+                "multi_object": 0
+              }
+            },
+            {
+              "generation_seed": 1002,
+              "H": 0.2282523716489474,
+              "C": 0.1640625,
+              "categories": {
+                "counting": 0.28125,
+                "position": 0.125,
+                "attribute_binding": 0.21875,
+                "multi_object": 0.03125
+              }
+            }
+          ]
+        },
+        {
+          "training_seed": 43,
+          "H": 0.22168706550573308,
+          "C": 0.1484375,
+          "generation_results": [
+            {
+              "generation_seed": 1001,
+              "H": 0.22178251147270203,
+              "C": 0.15625,
+              "categories": {
+                "counting": 0.28125,
+                "position": 0.125,
+                "attribute_binding": 0.21875,
+                "multi_object": 0
+              }
+            },
+            {
+              "generation_seed": 1002,
+              "H": 0.22159161953876416,
+              "C": 0.140625,
+              "categories": {
+                "counting": 0.21875,
+                "position": 0.09375,
+                "attribute_binding": 0.21875,
+                "multi_object": 0.03125
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "F": {
+      "H": 0.24760611018165946,
+      "C": 0.326171875,
+      "training_results": [
+        {
+          "training_seed": 42,
+          "H": 0.2480161586155494,
+          "C": 0.32421875,
+          "generation_results": [
+            {
+              "generation_seed": 1001,
+              "H": 0.24811506874859332,
+              "C": 0.3125,
+              "categories": {
+                "counting": 0.46875,
+                "position": 0.28125,
+                "attribute_binding": 0.46875,
+                "multi_object": 0.03125
+              }
+            },
+            {
+              "generation_seed": 1002,
+              "H": 0.2479172484825055,
+              "C": 0.3359375,
+              "categories": {
+                "counting": 0.4375,
+                "position": 0.15625,
+                "attribute_binding": 0.59375,
+                "multi_object": 0.15625
+              }
+            }
+          ]
+        },
+        {
+          "training_seed": 43,
+          "H": 0.24719606174776954,
+          "C": 0.328125,
+          "generation_results": [
+            {
+              "generation_seed": 1001,
+              "H": 0.2471330774575472,
+              "C": 0.28125,
+              "categories": {
+                "counting": 0.375,
+                "position": 0.21875,
+                "attribute_binding": 0.40625,
+                "multi_object": 0.125
+              }
+            },
+            {
+              "generation_seed": 1002,
+              "H": 0.24725904603799184,
+              "C": 0.375,
+              "categories": {
+                "counting": 0.53125,
+                "position": 0.21875,
+                "attribute_binding": 0.53125,
+                "multi_object": 0.21875
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "paired_vs_V": {
+    "Legacy": {
+      "per_training_seed": [
+        {
+          "training_seed": 42,
+          "H": -0.023212570101022734,
+          "C": -0.21875
+        },
+        {
+          "training_seed": 43,
+          "H": -0.03048873613898956,
+          "C": -0.23046875
+        }
+      ],
+      "H": -0.026850653120006146,
+      "C": -0.224609375
+    },
+    "F": {
+      "per_training_seed": [
+        {
+          "training_seed": 42,
+          "H": -0.003615422993898415,
+          "C": -0.046875
+        },
+        {
+          "training_seed": 43,
+          "H": -0.004979739896953106,
+          "C": -0.05078125
+        }
+      ],
+      "H": -0.0042975814454257605,
+      "C": -0.048828125
+    }
+  },
+  "source_sha256": {
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/final/model.safetensors": "6da1e9ed33d46aca0a778a474af739e168e1eb51018a859eaabacdd6ea99a088",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_42/seed_1001/quality.json": "73c7944c4532b3cac3113214cd0fc061b1e8bb11007b971fdebcfe663673b1b9",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_42/seed_1001/hps.json": "896c9aca013f0afe7f367ddbe16ff2026813eb1dfc347fc36869b9f510a2d3f0",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_42/seed_1001/composition.json": "350a6b51d31098e38c22b8b3c9a1f25345c890abbad883799cd213695baad8a3",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_42/seed_1001/quality_manifest.json": "51a04f36060bef6c0b2b1a2652205bbe74ed07c69d3e708f0363de5bd8074d38",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_42/seed_1002/quality.json": "cd22ff7a0e9d55c559b80f0438ba3f40d02444dda7677791f534e713b29bc8d1",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_42/seed_1002/hps.json": "79a4acfb7cedd5178773e6901c9815d125d0d4dae401e7560780c451db8dabae",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_42/seed_1002/composition.json": "77d75411c94d129157a2ace69d22ec13f976b60aaa26ce0b1c2ff49d383d5c0d",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_42/seed_1002/quality_manifest.json": "70096708f07998ad992d0f2e0eabadd90a11df2b3aaecc723c8c2bc1ffe31723",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/final/model.safetensors": "37af17d258e928fb887eae9b489c4f5322a22a3f0aba2dc2d06aebe1638b81e1",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_43/seed_1001/quality.json": "023043869a24aad571b46c6a77deda2e8be00baae4bd3e31b7c94b56ea956d19",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_43/seed_1001/hps.json": "431fbf376af336a6a1be460c02abebd2f4298be17dd65f869fc435ffd76400e2",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_43/seed_1001/composition.json": "febd130920c9f3a040a0ef645caa9b49011d88aee1d2f17caf1b8e5f69edab93",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_43/seed_1001/quality_manifest.json": "044c2141557c9c31fb25cc391b828bb2eea894d7445644aafcdbfe3bd8957aae",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_43/seed_1002/quality.json": "1b27a9b92a2728a7f86a889adc217afb35db8ceb1269ae89ce5811877af25d56",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_43/seed_1002/hps.json": "37936b29f6c8f694b6be7ee01204b75c51b56c49e29c77f5f4b962cae7ff4e5a",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_43/seed_1002/composition.json": "e4c0f03a3452b250684bff7df5d1af64ce0d4bcf90f568d319c136dfdcf1a6d6",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/V/seed_43/seed_1002/quality_manifest.json": "3c88d70155557bf7f11038e5688d7594e618662d4d9317a286c86dc9163965cb",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/final/model.safetensors": "77e5ee22df6aefd7e520a7afe6df9c40de7fde984588347982296d0fec50d327",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_42/seed_1001/quality.json": "213c42130486f9c60a3466056ed2fe5fd260382a1f118ccf3df8d97fe2a1776a",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_42/seed_1001/hps.json": "3dacafcfb8c982199aee7146c8ac7277cf0a319fb18a8d1eb4721effc1b73acf",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_42/seed_1001/composition.json": "bdb3a4a3ef20c43f90a34ce629c7335bce0d08404f66e7f98a1fc5cfe4be678c",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_42/seed_1001/quality_manifest.json": "66b291be96cc421647d754bb82d68a3937bd469f23074c37a3ae1f6071d3e871",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_42/seed_1002/quality.json": "9672b6b82395499e02f4871fd77b59b81c073cc067cb8c2368d9e6af42e05101",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_42/seed_1002/hps.json": "1c4f81df4e25eda68fab7d777334795bc26d95493ff0b4952996b4245845e54c",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_42/seed_1002/composition.json": "f0d9a7ac67ea9d6cd597d56382219a0bca759b48e25576b57509e69883d9e247",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_42/seed_1002/quality_manifest.json": "3f47c7e4645e673cb78134ec3efb3051c73e7c448e2162a1a002db784faff736",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/final/model.safetensors": "cf9627178a51ee6ea9608d165fdc7d0d0ae6dd7a0628926711f56e94aeb2d4cb",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_43/seed_1001/quality.json": "fc04190536420f4ec38e8b4987bb4565d6c9bb7c49e2c1cabb1f780adbae60d3",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_43/seed_1001/hps.json": "3294d204196d3d8e328565df042d267271c449f3ff2f1951562ae592d46df895",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_43/seed_1001/composition.json": "86ff894983c6ce6fd41fdf05ad25799d44924ccd745ea4c1ba683b10514603b5",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_43/seed_1001/quality_manifest.json": "093990559a36b57bee5c99c4738e13c1ba1a2b0452394ca607c0e5373779f231",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_43/seed_1002/quality.json": "49403886130a689e643a1afa796963d935545521f3d9c05c4367d66f543c5488",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_43/seed_1002/hps.json": "31c0b5eb54558335c339238f5fb1cdedd3e71d2922f3e55ba9d0eb3571d1a120",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_43/seed_1002/composition.json": "32e8cf4f72c697a270e54af6ac0a276bbbf15ea208b3d4ac234a9e23d7414852",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/Legacy/seed_43/seed_1002/quality_manifest.json": "5906f4083836050aa0cf65623e663de93b6c86328fa3695cecba44810a6c1015",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/final/model.safetensors": "fbfb66d579f074971a14f761507463088b0b8506b4d08d76cc1f0869e17b32f5",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_42/seed_1001/quality.json": "7d661b856bdec1b98c52c282ce78f9598e74d2dc827720877b77d05acad7a540",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_42/seed_1001/hps.json": "455921b51489ebaca35a65ad634401b56c714623becfb772d58b8e0dafe86147",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_42/seed_1001/composition.json": "b39cc538fb4af8b539fb10ccd425f2006a6024a877f5a48babf227fa18e405a5",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_42/seed_1001/quality_manifest.json": "3868006af6e4d17fe2140b450cbb2206186c19531a81c26a156d13bab2f50f1d",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_42/seed_1002/quality.json": "5091dccea395f21f62b718dd70c975015a5e19e331749cb64f70146a6b28258a",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_42/seed_1002/hps.json": "bb79bcddce3a107c282798a4bfc85818301a9dc621a0a9685ce05ccacf048f61",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_42/seed_1002/composition.json": "106925e2e82d755f5e62af21d40482a377d07d01b2dab5f70a5610e516a2fb31",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_42/seed_1002/quality_manifest.json": "543b395a23eb8b737d3ecdf7d888b7a4a76cd17741e2b3fef93a4540c6065294",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/final/model.safetensors": "8a2cadb2a6be626ca0fcebc15a5cd1bf3ead73611f06826bacf852aa689703fe",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_43/seed_1001/quality.json": "a52023d48b3fbd04a065640c2ccba0556663a080251673397a8193086777e030",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_43/seed_1001/hps.json": "26fbb85f7319f32294235ef1dcc7e1a71e06d3b033861a64c5204d87e2b1a456",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_43/seed_1001/composition.json": "d3d11dff7c5422a32f8d63230a5f5926bc6b2102d4c75f90a0638ce7cb7994f2",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_43/seed_1001/quality_manifest.json": "751dc8ad24b200a94c0cbdbb4102d94ccc501197984fb05b9823a5f1dae7d549",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_43/seed_1002/quality.json": "9d67cb6caa6765195e0c7a4d032bb5a74ce51106adf004d617832c9a87a5b213",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_43/seed_1002/hps.json": "aa2df6242ee1ed39557496957fc9c06627c36f15c4edfcafbf88fb939fa09055",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_43/seed_1002/composition.json": "a2ec37e66c5f40587ef8e9ee1943037859cf833ee51bdc1cffb0468ab5aeb0e3",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/confirmation_v2/F/seed_43/seed_1002/quality_manifest.json": "086b1e12db65db25d80c2340c33bd6e4e88bb6029273b12b3eef51fe271cbe63"
+  },
+  "inputs": {
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/confirmation.jsonl": "8663146fcabadcaacc528c97e0db7db2a0b70d7d1ddca599b28b94b9a4112d81",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/composition_calibration/confirmation.jsonl": "5e15ca076455dd7ce0a0be44ab0b3426ae6962994792eff0b321abdb72698d39"
+  },
+  "protocol": {
+    "pexels_sha256": "8663146fcabadcaacc528c97e0db7db2a0b70d7d1ddca599b28b94b9a4112d81",
+    "composition_sha256": "5e15ca076455dd7ce0a0be44ab0b3426ae6962994792eff0b321abdb72698d39",
+    "hps_sha256": "c57a38fb4a2f7e7c15bf00da2ea377cdf165448b4dd1052a484c215a998c9837",
+    "height": 512,
+    "width": 512,
+    "steps": 20,
+    "CFG": 4.0,
+    "counting_policy": "target_only_v2",
+    "quality_code_sha256": "378b17eea9c1f6423512258820deea1b62f579e69d1f2db838f123660b743cd1",
+    "composition_code_sha256": "f42528a664f67f1b138167d892c0b328e30a54c3b024d3c5c76126901c20460e",
+    "generate_code_sha256": "06e09b6b49490aafa143206110c4b5db5c72f5bf1171baec65746f89d98bbf45",
+    "generation_code_sha256": "00ce98aa0681578fee03a7e3a61f302acc5b1ef60f56fc8a40097e4dec27c31c",
+    "flux_code_sha256": "cae9edd69f626df924a3c268548eec0e571fc572d73c1304a57039ed7a30969a",
+    "scoring_code_sha256": "e820a075587e2211026a5939c645873f786610710d566ac0d360a57a1041e7a4",
+    "detector_sha256": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21",
+    "blip_sha256": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+  }
+}

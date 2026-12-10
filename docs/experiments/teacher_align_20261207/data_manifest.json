@@ -1,0 +1,40 @@
+{
+  "source_sha256": "6422e2a6634456c7cef5bb5b50b6d679796a921f6233c802443e25805f42d418",
+  "split_counts": {
+    "fit": 512,
+    "feature_val": 128,
+    "confirmation": 600,
+    "train": 147760
+  },
+  "old_seen_indices_count": 84807,
+  "old_seen_index_set_sha256": "ddd345d3a33114c203edbfde8333e0a560d35cd3e498c7b6521c28e0f1c21ddc",
+  "preparation_code_sha256": "b614f4304a79ef882192baf35d0af33f67189b52fefb8f229363023b9a6a1ee4",
+  "stochastic_code_sha256": "20e07bd5f52eb813f78da36ac7512e419185f0e6609beecaa2464d2ad46af520",
+  "old_plan_sources": {
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/resume/stochastic_plan.json": "300b3df40365f34630a5d07cf688a149b008a4a235403814b41c995c1b24ca6b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/resume/stochastic_plan.json": "300b3df40365f34630a5d07cf688a149b008a4a235403814b41c995c1b24ca6b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_42/training/resume/stochastic_plan.json": "300b3df40365f34630a5d07cf688a149b008a4a235403814b41c995c1b24ca6b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_42/training/resume/stochastic_plan.json": "300b3df40365f34630a5d07cf688a149b008a4a235403814b41c995c1b24ca6b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_42/training/resume/stochastic_plan.json": "300b3df40365f34630a5d07cf688a149b008a4a235403814b41c995c1b24ca6b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_42/training/resume/stochastic_plan.json": "300b3df40365f34630a5d07cf688a149b008a4a235403814b41c995c1b24ca6b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/resume/stochastic_plan.json": "300b3df40365f34630a5d07cf688a149b008a4a235403814b41c995c1b24ca6b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/resume/stochastic_plan.json": "ff34d7545e8a0a5e7343870a79b2040da03650baa54c95cbb6afee95de876a31",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/resume/stochastic_plan.json": "ff34d7545e8a0a5e7343870a79b2040da03650baa54c95cbb6afee95de876a31",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_43/training/resume/stochastic_plan.json": "ff34d7545e8a0a5e7343870a79b2040da03650baa54c95cbb6afee95de876a31",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_43/training/resume/stochastic_plan.json": "ff34d7545e8a0a5e7343870a79b2040da03650baa54c95cbb6afee95de876a31",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_43/training/resume/stochastic_plan.json": "ff34d7545e8a0a5e7343870a79b2040da03650baa54c95cbb6afee95de876a31",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_43/training/resume/stochastic_plan.json": "ff34d7545e8a0a5e7343870a79b2040da03650baa54c95cbb6afee95de876a31",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/resume/stochastic_plan.json": "ff34d7545e8a0a5e7343870a79b2040da03650baa54c95cbb6afee95de876a31"
+  },
+  "diagnostics_manifest_sha256": "a3d8e493b1115d3aefad38c0ea7a3f8e9d32a5a5aa53cd7cfa78cf5969f80b05",
+  "files": {
+    "train.jsonl": "c00902f1d70cc0bb9a0efbd048ffdab03e6d493e679af5ec97d2ce2db06b91f1",
+    "selection.jsonl": "d60de635eb3bcfaebd458d2b2a0f5b505bdb5b26ee87160c162cc14ca8813b3b",
+    "fit.jsonl": "c77e77c700056f506adcb3842dd6e1a450a60ac1481780c30dd22ef19fe2d582",
+    "feature_val.jsonl": "b2df439fbf01bd6a1e304546e5402434243596b1ad291b7c1c7593f9f3da5150",
+    "composition_selection.jsonl": "7fa130cabafa93b2e2e993f5c35e487bdf40edc51d23cae0043dae40a7845ba3",
+    "confirmation.jsonl": "db6d772aa562e081d3db977e045d4fa0143a7b5fe13144fc35aae05558f1930b",
+    "composition_confirmation.jsonl": "df0a611455f6a35a5680849686f4f14959fe98bd79fdad81b5a907cd5049503b"
+  },
+  "note": "New confirmation drawn from old-training unseen images; development inputs reused, not independent confirmation."
+}

@@ -1,0 +1,459 @@
+{
+  "status": "verified",
+  "archive": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/recovery/teacher_align_models.tar",
+  "archive_sha256": "249a41f716556737406b05610db97d284a5a36e592bd91a1ff5ef2f05054e007",
+  "bytes": 148045332480,
+  "members": [
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_273/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_273/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "9a041986887b3b6225c321cd07133f4b625aeab44341b5fdd0a5bed04b756343"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_273/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_273/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "ea11d8dfc80c9b4441fdfd6081691bb6efe0633df8475f8ba8288732154e71ef"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_273/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_273/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "a7bff24dc446667ef51ab0d9db6b2a67948421a0c86b35f66b94963a395a996a"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_274/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_274/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "ab57fe31e19a16f4ad7058da8351ed5ab8e98d3e1bd496ce69ee2c94239c3cbe"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_274/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_274/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "ea11d8dfc80c9b4441fdfd6081691bb6efe0633df8475f8ba8288732154e71ef"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_274/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_274/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "a7bff24dc446667ef51ab0d9db6b2a67948421a0c86b35f66b94963a395a996a"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_275/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_275/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "4b5c5951c63656a23876df04046187dccbc34aa3d5d7e456b6434d781bc489af"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_275/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_275/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "ea11d8dfc80c9b4441fdfd6081691bb6efe0633df8475f8ba8288732154e71ef"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_275/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_275/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "a7bff24dc446667ef51ab0d9db6b2a67948421a0c86b35f66b94963a395a996a"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_273/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_273/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "2c3f399c1f6a595cf43a29fa5d5f4ba11bedd6fb37a753a0d7d55e55ae13bdd4"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_273/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_273/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "2b7e426102229919617cb2096375e2f6d25fa378681ed3bc8c1660bb723407a4"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_273/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_273/training/final/prune_spec.json",
+      "bytes": 3194097,
+      "sha256": "53c9875640dda692bc0b5e201f9912ca29330ce0804d2907b4be95a8ef4fe1d1"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_274/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_274/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "0c7cfdd829bb05bb78fc214c808bb0454b60d706393f67f630d370aa3a4dc664"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_274/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_274/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "29c8fb01f4d9a0d42060a699e335ea9b86f696d6af7d06bdd654a4c9bedf06d0"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_274/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_274/training/final/prune_spec.json",
+      "bytes": 3194097,
+      "sha256": "53c9875640dda692bc0b5e201f9912ca29330ce0804d2907b4be95a8ef4fe1d1"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_275/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_275/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "40019b3fba3ccdc0f9be6f6c1fa991edc99c8253d086b4f9e9711c54071fe616"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_275/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_275/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "5b576768a6ad9d21151f0ab9e435f84cf2ea60bae9a7954cfa1715b82cca19b8"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_275/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_275/training/final/prune_spec.json",
+      "bytes": 3194097,
+      "sha256": "53c9875640dda692bc0b5e201f9912ca29330ce0804d2907b4be95a8ef4fe1d1"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_273/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_273/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "39ba26c58d69ff9cde7d5c2a9c45dee2d2710a8f5090e499fabd635d6cf5ca1b"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_273/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_273/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "be02cf67ab156ff436d3d01da8a3be86e3a64c5e3859b57efbeff27798de6b7e"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_273/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_273/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "281a8f4c0f8906389b99a69268d11e6270a052f25fc3f1465bed1ac0b23ba8c6"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_274/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_274/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "70ad5e8f7b480858f8eaf527e1cd575f318858378c780719c8f2222e01e815ff"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_274/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_274/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "9cbf3dcf2ef846785ff7d5448bc661f286bbb6d17694fd5be9917d7c079b1b91"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_274/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_274/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "281a8f4c0f8906389b99a69268d11e6270a052f25fc3f1465bed1ac0b23ba8c6"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_275/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_275/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "b61d8615ae9e6a86d795c2080634403f10bee80eaeb266b5cd9b2055acf4054a"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_275/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_275/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "c14dc4e08e8ccbc3b99f664460bf0c5be94c12ad0bfd587b4178a83e6d371ed4"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_275/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_275/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "281a8f4c0f8906389b99a69268d11e6270a052f25fc3f1465bed1ac0b23ba8c6"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_173/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_173/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "e231c36113e06f553c30a1921d5ef366c62c90b5056c1d83ae8b62341d2d81ff"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_173/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_173/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "ea11d8dfc80c9b4441fdfd6081691bb6efe0633df8475f8ba8288732154e71ef"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_173/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_173/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "a7bff24dc446667ef51ab0d9db6b2a67948421a0c86b35f66b94963a395a996a"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_174/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_174/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "0816ce977455c8f4c247d80e1141c5ed47df7453af3fb7eb6fa7919d7bc1efff"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_174/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_174/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "ea11d8dfc80c9b4441fdfd6081691bb6efe0633df8475f8ba8288732154e71ef"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_174/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4/seed_174/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "a7bff24dc446667ef51ab0d9db6b2a67948421a0c86b35f66b94963a395a996a"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_173/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_173/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "ba47cd1f99364934c20e8027adee93941e02823c7b41c0de2665f34cdaf28d34"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_173/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_173/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "97a0f591913a232e1e7bc424d4069e4d9582c3b36437b8ceb2183f473f74b06a"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_173/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_173/training/final/prune_spec.json",
+      "bytes": 3194097,
+      "sha256": "53c9875640dda692bc0b5e201f9912ca29330ce0804d2907b4be95a8ef4fe1d1"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_174/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_174/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "cfbf8c0bc9bce51f125b8e4c15324ca53892d55336f2812d9c3542244fcd4a61"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_174/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_174/training/final/projectors.pt",
+      "bytes": 113248572,
+      "sha256": "82ba7ff931993e962a405f6f982a4ce5b30b511a826d54f28fe6b4fb00916ce7"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_174/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V4H4/seed_174/training/final/prune_spec.json",
+      "bytes": 3194097,
+      "sha256": "53c9875640dda692bc0b5e201f9912ca29330ce0804d2907b4be95a8ef4fe1d1"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_173/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_173/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "f92e2f6f47037ed5daf401077fce4ac52ab5f9339aab4300770700fd6557d0d3"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_173/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_173/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "38cd82f7384c33cfa4e4e9ff080eddd2d923e6631ffb3e7b4892990e6c649942"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_173/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_173/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "281a8f4c0f8906389b99a69268d11e6270a052f25fc3f1465bed1ac0b23ba8c6"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_174/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_174/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "545c482f3b096c01945cf3affc12887e81c173b51d40ae5da67660637c783258"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_174/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_174/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "a36c82f03f379c9e299f970808b430c5cd9aefa7e6daedf822a3c90ed9504f37"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_174/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9/seed_174/training/final/prune_spec.json",
+      "bytes": 3194081,
+      "sha256": "281a8f4c0f8906389b99a69268d11e6270a052f25fc3f1465bed1ac0b23ba8c6"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_173/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_173/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "859c1fd174d1d4d82387129cecf7f3c7e42cdc92772a2fd663006ee931d71c27"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_173/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_173/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "dc24c2a2e4ff140a238143cfd55dfd74c936d420f28dbbe789141d14535474d1"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_173/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_173/training/final/prune_spec.json",
+      "bytes": 3194096,
+      "sha256": "3891d7597b1934c126e90140a01b01a2d944991f63c24ce62b5c5c45f25fc0ca"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_174/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_174/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "cccf59567cda70d0ffd52d93498ed20b2fae4c007c4694575c45f34c440cd62e"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_174/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_174/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "2bb18a7dff59494fcee9bb2cc8103ebda812dd6bd5e52b1c169022da166beefc"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_174/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage1/V9H9/seed_174/training/final/prune_spec.json",
+      "bytes": 3194096,
+      "sha256": "3891d7597b1934c126e90140a01b01a2d944991f63c24ce62b5c5c45f25fc0ca"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_173/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_173/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "2ab04885e931a75159dcf646fbb3802881d82bb169da15c5a96ae7a0e40d701a"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_173/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_173/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "12b1df2ccbb25653dcdbd6295955da9c2526af5163f66bec10bf11ddf1ead897"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_173/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_173/training/final/prune_spec.json",
+      "bytes": 3194364,
+      "sha256": "7935a27a6f0e1ce741a55da3872eafecebcb235bcf7fb76fcd1b57ac472c24b4"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_174/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_174/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "20babb5ff68b24adfa915a32a731531259d47bf5f5eb41f01983a87b5145dc65"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_174/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_174/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "12b1df2ccbb25653dcdbd6295955da9c2526af5163f66bec10bf11ddf1ead897"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_174/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/F/seed_174/training/final/prune_spec.json",
+      "bytes": 3194364,
+      "sha256": "7935a27a6f0e1ce741a55da3872eafecebcb235bcf7fb76fcd1b57ac472c24b4"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_173/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_173/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "c16a895516b7c0a892ad5a7eec7a48852eac6e9dc771423c4ecab8e21d9a4a5d"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_173/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_173/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "5c21430510201bd7536f8aecd27c6f346e67aa70dbf177b2e749697d0272b4f7"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_173/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_173/training/final/prune_spec.json",
+      "bytes": 3194365,
+      "sha256": "c4a2818f089aac2574d06222744651c45c06d837fa7aabe53198d50f49f461d6"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_174/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_174/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "75ce50c5dc69256c938acc942ce00131c1fc30d3023b681e0bd4ad3832ce0142"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_174/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_174/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "0cfde410e465977125bce25bab32902337f50c20985d2d7eeb2e1a19d1fff155"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_174/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/M/seed_174/training/final/prune_spec.json",
+      "bytes": 3194365,
+      "sha256": "c4a2818f089aac2574d06222744651c45c06d837fa7aabe53198d50f49f461d6"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/probe/seed_173/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/probe/seed_173/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "af7e0cf1fe35c7b6f6c94bfba172c8a239cf95e8196bd457d5ceee5946cd0c9e"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/probe/seed_173/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/probe/seed_173/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "3adb236bab619872d05146211574854231904f9b7e669705d826ef837ab2323d"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_MF/probe/seed_173/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_MF/probe/seed_173/training/final/prune_spec.json",
+      "bytes": 3194366,
+      "sha256": "f28e14ef77166387da27634a9d08b0119a4fec9d4c4763c2ce0e86f6ec73b6f5"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_P/probe/seed_173/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_P/probe/seed_173/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "12becbdce982b1a0f786da2458f8d6d8d0e9fe70642804f4ceefbe0d95b46ed1"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_P/probe/seed_173/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_P/probe/seed_173/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "e3f628c88f3248097eab4323ea4c092efeab98088d3fe551459a48d0e8f54eff"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_P/probe/seed_173/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_P/probe/seed_173/training/final/prune_spec.json",
+      "bytes": 3194331,
+      "sha256": "5e9e6f7db7e3d95c053fc1893e90e9d1a92d4795268a9053945e1dd53d1210e9"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_173/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_173/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "e3f206647cdedf5359bf20835b753c662d4322c92e198e3076c827ee53e76668"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_173/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_173/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "450b596fe67b69a155abb1482520cdf05e92fa4d6c59b01e7b52ce1760cf7966"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_173/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_173/training/final/prune_spec.json",
+      "bytes": 3194330,
+      "sha256": "d625025fbe04200b6074325be6c17e1e53b2da9ce8ee1d20e0b20b756dd06037"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_174/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_174/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "0b112fdf1c7815df78bf2dc90b632310f01e644ca46f733ea37222a415f2567e"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_174/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_174/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "a1c38d7330f9ea349d289bd718e2e0287fdba0ae3219c53673d094280cf1896b"
+    },
+    {
+      "member": "ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_174/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/stage2_P/training_runs/seed_174/training/final/prune_spec.json",
+      "bytes": 3194330,
+      "sha256": "d625025fbe04200b6074325be6c17e1e53b2da9ce8ee1d20e0b20b756dd06037"
+    }
+  ],
+  "note": "Local only. Evidence holds code, configs, logs, diagnostics and evaluation images but no base teacher/student weights or dataset shards; models hold final student checkpoints only, no optimizer resume state. External recovery also needs base weights and the Pexels source."
+}

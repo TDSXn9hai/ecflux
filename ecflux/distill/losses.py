@@ -107,17 +107,39 @@ class DistillLoss(nn.Module):
         return w
 
     def forward(self, step, v_s, v_t, rec_s, teacher_hidden: dict, teacher_attn: dict, target=None,
-                head_index: dict | None = None):
+                head_index: dict | None = None, *, return_terms=False):
         w = self.weights(step)
+        terms = {}
+        if return_terms:
+            if w["gt"] > 0 and target is None:
+                raise ValueError("active gt loss requires target")
+            if w["hid"] > 0:
+                if len(self.s_hidden) != len(self.t_hidden):
+                    raise ValueError("hidden pairing length mismatch")
+                if not self.s_hidden or self.projectors is None:
+                    raise ValueError("active hidden loss requires hidden pairs and projectors")
+                for sn, tn in zip(self.s_hidden, self.t_hidden):
+                    if sn not in rec_s.hidden or tn not in teacher_hidden:
+                        raise KeyError(f"missing hidden pair: {sn} <-> {tn}")
+            if w["attn"] > 0:
+                if not self.attn_layers:
+                    raise ValueError("active attention loss requires attention layers")
+                for l in self.attn_layers:
+                    if l not in rec_s.attn or l not in teacher_attn:
+                        raise KeyError(f"missing attention layer: {l}")
         logs, total = {}, 0.0
         if w["vel"] > 0:
             l_vel = velocity_loss(v_s, v_t)
             total = total + w["vel"] * l_vel
             logs["loss_vel"] = l_vel.item()
+            if return_terms:
+                terms["vel"] = l_vel
         if w["gt"] > 0 and target is not None:
             l_gt = velocity_loss(v_s, target)
             total = total + w["gt"] * l_gt
             logs["loss_gt"] = l_gt.item()
+            if return_terms:
+                terms["gt"] = l_gt
         if w["hid"] > 0 and self.s_hidden:
             l_hid = 0.0
             for sn, tn in zip(self.s_hidden, self.t_hidden):
@@ -125,6 +147,8 @@ class DistillLoss(nn.Module):
                 l_hid = l_hid + hidden_loss(h_s, teacher_hidden[tn].to(h_s.device), self.cfg.get("hidden_kind", "cos"))
             total = total + w["hid"] * l_hid
             logs["loss_hid"] = float(l_hid.detach()) if torch.is_tensor(l_hid) else l_hid
+            if return_terms:
+                terms["hid"] = l_hid
         if w["attn"] > 0 and self.attn_layers:
             l_attn = 0.0
             for l in self.attn_layers:
@@ -135,7 +159,9 @@ class DistillLoss(nn.Module):
                     (head_index or {}).get(l), self.cfg.get("attn_reduction", "mean"), self.cfg.get("attn_kind", "fro"))
             total = total + w["attn"] * l_attn
             logs["loss_attn"] = float(l_attn.detach()) if torch.is_tensor(l_attn) else l_attn
+            if return_terms:
+                terms["attn"] = l_attn
         if not torch.is_tensor(total):  # 所有项权重为 0（如消融 + 递进权重尚未升起）时保持计算图有效
             total = v_s.float().sum() * 0.0
         logs.update({f"w_{k}": v for k, v in w.items()})
-        return total, logs
+        return (total, logs, terms) if return_terms else (total, logs)

@@ -1,0 +1,49 @@
+_base_: /root/paddlejob/workspace/env_run/ecflux/ecflux_distill_worktree/configs/distill.yaml
+data:
+  max_sequence_length: 512
+  mode: online
+  resolution: 512
+  sources:
+  - /root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/data/train.jsonl
+distill:
+  lambda_attn: 0.0
+  lambda_gt: 0.0
+  lambda_hid: 0.0
+  lambda_vel: 1.0
+  progressive: true
+  ramp_end: 500
+  ramp_start: 100
+  student_hidden_layers:
+  - double:3
+  - double:4
+  - single:11
+  teacher_hidden_layers:
+  - double:3
+  - double:4
+  - single:11
+  use_attn: false
+  use_hid: false
+  use_vel: true
+dtype: bf16
+paths:
+  student_pipeline: /root/paddlejob/workspace/env_run/ecflux/ecflux_repo/weights/FLUX.2-klein-base-4B
+  teacher_pipeline: /root/paddlejob/workspace/env_run/ecflux/ecflux_repo/weights/FLUX.2-klein-base-4B
+seed: 173
+student: /root/paddlejob/workspace/env_run/ecflux/ecflux_repo/weights/hf_models/ecflux/stage5_main_pruned
+teacher:
+  embeds_key: prompt_embeds
+  strict_embeds: true
+train:
+  deadline_utc: '2026-12-12T19:05:34+00:00'
+  deterministic_plan: true
+  global_batch_size: 64
+  log_every: 10
+  max_steps: 800
+  micro_batch_size: 1
+  mixed_precision: bf16
+  num_workers: 0
+  save_every: 200
+  use_8bit_adam: true
+  warmup_steps: 100
+wandb:
+  enabled: false

@@ -1,0 +1,58 @@
+{
+  "status": "verified",
+  "calibrations": {
+    "4": {
+      "historical_code_sha": "b250e10d2bcc5041e5c3851966183ea6d8499c41484ed24d5d2d4efc34cd1b0f",
+      "guarded_current_code_sha": "19bdb2e3d4a1b6a8c7cb3ab1b2ade02c888f8c51dc7ecbd7ad3971d564fe77cf",
+      "all_prior_records_pass_near_zero_guard": true
+    },
+    "9": {
+      "historical_code_sha": "b250e10d2bcc5041e5c3851966183ea6d8499c41484ed24d5d2d4efc34cd1b0f",
+      "guarded_current_code_sha": "19bdb2e3d4a1b6a8c7cb3ab1b2ade02c888f8c51dc7ecbd7ad3971d564fe77cf",
+      "all_prior_records_pass_near_zero_guard": true
+    }
+  },
+  "results": {
+    "V4/173": {
+      "H": 0.2569164329022169,
+      "C": 0.4296875,
+      "model_sha": "e231c36113e06f553c30a1921d5ef366c62c90b5056c1d83ae8b62341d2d81ff"
+    },
+    "V4H4/173": {
+      "H": 0.2570565475523472,
+      "C": 0.4296875,
+      "model_sha": "ba47cd1f99364934c20e8027adee93941e02823c7b41c0de2665f34cdaf28d34"
+    },
+    "V9/173": {
+      "H": 0.2542711439356208,
+      "C": 0.4765625,
+      "model_sha": "f92e2f6f47037ed5daf401077fce4ac52ab5f9339aab4300770700fd6557d0d3"
+    },
+    "V9H9/173": {
+      "H": 0.24771978273987771,
+      "C": 0.4296875,
+      "model_sha": "859c1fd174d1d4d82387129cecf7f3c7e42cdc92772a2fd663006ee931d71c27"
+    },
+    "V4/174": {
+      "H": 0.2570619383454323,
+      "C": 0.4140625,
+      "model_sha": "0816ce977455c8f4c247d80e1141c5ed47df7453af3fb7eb6fa7919d7bc1efff"
+    },
+    "V4H4/174": {
+      "H": 0.25673952281475065,
+      "C": 0.4375,
+      "model_sha": "cfbf8c0bc9bce51f125b8e4c15324ca53892d55336f2812d9c3542244fcd4a61"
+    },
+    "V9/174": {
+      "H": 0.25444567799568174,
+      "C": 0.421875,
+      "model_sha": "545c482f3b096c01945cf3affc12887e81c173b51d40ae5da67660637c783258"
+    },
+    "V9H9/174": {
+      "H": 0.24396158400923013,
+      "C": 0.3359375,
+      "model_sha": "cccf59567cda70d0ffd52d93498ed20b2fae4c007c4694575c45f34c440cd62e"
+    }
+  },
+  "note": "Historical calibration code reconstructed by reversing only the near-zero rejection added after calibration; all records pass the new guard. HPS uses 400 Pexels records, not all 528 records."
+}

@@ -1,0 +1,433 @@
+{
+  "note": "Independent confirmation on frozen 600 Pexels + 128 composition inputs; C is an operational detector/VQA proxy, not official GenEval or human truth.",
+  "per_run": {
+    "V4H4/273": {
+      "H": 0.2601899672796329,
+      "C": 0.50390625,
+      "generation_results": [
+        {
+          "H": 0.26110536923011146,
+          "C": 0.484375,
+          "categories": {
+            "multi_object": 0.375,
+            "counting": 0.5625,
+            "attribute_binding": 0.5625,
+            "position": 0.4375
+          },
+          "seed": 2001,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_273/training/final",
+          "protocol_sha256": "ebd50dc0639423a71cdea24ab5ce0240406db05a96c91d836d182bf0dc7d5eb2",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        },
+        {
+          "H": 0.2592745653291543,
+          "C": 0.5234375,
+          "categories": {
+            "attribute_binding": 0.6875,
+            "multi_object": 0.375,
+            "counting": 0.625,
+            "position": 0.40625
+          },
+          "seed": 2002,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_273/training/final",
+          "protocol_sha256": "1bbadbcf7fa40d926530f1cd2c7f591259b4ee961e7f1547f645c0f90bb934d9",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        }
+      ],
+      "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_273/training/final"
+    },
+    "V4/274": {
+      "H": 0.25916938775529463,
+      "C": 0.546875,
+      "generation_results": [
+        {
+          "H": 0.2598789599786202,
+          "C": 0.609375,
+          "categories": {
+            "attribute_binding": 0.75,
+            "multi_object": 0.625,
+            "position": 0.46875,
+            "counting": 0.59375
+          },
+          "seed": 2001,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_274/training/final",
+          "protocol_sha256": "0457762074ee5794a05b2dc3f97dbe737a3076fc1e980599bfd3c023b625545f",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        },
+        {
+          "H": 0.25845981553196906,
+          "C": 0.484375,
+          "categories": {
+            "counting": 0.59375,
+            "position": 0.34375,
+            "multi_object": 0.28125,
+            "attribute_binding": 0.71875
+          },
+          "seed": 2002,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_274/training/final",
+          "protocol_sha256": "827e08b0d158459385aba28e11c5d8a466272ead7e823fc15e3856d5cf64eafa",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        }
+      ],
+      "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_274/training/final"
+    },
+    "V9/274": {
+      "H": 0.25589685616393887,
+      "C": 0.50390625,
+      "generation_results": [
+        {
+          "H": 0.2568058124432961,
+          "C": 0.5625,
+          "categories": {
+            "position": 0.40625,
+            "attribute_binding": 0.6875,
+            "counting": 0.65625,
+            "multi_object": 0.5
+          },
+          "seed": 2001,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_274/training/final",
+          "protocol_sha256": "9c84d30b090d7622ca516e0066335b6809c3a0089fa1f5cb8d4239dc05f7a919",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        },
+        {
+          "H": 0.2549878998845816,
+          "C": 0.4453125,
+          "categories": {
+            "multi_object": 0.21875,
+            "attribute_binding": 0.65625,
+            "position": 0.3125,
+            "counting": 0.59375
+          },
+          "seed": 2002,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_274/training/final",
+          "protocol_sha256": "f926be5efd8da95341605ef53354d7d7e62dabf72ab76aa278ba198a1cf676d8",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        }
+      ],
+      "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_274/training/final"
+    },
+    "V4H4/275": {
+      "H": 0.2592423496146997,
+      "C": 0.5546875,
+      "generation_results": [
+        {
+          "H": 0.2601555421203375,
+          "C": 0.578125,
+          "categories": {
+            "attribute_binding": 0.71875,
+            "counting": 0.6875,
+            "multi_object": 0.4375,
+            "position": 0.46875
+          },
+          "seed": 2001,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_275/training/final",
+          "protocol_sha256": "a1b9c424f5d441ccbcffb3cabed7ac734d7b7bec88011e6a252d9fb680c4e9bc",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        },
+        {
+          "H": 0.2583291571090619,
+          "C": 0.53125,
+          "categories": {
+            "multi_object": 0.34375,
+            "counting": 0.71875,
+            "position": 0.4375,
+            "attribute_binding": 0.625
+          },
+          "seed": 2002,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_275/training/final",
+          "protocol_sha256": "df86ca009c948b13ae4089d6bfd7d183cbf199abecd4c6e0fabbc3692ae9b2f3",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        }
+      ],
+      "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_275/training/final"
+    },
+    "V4/273": {
+      "H": 0.25970632271220284,
+      "C": 0.5078125,
+      "generation_results": [
+        {
+          "H": 0.2605356851468484,
+          "C": 0.53125,
+          "categories": {
+            "counting": 0.59375,
+            "position": 0.46875,
+            "attribute_binding": 0.6875,
+            "multi_object": 0.375
+          },
+          "seed": 2001,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_273/training/final",
+          "protocol_sha256": "8f2097c4f3e1349a5fb4d099feba18eb5aaf652200b25412fffd12270f65bc18",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        },
+        {
+          "H": 0.25887696027755736,
+          "C": 0.484375,
+          "categories": {
+            "multi_object": 0.34375,
+            "counting": 0.59375,
+            "attribute_binding": 0.625,
+            "position": 0.375
+          },
+          "seed": 2002,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_273/training/final",
+          "protocol_sha256": "404a8f158f97995aa6d204dfb4fc365c08fa9a5c7d0eaeecfb439ee4d46a35eb",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        }
+      ],
+      "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_273/training/final"
+    },
+    "V9/273": {
+      "H": 0.2561610030258695,
+      "C": 0.53515625,
+      "generation_results": [
+        {
+          "H": 0.25733956118424733,
+          "C": 0.578125,
+          "categories": {
+            "counting": 0.625,
+            "position": 0.53125,
+            "attribute_binding": 0.6875,
+            "multi_object": 0.46875
+          },
+          "seed": 2001,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_273/training/final",
+          "protocol_sha256": "5ee8022be6ee8fd1e055fba48a4248d13366c25d1d8140a0ac42b6c5f60627a7",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        },
+        {
+          "H": 0.2549824448674917,
+          "C": 0.4921875,
+          "categories": {
+            "position": 0.34375,
+            "counting": 0.59375,
+            "attribute_binding": 0.71875,
+            "multi_object": 0.3125
+          },
+          "seed": 2002,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_273/training/final",
+          "protocol_sha256": "f5479c8b5b07f6c0c35a9ae954091e521fd7305a9cabca47bfc748ae564e5259",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        }
+      ],
+      "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_273/training/final"
+    },
+    "V4H4/274": {
+      "H": 0.25977005279312526,
+      "C": 0.53125,
+      "generation_results": [
+        {
+          "H": 0.26083147458732125,
+          "C": 0.5703125,
+          "categories": {
+            "counting": 0.59375,
+            "attribute_binding": 0.78125,
+            "position": 0.4375,
+            "multi_object": 0.46875
+          },
+          "seed": 2001,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_274/training/final",
+          "protocol_sha256": "3031d0c945b2fbf890e77d8195bce610f4bf6361950479a4e5eaed1ca225f5e8",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        },
+        {
+          "H": 0.2587086309989293,
+          "C": 0.4921875,
+          "categories": {
+            "position": 0.34375,
+            "counting": 0.59375,
+            "attribute_binding": 0.6875,
+            "multi_object": 0.34375
+          },
+          "seed": 2002,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_274/training/final",
+          "protocol_sha256": "6e1e427f57475b45958e4553ccd6de013f6e70eadf5e2bcbf0021f4e727016cc",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        }
+      ],
+      "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4H4/seed_274/training/final"
+    },
+    "V4/275": {
+      "H": 0.2585344288373987,
+      "C": 0.53515625,
+      "generation_results": [
+        {
+          "H": 0.2590451975663503,
+          "C": 0.6015625,
+          "categories": {
+            "counting": 0.6875,
+            "position": 0.59375,
+            "multi_object": 0.4375,
+            "attribute_binding": 0.6875
+          },
+          "seed": 2001,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_275/training/final",
+          "protocol_sha256": "dc8a9bea3d4408cfc373752bbba14b7e820048c5317c54b1f90c45c9c42d7d78",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        },
+        {
+          "H": 0.2580236601084471,
+          "C": 0.46875,
+          "categories": {
+            "counting": 0.6875,
+            "multi_object": 0.3125,
+            "position": 0.34375,
+            "attribute_binding": 0.53125
+          },
+          "seed": 2002,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_275/training/final",
+          "protocol_sha256": "d712bbd1f61f37596292ed7c430ce0c65cf7aa23f9cbf5f49eed08b63ac17726",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        }
+      ],
+      "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V4/seed_275/training/final"
+    },
+    "V9/275": {
+      "H": 0.2559372616186738,
+      "C": 0.51953125,
+      "generation_results": [
+        {
+          "H": 0.2569786197443803,
+          "C": 0.5859375,
+          "categories": {
+            "multi_object": 0.5625,
+            "position": 0.5,
+            "counting": 0.6875,
+            "attribute_binding": 0.59375
+          },
+          "seed": 2001,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_275/training/final",
+          "protocol_sha256": "67d396fb5acfd820a3c247b5e268f10e7594319c17fcdc202296d68bd6394998",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        },
+        {
+          "H": 0.2548959034929673,
+          "C": 0.453125,
+          "categories": {
+            "attribute_binding": 0.625,
+            "position": 0.375,
+            "multi_object": 0.21875,
+            "counting": 0.59375
+          },
+          "seed": 2002,
+          "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_275/training/final",
+          "protocol_sha256": "eedee902c14875f0537c36561f79efe4f08987c02c0ccd2b472722e67bb14645",
+          "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+        }
+      ],
+      "student": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/teacher_align_20261207/confirmation/V9/seed_275/training/final"
+    }
+  },
+  "groups": {
+    "V4": {
+      "H": 0.25913671310163205,
+      "C": 0.5299479166666666,
+      "per_seed": [
+        {
+          "seed": 273,
+          "H": 0.25970632271220284,
+          "C": 0.5078125
+        },
+        {
+          "seed": 274,
+          "H": 0.25916938775529463,
+          "C": 0.546875
+        },
+        {
+          "seed": 275,
+          "H": 0.2585344288373987,
+          "C": 0.53515625
+        }
+      ]
+    },
+    "V4H4": {
+      "H": 0.2597341232291526,
+      "C": 0.5299479166666666,
+      "per_seed": [
+        {
+          "seed": 273,
+          "H": 0.2601899672796329,
+          "C": 0.50390625
+        },
+        {
+          "seed": 274,
+          "H": 0.25977005279312526,
+          "C": 0.53125
+        },
+        {
+          "seed": 275,
+          "H": 0.2592423496146997,
+          "C": 0.5546875
+        }
+      ]
+    },
+    "V9": {
+      "H": 0.2559983736028274,
+      "C": 0.51953125,
+      "per_seed": [
+        {
+          "seed": 273,
+          "H": 0.2561610030258695,
+          "C": 0.53515625
+        },
+        {
+          "seed": 274,
+          "H": 0.25589685616393887,
+          "C": 0.50390625
+        },
+        {
+          "seed": 275,
+          "H": 0.2559372616186738,
+          "C": 0.51953125
+        }
+      ]
+    }
+  },
+  "paired_vs_V4": {
+    "V4H4": {
+      "per_seed": [
+        {
+          "seed": 273,
+          "dH": 0.0004836445674300527,
+          "dC": -0.00390625
+        },
+        {
+          "seed": 274,
+          "dH": 0.0006006650378306277,
+          "dC": -0.015625
+        },
+        {
+          "seed": 275,
+          "dH": 0.0007079207773010299,
+          "dC": 0.01953125
+        }
+      ],
+      "dH": 0.0005974101275205701,
+      "dC": 0.0,
+      "all_seed_C_nonnegative": false,
+      "all_seed_H_within_tolerance": true
+    },
+    "V9": {
+      "per_seed": [
+        {
+          "seed": 273,
+          "dH": -0.0035453196863333147,
+          "dC": 0.02734375
+        },
+        {
+          "seed": 274,
+          "dH": -0.003272531591355765,
+          "dC": -0.04296875
+        },
+        {
+          "seed": 275,
+          "dH": -0.002597167218724883,
+          "dC": -0.015625
+        }
+      ],
+      "dH": -0.0031383394988046542,
+      "dC": -0.010416666666666666,
+      "all_seed_C_nonnegative": false,
+      "all_seed_H_within_tolerance": false
+    }
+  }
+}

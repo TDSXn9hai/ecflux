@@ -6,9 +6,12 @@
 """
 
 import itertools
+import json
 import logging
 import os
 import random
+import time
+from datetime import datetime
 
 import torch
 from torch.utils.data import DataLoader, Dataset
@@ -18,10 +21,47 @@ from ..hooks import FeatureRecorder, block_map
 from ..pruning.prune_ops import save_pruned_transformer
 from ..utils import Tracker, build_optimizer, build_scheduler, count_params, peak_memory_gb
 from .losses import DistillLoss, HiddenProjectors
+from .stochastic import StochasticPlan
 
 logger = logging.getLogger("ecflux")
 
 DEFAULT_STUDENT_HIDDEN = ["double:3", "double:4", "single:11"]  # G2 末尾、G3 末尾、G5 中间
+
+
+def require_teacher_embeddings(batch, key, expected_width):
+    if key not in batch:
+        raise KeyError(f"required teacher embedding missing: {key}")
+    value = batch[key]
+    if not torch.is_tensor(value) or value.ndim != 3 or value.shape[-1] != expected_width:
+        raise ValueError("teacher embedding shape/width mismatch")
+    return value
+
+
+def initialize_projectors(projectors, cfg):
+    path = cfg.get("projectors_init")
+    if path is None:
+        return None
+    import hashlib
+    from pathlib import Path
+    path = Path(path)
+    if not path.is_absolute() or not path.is_file():
+        raise FileNotFoundError(path)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if cfg.get("projectors_init_sha256") != digest:
+        raise ValueError("projector initialization checksum mismatch")
+    projectors.load_state_dict(torch.load(path, map_location="cpu", weights_only=True), strict=True)
+    return {"path": str(path), "sha256": digest}
+
+
+def require_fresh_output(path):
+    from pathlib import Path
+    path = Path(path)
+    if path.exists() and any(p.name != "run_config.json" for p in path.iterdir()):
+        raise ValueError("fresh projector experiment refuses existing training/resume output")
+
+
+def configure_projector_trainability(projectors, cfg):
+    projectors.requires_grad_(not cfg.get("freeze_projectors", False))
 
 
 def model_depth(model_or_cfg) -> tuple[int, int]:
@@ -99,6 +139,8 @@ class Distiller:
         k = int(dcfg.get("attn_k", 2))
         self.attn_layers = [l for l in range(k) if l in bm["double"]]
         self.projectors = HiddenProjectors(self.s_hidden, hidden_dim(student.config), hidden_dim(t_cfg)).to(device)
+        self.projector_initialization = initialize_projectors(self.projectors, dcfg)
+        configure_projector_trainability(self.projectors, dcfg)
         self.loss = DistillLoss(dcfg, self.projectors, self.s_hidden, self.t_hidden, self.attn_layers)
         self.query_stride = int(dcfg.get("attn_query_stride", 2))
         self.t_embeds_key = cfg.get("teacher", {}).get("embeds_key", "prompt_embeds")
@@ -123,7 +165,11 @@ class Distiller:
             hid = {n: batch[f"th:{n}"] for n in self.t_hidden if f"th:{n}" in batch}
             att = {l: batch[f"ta:{l}"] for l in self.attn_layers if f"ta:{l}" in batch}
             return v_t, hid, att
-        emb = batch.get(self.t_embeds_key, batch.get("prompt_embeds")).to(self.device, fb["prompt_embeds"].dtype)
+        if self.cfg.get("teacher", {}).get("strict_embeds", False):
+            emb = require_teacher_embeddings(batch, self.t_embeds_key, int(self.teacher.config.joint_attention_dim))
+        else:
+            emb = batch.get(self.t_embeds_key, batch.get("prompt_embeds"))
+        emb = emb.to(self.device, fb["prompt_embeds"].dtype)
         txt_ids = prepare_text_ids(emb).to(self.device)
         use_attn = self.loss.weights(10**9)["attn"] > 0
         with FeatureRecorder(self.teacher, self.t_hidden, self.attn_layers if use_attn else [],
@@ -131,7 +177,7 @@ class Distiller:
             v_t = fm_forward(self.teacher, fb, prompt_embeds=emb, txt_ids=txt_ids)
         return v_t, dict(rec.hidden), dict(rec.attn)
 
-    def compute(self, batch: dict, step: int, generator=None):
+    def compute(self, batch: dict, step: int, generator=None, *, return_terms=False, robust_generator=None):
         dcfg = self.cfg["distill"]
         dtype = next(self.student.parameters()).dtype
         fb = prepare_fm_batch(batch, self.device, dtype, generator, self.cfg.get("timesteps"))
@@ -139,10 +185,14 @@ class Distiller:
         x_in = fb["x_t"]
         sigma = float(dcfg.get("robust_sigma", 0.01))
         if dcfg.get("robust", True) and sigma > 0:
-            x_in = x_in + sigma * torch.randn_like(x_in)
+            perturbation = (torch.randn_like(x_in) if robust_generator is None else
+                            torch.randn(x_in.shape, generator=robust_generator, device="cpu",
+                                        dtype=x_in.dtype).to(x_in.device))
+            x_in = x_in + sigma * perturbation
         self.s_rec.clear()
         v_s = fm_forward(self.student, fb, x_t=x_in)
-        return self.loss(step, v_s, v_t, self.s_rec, t_hid, t_att, fb["target"], self.head_index())
+        return self.loss(step, v_s, v_t, self.s_rec, t_hid, t_att, fb["target"], self.head_index(),
+                         return_terms=return_terms)
 
     def close(self):
         self.s_rec.__exit__(None, None, None)
@@ -191,7 +241,25 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
     损失按全局 micro-batch 数归一化后梯度求和，各卡优化器状态保持一致。
     out_dir/resume/ 每 save_every 步覆盖保存一次（权重 + 投影 + 优化器 + 调度器），重启时自动续训。"""
     tcfg = cfg["train"]
+    if tcfg.get("require_fresh", False):
+        require_fresh_output(out_dir)
     dist, rank, world = _dist()
+    seed = int(cfg.get("seed", 0))
+    plan = (StochasticPlan(seed, len(dataset), int(tcfg.get("global_batch_size", 64)),
+                           int(tcfg.get("micro_batch_size", 1)), world)
+            if tcfg.get("deterministic_plan", False) else None)
+    if plan is not None:
+        from ..data import CachedLatentDataset
+        if (isinstance(dataset, OfflineTeacherDataset)
+            or isinstance(dataset, CachedLatentDataset) and len(dataset.files) != 1
+            or tcfg.get("mixed_precision", "bf16") == "fp16"):
+            raise ValueError("deterministic_plan requires deterministic raw/single-root cache and bf16/no precision")
+    deadline = None
+    if tcfg.get("deadline_utc"):
+        dt = datetime.fromisoformat(str(tcfg["deadline_utc"]).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            raise ValueError("deadline requires timezone")
+        deadline = dt.timestamp()
     student.to(device).train()
     student.requires_grad_(True)
     if teacher is not None:
@@ -199,20 +267,32 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
     if tcfg.get("gradient_checkpointing", True):
         student.enable_gradient_checkpointing()
     distiller = Distiller(student, teacher, cfg, device)
+    distiller.plan = plan
     params = list(student.parameters()) + list(distiller.projectors.parameters())
+    if plan is not None and dist is not None:
+        with torch.no_grad():
+            for tensor in params + list(student.buffers()) + list(distiller.projectors.buffers()):
+                dist.broadcast(tensor, src=0)
+        state = torch.stack([p.detach().float().sum() for p in params[::max(1, len(params)//16)]])
+        lo, hi = state.clone(), state.clone()
+        dist.all_reduce(lo, op=dist.ReduceOp.MIN)
+        dist.all_reduce(hi, op=dist.ReduceOp.MAX)
+        if not torch.equal(lo, hi):
+            raise ValueError("initial rank parameters differ")
+        logger.info("deterministic initial student/projector broadcast verified")
     opt = build_optimizer(params, tcfg)
     steps = int(tcfg.get("max_steps", 10000))
     sched = build_scheduler(opt, steps, int(tcfg.get("warmup_steps", 200)))
     micro = int(tcfg.get("micro_batch_size", 1))
-    n_micro = max(1, int(tcfg.get("global_batch_size", 64)) // micro)
+    n_micro = plan.micro_count if plan is not None else max(1, int(tcfg.get("global_batch_size", 64)) // micro)
     accum = n_micro // world + (1 if rank < n_micro % world else 0)
     start = load_resume(student, distiller, opt, sched, out_dir, device)
-    seed = int(cfg.get("seed", 0))
     # 单卡沿用原来的全局 RNG 打乱；多卡 / 续训时各卡用不同种子，避免数据顺序重复
     lg = torch.Generator().manual_seed(seed + 1000 * rank + start) if world > 1 or start else None
-    loader = DataLoader(dataset, batch_size=micro, shuffle=True, num_workers=int(tcfg.get("num_workers", 2)),
-                        collate_fn=collate_any, drop_last=True, generator=lg)
-    it = infinite(loader)
+    if plan is None:
+        loader = DataLoader(dataset, batch_size=micro, shuffle=True, num_workers=int(tcfg.get("num_workers", 2)),
+                            collate_fn=collate_any, drop_last=True, generator=lg)
+        it = infinite(loader)
     tracker = Tracker(cfg.get("wandb"), cfg) if rank == 0 else None
     g = torch.Generator().manual_seed(seed + 1000 * rank + start)
     mp = tcfg.get("mixed_precision", "bf16")
@@ -225,25 +305,41 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
                 f"micro-batches {accum}/{n_micro} per step, steps {start}->{steps}")
     os.makedirs(out_dir, exist_ok=True)
     save_every = int(tcfg.get("save_every", 2000))
+    stopped, completed = False, start
     for step in range(start, steps):
+        stop = torch.tensor(int(deadline is not None and time.time() >= deadline), device=device)
+        if dist is not None:
+            dist.all_reduce(stop, op=dist.ReduceOp.MAX)
+        if stop.item():
+            stopped = True
+            break
+        step_started = time.perf_counter()
         agg = {}
-        for _ in range(accum):
-            batch = next(it)
+        for local_micro in range(accum):
+            robust_g = None
+            if plan is None:
+                batch = next(it)
+            else:
+                global_micro = rank + local_micro * world
+                batch = collate_any([dataset[i] for i in plan.batch_indices(step, global_micro)])
+                g, robust_g = plan.generators(step, global_micro)
             if encoder is not None:
                 batch = encoder(batch)
             with torch.autocast(device.type, dtype=amp_dtype, enabled=use_amp):
-                loss, logs = distiller.compute(batch, step, g)
+                loss, logs = distiller.compute(batch, step, g, robust_generator=robust_g)
             scaler.scale(loss / n_micro).backward()
             for k, v in logs.items():
                 agg[k] = agg.get(k, 0.0) + v / n_micro
         if dist is not None:
             _all_reduce_grads(dist, params)
         scaler.unscale_(opt)
-        torch.nn.utils.clip_grad_norm_(params, float(tcfg.get("max_grad_norm", 1.0)))
+        max_norm = float(tcfg.get("max_grad_norm", 1.0))
+        grad_norm = torch.nn.utils.clip_grad_norm_(params, max_norm)
         scaler.step(opt)
         scaler.update()
         sched.step()
         opt.zero_grad(set_to_none=True)
+        completed = step + 1
         if step % int(tcfg.get("log_every", 10)) == 0 or step == steps - 1:
             if dist is not None:  # 各卡的 log 键相同（同一份损失配置）
                 keys = sorted(agg)
@@ -252,6 +348,12 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
                 agg = dict(zip(keys, t.tolist()))
             if rank == 0:
                 agg.update({"lr": sched.get_last_lr()[0], "peak_mem_gb": peak_memory_gb(device)})
+                if plan is not None:
+                    agg.update({"grad_norm_before_clip": float(grad_norm), "clip_scale":
+                                min(1.0, max_norm / (float(grad_norm) + 1e-8)),
+                                "step_seconds": time.perf_counter() - step_started})
+                    with open(os.path.join(out_dir, "train_metrics.jsonl"), "a") as stream:
+                        stream.write(json.dumps({"step": step, "optimizer": type(opt).__name__, **agg}) + "\n")
                 tracker.log(agg, step=step)
         if save_every > 0 and (step + 1) % save_every == 0 and step + 1 < steps:
             if dist is not None:  # 各卡参数应完全一致；不一致说明梯度同步有问题
@@ -270,7 +372,12 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
     if tcfg.get("gradient_checkpointing", True):
         student.disable_gradient_checkpointing()
     if rank == 0:
-        save_checkpoint(student, distiller, os.path.join(out_dir, "final"), cfg)
+        if stopped:
+            save_resume(student, distiller, opt, sched, completed, out_dir, cfg)
+            with open(os.path.join(out_dir, "deadline_stop.json"), "w") as stream:
+                json.dump({"step": completed, "deadline_utc": tcfg.get("deadline_utc")}, stream)
+        else:
+            save_checkpoint(student, distiller, os.path.join(out_dir, "final"), cfg)
         tracker.finish()
     if dist is not None:
         dist.barrier()
@@ -284,6 +391,9 @@ def save_resume(student, distiller, opt, sched, step, out_dir, cfg):
     tmp, dst = os.path.join(out_dir, "resume.tmp"), os.path.join(out_dir, "resume")
     shutil.rmtree(tmp, ignore_errors=True)
     save_checkpoint(student, distiller, tmp, cfg)
+    if getattr(distiller, "plan", None) is not None:
+        with open(os.path.join(tmp, "stochastic_plan.json"), "w") as stream:
+            json.dump(distiller.plan.state_dict(), stream)
     torch.save({"step": step, "opt": opt.state_dict(), "sched": sched.state_dict()}, os.path.join(tmp, "state.pt"))
     shutil.rmtree(dst, ignore_errors=True)
     os.replace(tmp, dst)
@@ -295,6 +405,9 @@ def load_resume(student, distiller, opt, sched, out_dir, device) -> int:
     d = os.path.join(out_dir, "resume")
     if not os.path.exists(os.path.join(d, "state.pt")):
         return 0
+    if getattr(distiller, "plan", None) is not None:
+        with open(os.path.join(d, "stochastic_plan.json")) as stream:
+            distiller.plan.accepts_state(json.load(stream))
     student.load_state_dict(load_file(os.path.join(d, "model.safetensors"), device=str(device)))
     distiller.projectors.load_state_dict(torch.load(os.path.join(d, "projectors.pt"), map_location=device))
     st = torch.load(os.path.join(d, "state.pt"), map_location=device, weights_only=False)

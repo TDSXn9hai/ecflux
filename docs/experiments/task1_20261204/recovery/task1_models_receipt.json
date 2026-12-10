@@ -1,0 +1,369 @@
+{
+  "status": "verified",
+  "archive": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/recovery/task1_models.tar",
+  "archive_sha256": "f322f278070a2cf0ad40494a1e5f6d415bece29b094287f1e05e581c3f824b98",
+  "bytes": 118738257920,
+  "members": [
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "fbfb66d579f074971a14f761507463088b0b8506b4d08d76cc1f0869e17b32f5"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "1d26eb831da6972927e80a32cde02a5322bf60f0fb584e824e0036574134adef"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/final/prune_spec.json",
+      "bytes": 3194047,
+      "sha256": "16dd4304c58e3c608af4ca1dd618a653789b59263e2a1a077b517f59ca62b700"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/step_200/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/step_200/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "954d7c5a9e7d15f7f210cfa82a29686e517b190abb4199ad94846df0672c48ed"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/step_200/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/step_200/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "3bfc8fd2adec69199c1d23244853c52b8ad30cfc55850c75f7cc46e29fbca0d9"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/step_200/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_42/training/step_200/prune_spec.json",
+      "bytes": 3194047,
+      "sha256": "16dd4304c58e3c608af4ca1dd618a653789b59263e2a1a077b517f59ca62b700"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "8a2cadb2a6be626ca0fcebc15a5cd1bf3ead73611f06826bacf852aa689703fe"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "6f96683594c2d8f682b4eb26376545da4ccf090f1b90f6d081544fc6ccd0c9fb"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/final/prune_spec.json",
+      "bytes": 3194047,
+      "sha256": "16dd4304c58e3c608af4ca1dd618a653789b59263e2a1a077b517f59ca62b700"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/step_200/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/step_200/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "ec2f07a308509111ea2e287b4ac132fb18e24aa54718b45005b3e0ba6b876a9c"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/step_200/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/step_200/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "5baa345191ae4f98fa6fd0546eb94172ccb98a736b8ad2edcbeb447769a30070"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/step_200/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/F/seed_43/training/step_200/prune_spec.json",
+      "bytes": 3194047,
+      "sha256": "16dd4304c58e3c608af4ca1dd618a653789b59263e2a1a077b517f59ca62b700"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "77e5ee22df6aefd7e520a7afe6df9c40de7fde984588347982296d0fec50d327"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "55b8aab8ed1c8c74b813d3f32ee74fbe8bc3470d732b90562aa1a7d721387238"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/final/prune_spec.json",
+      "bytes": 3194016,
+      "sha256": "9d36e6beb01aad6165d6b183bef08b2e0f043ce74d7482d502121ba72360e6fc"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/step_200/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/step_200/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "d45534f0be1923bd9acb5caada9ca682ee8465a35ecb7c359cd8984a97d67727"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/step_200/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/step_200/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "12c9ef9a77bb277361c7f3cbc009d0af02d4b14d4b1d031978a9c4f69efe0027"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/step_200/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_42/training/step_200/prune_spec.json",
+      "bytes": 3194016,
+      "sha256": "9d36e6beb01aad6165d6b183bef08b2e0f043ce74d7482d502121ba72360e6fc"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "cf9627178a51ee6ea9608d165fdc7d0d0ae6dd7a0628926711f56e94aeb2d4cb"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "b1c97e56b894159c52983f5685668cf050832c668067c24769a6a7b582aa4698"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/final/prune_spec.json",
+      "bytes": 3194016,
+      "sha256": "9d36e6beb01aad6165d6b183bef08b2e0f043ce74d7482d502121ba72360e6fc"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/step_200/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/step_200/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "5dc1d18d554e56aaa156e0e798dff38e869a6138ce0b489f9d9380338355c366"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/step_200/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/step_200/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "829e0bbb5c5fd225214a1d08a64709ed3bdf596164167931c7c89a90eb9a2bbf"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/step_200/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/Legacy/seed_43/training/step_200/prune_spec.json",
+      "bytes": 3194016,
+      "sha256": "9d36e6beb01aad6165d6b183bef08b2e0f043ce74d7482d502121ba72360e6fc"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "6da1e9ed33d46aca0a778a474af739e168e1eb51018a859eaabacdd6ea99a088"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "b3d66dd4c3d17c4e3b9e660ba850dd7e181f7bfd42fb1050666be451b9a93aa5"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/final/prune_spec.json",
+      "bytes": 3194018,
+      "sha256": "9f20e504078562c325f71e08cb7e44f68dd3ddd37c67f34af19c9606a6cac2be"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/step_200/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/step_200/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "1e8d53cb039fbdb4ee3d9a21f01a0b088e94e038c826f99eb1f6f7b9ec261c78"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/step_200/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/step_200/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "b3d66dd4c3d17c4e3b9e660ba850dd7e181f7bfd42fb1050666be451b9a93aa5"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/step_200/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_42/training/step_200/prune_spec.json",
+      "bytes": 3194018,
+      "sha256": "9f20e504078562c325f71e08cb7e44f68dd3ddd37c67f34af19c9606a6cac2be"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "37af17d258e928fb887eae9b489c4f5322a22a3f0aba2dc2d06aebe1638b81e1"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "d1e21481bdfcc2128e6b416252a288a7433b25a5e8859ce0516f865ab6b21ec3"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/final/prune_spec.json",
+      "bytes": 3194018,
+      "sha256": "9f20e504078562c325f71e08cb7e44f68dd3ddd37c67f34af19c9606a6cac2be"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/step_200/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/step_200/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "5091717ac3772cab57c340f5ce5e8e3aa340e67e0b2ceb0bf7c4183ad2185bb4"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/step_200/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/step_200/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "d1e21481bdfcc2128e6b416252a288a7433b25a5e8859ce0516f865ab6b21ec3"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/step_200/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/V/seed_43/training/step_200/prune_spec.json",
+      "bytes": 3194018,
+      "sha256": "9f20e504078562c325f71e08cb7e44f68dd3ddd37c67f34af19c9606a6cac2be"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_42/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_42/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "a69d445132555535aee1104fffcf19e4a81564eba4898d39f1d0adfeb86e7471"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_42/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_42/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "b3d66dd4c3d17c4e3b9e660ba850dd7e181f7bfd42fb1050666be451b9a93aa5"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_42/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_42/training/final/prune_spec.json",
+      "bytes": 3194031,
+      "sha256": "7da381ef9dfbb5dd6a4e8099de66c458dca0600cebe8d3fbedb82cc0f4fb5e82"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_43/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_43/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "83d31d5915d3d614914037aff250c8d6dcc9d9146c9d0eb93d0e2e079c6a13ad"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_43/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_43/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "d1e21481bdfcc2128e6b416252a288a7433b25a5e8859ce0516f865ab6b21ec3"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_43/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_high/seed_43/training/final/prune_spec.json",
+      "bytes": 3194031,
+      "sha256": "7da381ef9dfbb5dd6a4e8099de66c458dca0600cebe8d3fbedb82cc0f4fb5e82"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_42/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_42/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "8fe08205825c2ea12d1a14962846ca3fc056f75f489c30269799d21b7f94996b"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_42/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_42/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "b3d66dd4c3d17c4e3b9e660ba850dd7e181f7bfd42fb1050666be451b9a93aa5"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_42/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_42/training/final/prune_spec.json",
+      "bytes": 3194031,
+      "sha256": "8b322dd03aee9a2eaf40ef0de0af713d1a5bbd0ed8ae4e763c2124f01ecf44b3"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_43/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_43/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "3928234dcfbd5a2ee17658b42edbb2efe9a642472f0d7a40bddbaab049730128"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_43/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_43/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "d1e21481bdfcc2128e6b416252a288a7433b25a5e8859ce0516f865ab6b21ec3"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_43/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VA_low/seed_43/training/final/prune_spec.json",
+      "bytes": 3194031,
+      "sha256": "8b322dd03aee9a2eaf40ef0de0af713d1a5bbd0ed8ae4e763c2124f01ecf44b3"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_42/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_42/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "50344d51708d9cebe9d5723c01082dd3c1e688f469f51ac7aeca47a3e7b2a06a"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_42/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_42/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "db076a2cee1675258d3dc5fc577a28bf59a58f8c93b12ac38ea37f2d05386b3b"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_42/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_42/training/final/prune_spec.json",
+      "bytes": 3194033,
+      "sha256": "f8cde27633bcc2c0875561ea421cc9293c581aec8a7c53da6603e8e6f3581f8c"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_43/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_43/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "dff3be6185916f6ebd9f6d79d44cdfe4ae0ede6705cdbe9ac44f318f45537d4e"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_43/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_43/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "c233ea73603e8d1f38d6824036ae7beea794d561465889d6ee4df479e06eef2c"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_43/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_high/seed_43/training/final/prune_spec.json",
+      "bytes": 3194033,
+      "sha256": "f8cde27633bcc2c0875561ea421cc9293c581aec8a7c53da6603e8e6f3581f8c"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_42/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_42/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "7038383accda7c57286ed634dd0324356e202d0065f987e769d95bea0bb8a285"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_42/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_42/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "5a0fc966fce5869156c6f13880ca002f7e5d9aa76c07bed20df647dd9460f526"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_42/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_42/training/final/prune_spec.json",
+      "bytes": 3194034,
+      "sha256": "265bd77bc23fb16048a1ac41bb3a40a8f7592af373f4eb2087391cc80444361b"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_43/training/final/model.safetensors",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_43/training/final/model.safetensors",
+      "bytes": 5782715512,
+      "sha256": "293952003e77d33c4ee48569074bc1df6aa5961a492f4cab67c1204caef46787"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_43/training/final/projectors.pt",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_43/training/final/projectors.pt",
+      "bytes": 150997308,
+      "sha256": "4ba24851742c4023570812e671613c205bd3212741591fcb1c22a16e76fee84c"
+    },
+    {
+      "member": "ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_43/training/final/prune_spec.json",
+      "source": "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/screen/VH_low/seed_43/training/final/prune_spec.json",
+      "bytes": 3194034,
+      "sha256": "265bd77bc23fb16048a1ac41bb3a40a8f7592af373f4eb2087391cc80444361b"
+    }
+  ],
+  "note": "Local only. Evidence archive contains no base teacher/text encoder/VAE, raw Pexels shards or full training PNGs. Models archive contains 14 final and 6 step-200 student/projector checkpoints; optimizer resume states excluded. External disaster recovery requires copying archives and required base weights/dataset before environment expires."
+}

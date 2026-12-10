@@ -1,0 +1,336 @@
+{
+  "note": "Six fixed samples per checkpoint; subset cosines are not full-model cosines.",
+  "groups": {
+    "V/42/200": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "attn": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.3060393581728483,
+        "hid": 1.369501337134016,
+        "attn": 0.03332818895860587
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": 0.17143429374293323,
+        "vel_attn": 0.09983264181721915
+      },
+      "projector_hid_raw_full_norm_median": 1.0105745200315392,
+      "source_records_sha256": "a02a355ad2d4ab8f624e20360b29a04aa50e90f0d729635f77023a6793cb81ec",
+      "source_manifest_sha256": "46feb7333f04f93ea70870c688b872a74d5f06f43148f730fecbe91dac11d801"
+    },
+    "V/42/800": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "attn": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.27645911991275235,
+        "hid": 1.376522954262874,
+        "attn": 0.03314231108606874
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": 0.08982821187067064,
+        "vel_attn": 0.009987982475438084
+      },
+      "projector_hid_raw_full_norm_median": 1.010926070992295,
+      "source_records_sha256": "bfcc9a9473081853adf1c02634cc92261442cfdc68a27682d7d4903a2ffd5984",
+      "source_manifest_sha256": "1012a836c337323924fed18fb1aa3da8f6ca5d6a57554028891be3b901cfc935"
+    },
+    "V/43/200": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "attn": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.2905309318261592,
+        "hid": 0.8226096512479978,
+        "attn": 0.03252938938933907
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": -0.10028244412559853,
+        "vel_attn": 0.0776352793319613
+      },
+      "projector_hid_raw_full_norm_median": 1.0081475836561116,
+      "source_records_sha256": "22b027bc83505fd2073ab3e042d237ed73540215b925176d41b36d9a6b90b2e9",
+      "source_manifest_sha256": "302fd9ecffbaa5e997bab0acee42de1a89cb41ba3de4b98a7369755d57b27e3f"
+    },
+    "V/43/800": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "attn": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.28063203087224886,
+        "hid": 0.8225569916277231,
+        "attn": 0.033442740000062185
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": -0.08338132027021576,
+        "vel_attn": 0.03468459241183972
+      },
+      "projector_hid_raw_full_norm_median": 1.0093001548756986,
+      "source_records_sha256": "573801592b92449f9d552792f13eb5ce7cd58fd6f192ec200c8dd1af30845dcf",
+      "source_manifest_sha256": "cd11ae4b488845ae71b8125cb97306a223107c0b2393c671b7c34b54ecf3b1be"
+    },
+    "Legacy/42/200": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.45860253879407176,
+          "min": 0.43403865372624045,
+          "max": 0.6450927603114464
+        },
+        "attn": {
+          "median": 0.0017612976211064412,
+          "min": 0.0016847549263689712,
+          "max": 0.0023020114761253137
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.509952165837102,
+        "hid": 1.890078793934475,
+        "attn": 0.03727175180666381
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": -0.531572422414847,
+        "vel_attn": -0.13457746084572486
+      },
+      "projector_hid_raw_full_norm_median": 0.7865576316792169,
+      "source_records_sha256": "36fa8ac1e9b687b985d7c917f0c7a584acb159eaf549f415efea9ff343c3fdbf",
+      "source_manifest_sha256": "12551259354077bef08285cd1fd945c415ae3f9b281a6794c9d1fd761aa8fc04"
+    },
+    "Legacy/42/800": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.5524225551529487,
+          "min": 0.49597230207117254,
+          "max": 0.8282813091317586
+        },
+        "attn": {
+          "median": 0.004139695588761978,
+          "min": 0.003287615023447089,
+          "max": 0.0047434224232922
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.5799463519330945,
+        "hid": 0.6509399055028527,
+        "attn": 0.024951529032780122
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": -0.6434783044176129,
+        "vel_attn": 0.003212290257367004
+      },
+      "projector_hid_raw_full_norm_median": 0.32429283627509836,
+      "source_records_sha256": "c2c2f55a3c01bcebd2b7d856c5770af853661c452234119bd3f23e2038ae80d1",
+      "source_manifest_sha256": "ee29aa1aa35e0041eeab1945cef33183019c27e01bf85524be791fde40407342"
+    },
+    "Legacy/43/200": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.541754379634587,
+          "min": 0.4735170431007618,
+          "max": 0.627960229330374
+        },
+        "attn": {
+          "median": 0.0018579384325555152,
+          "min": 0.001825145001279204,
+          "max": 0.002545763698471847
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.4726204754779867,
+        "hid": 2.018774915746158,
+        "attn": 0.03861643153060852
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": -0.40107467817756337,
+        "vel_attn": 0.04763897575379506
+      },
+      "projector_hid_raw_full_norm_median": 0.7892219024987106,
+      "source_records_sha256": "da63bdf9bec08decb3a19e0ea3bf3fc95ff21cb4cd893e0864fc89b64a1580df",
+      "source_manifest_sha256": "2b4c77dcace1c654ed3adbaa973f48192aefdb36f2131b65506be92230048b82"
+    },
+    "Legacy/43/800": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.516513099605117,
+          "min": 0.4471665789711262,
+          "max": 0.751151987994956
+        },
+        "attn": {
+          "median": 0.003540390181202927,
+          "min": 0.002794180286324701,
+          "max": 0.0037971185360872917
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.6273283238274767,
+        "hid": 0.6455913166423093,
+        "attn": 0.02232101870707818
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": -0.7480690210908094,
+        "vel_attn": 0.11791358183008006
+      },
+      "projector_hid_raw_full_norm_median": 0.32159382469816966,
+      "source_records_sha256": "f132dd2c7f8727d9d1007cb4c92e3abce777ca5a636ebf0e1665f28052d936e9",
+      "source_manifest_sha256": "cb72882f7e57a602370121e5e32281af3ed22a57c50d6e59e6a336540543ab06"
+    },
+    "F/42/200": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.10790039309410121,
+          "min": 0.094199023660699,
+          "max": 0.12402777836448362
+        },
+        "attn": {
+          "median": 0.02211270695232384,
+          "min": 0.020226942824196507,
+          "max": 0.028257417061452586
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.3066437293116263,
+        "hid": 2.618437230738527,
+        "attn": 0.012941031296814696
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": 0.13837196318224784,
+        "vel_attn": 0.09260182239913622
+      },
+      "projector_hid_raw_full_norm_median": 0.9758219828361276,
+      "source_records_sha256": "69e2a01d6ccbd22423795a4c0820c00dc403361dd4d95ddf08eaa708c4e7179f",
+      "source_manifest_sha256": "9b33d6dff9e0ec39937d2f388c80aae4e366959029e0d206176f0ecfd8e55d0b"
+    },
+    "F/42/800": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.4563150016493702,
+          "min": 0.44101177573388806,
+          "max": 0.5509246190394192
+        },
+        "attn": {
+          "median": 0.01882318631430195,
+          "min": 0.012945799223095189,
+          "max": 0.030242156211323368
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.3464323690113852,
+        "hid": 3.048883055847846,
+        "attn": 0.0028207283855069087
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": -0.22286782681237705,
+        "vel_attn": 0.10176540098380647
+      },
+      "projector_hid_raw_full_norm_median": 1.1290297030731873,
+      "source_records_sha256": "9f7405aa8a4ac70b82f3f41e32caf229e666fa997c84496c24bc89119ca7b642",
+      "source_manifest_sha256": "61c9dc0b80a586d348c1a901a9a38f03806ab1365067a63eecdc42b3c6ffb043"
+    },
+    "F/43/200": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.08212895381164081,
+          "min": 0.06834930030313563,
+          "max": 0.0898020117889344
+        },
+        "attn": {
+          "median": 0.022078488379294707,
+          "min": 0.02137069237990701,
+          "max": 0.03335429814773279
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.295226517380775,
+        "hid": 1.8808241582280814,
+        "attn": 0.012846499384629374
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": 0.060947361745446946,
+        "vel_attn": 0.08924161979960599
+      },
+      "projector_hid_raw_full_norm_median": 0.965331745837152,
+      "source_records_sha256": "6d0ac3e09a02667f69038c5d323417f534e725538c1ef4aba7036115d25f2cf5",
+      "source_manifest_sha256": "34c95c699a2c53fa4d01c88897e451c9106d8b6c0e2a53c7207851bd67540070"
+    },
+    "F/43/800": {
+      "ratio_to_vel": {
+        "hid": {
+          "median": 0.40857428724211,
+          "min": 0.37626662966670327,
+          "max": 0.456509216530817
+        },
+        "attn": {
+          "median": 0.019471743446918197,
+          "min": 0.01332326534905909,
+          "max": 0.031179656864923085
+        }
+      },
+      "raw_full_norm_median": {
+        "vel": 0.337859078541356,
+        "hid": 2.60746132045972,
+        "attn": 0.0028836666792904082
+      },
+      "subset_raw_cos_median": {
+        "vel_hid": -0.013897649292377245,
+        "vel_attn": -0.015450072497351728
+      },
+      "projector_hid_raw_full_norm_median": 1.1132422883725694,
+      "source_records_sha256": "6a82b0e882c0677b5f538fddef8873df1535bec24b862bbe7cb328173882e260",
+      "source_manifest_sha256": "2bd1dbef4715a0d55fb0641d75366e03cb8fb87ca615aa649268e5a0a0dab870"
+    }
+  },
+  "input_identity_verified": true,
+  "shared_input_identity": {
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/manifest.json": "a3d8e493b1115d3aefad38c0ea7a3f8e9d32a5a5aa53cd7cfa78cf5969f80b05",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/000.pt": "f2690b0c363898697dc574aa450dd3d6d9851e85915514d3a94e29c013416458",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/000.pt.sha256": "edbba2c479df0f7edea9aeda38b6d0504e03536e3d03c1ba3362f48c4382c81d",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/001.pt": "710aa675aeaecce31fd90ca03bca4af8e903968896c4126cd24e743efceed7d6",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/001.pt.sha256": "c9f335618eb085e5de208ede4f076815d83e2424f6c27f6b5f3414f5675ec40e",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/016.pt": "c3dbcc35f2a8dc8ab0df9dc4b9f1727cbbc12aab3c4cad817775768850755ee4",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/016.pt.sha256": "d34e1c1f1447373a52a487868efed18c76a96a24d3690a92fc556f9501c6b9c7",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/017.pt": "c648044597f6508c79b402ec84731ca16a6df25dabeffa13332040c48bc2a95b",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/017.pt.sha256": "9b411e8cf56b364b6289025c5ed53ac821d7ecdf97b2ac163965eade0edce7b0",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/032.pt": "07b8956d557280d85dc35cb0820586cfd4272a7aea02e3e1c99463d2276df0bd",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/032.pt.sha256": "dda0c70c1516aec934c9e8dca7445a6ddcf5b609ba7d91c59d0a13995a2e26ff",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/033.pt": "0f710dfdf1c0f616d1d5c24fd64abca27a55e91f82933a76266614560bc0e6d4",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/outputs/task1_20261204/prepared_verified/033.pt.sha256": "2adc7557c9071b6e270f2f2d7ce2b8cc402883b93245cb8aef192781406eb1b3",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/weights/FLUX.2-klein-base-9B/transformer/diffusion_pytorch_model-00001-of-00002.safetensors": "1f63382abfccc0a8cbd034555010ebe9f94c5a33ffcc55ac08900ef2893e57b8",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/weights/FLUX.2-klein-base-9B/transformer/diffusion_pytorch_model-00002-of-00002.safetensors": "d891d8c65a14816e84148cb81d9455acd666f66ef703df497659ff0b1c1516ca",
+    "/root/paddlejob/workspace/env_run/ecflux/ecflux_repo/weights/FLUX.2-klein-base-9B/transformer/config.json": "e32797b28b9e4ab31712e7b341f81c31e059be5db39f3d74fbbeaa168eb36edd"
+  }
+}

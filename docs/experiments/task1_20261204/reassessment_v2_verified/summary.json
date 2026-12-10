@@ -1,0 +1,315 @@
+{
+  "note": "target_only_v2 checks requested counts, relations and colors; does not verify 'no other objects'. Operational detector/VQA proxy, not official GenEval or human truth.",
+  "groups": {
+    "V": {
+      "H": 0.2534935878589749,
+      "C": 0.35546875,
+      "counting": 0.4375,
+      "per_seed": [
+        {
+          "seed": 42,
+          "H": 0.2528859020769596,
+          "C": 0.359375,
+          "categories": {
+            "attribute_binding": 0.5,
+            "counting": 0.40625,
+            "multi_object": 0.1875,
+            "position": 0.34375
+          }
+        },
+        {
+          "seed": 43,
+          "H": 0.2541012736409903,
+          "C": 0.3515625,
+          "categories": {
+            "attribute_binding": 0.5625,
+            "counting": 0.46875,
+            "multi_object": 0.125,
+            "position": 0.25
+          }
+        }
+      ]
+    },
+    "Legacy": {
+      "H": 0.2262817655224353,
+      "C": 0.15625,
+      "counting": 0.375,
+      "per_seed": [
+        {
+          "seed": 42,
+          "H": 0.2295802640914917,
+          "C": 0.140625,
+          "categories": {
+            "attribute_binding": 0.125,
+            "counting": 0.375,
+            "multi_object": 0.0,
+            "position": 0.0625
+          }
+        },
+        {
+          "seed": 43,
+          "H": 0.22298326695337892,
+          "C": 0.171875,
+          "categories": {
+            "attribute_binding": 0.15625,
+            "counting": 0.375,
+            "multi_object": 0.0,
+            "position": 0.15625
+          }
+        }
+      ]
+    },
+    "VH_low": {
+      "H": 0.2497823073901236,
+      "C": 0.296875,
+      "counting": 0.375,
+      "per_seed": [
+        {
+          "seed": 42,
+          "H": 0.2507195308431983,
+          "C": 0.3046875,
+          "categories": {
+            "attribute_binding": 0.4375,
+            "counting": 0.4375,
+            "multi_object": 0.09375,
+            "position": 0.25
+          }
+        },
+        {
+          "seed": 43,
+          "H": 0.2488450839370489,
+          "C": 0.2890625,
+          "categories": {
+            "attribute_binding": 0.34375,
+            "counting": 0.3125,
+            "multi_object": 0.1875,
+            "position": 0.3125
+          }
+        }
+      ]
+    },
+    "VH_high": {
+      "H": 0.24244114630855618,
+      "C": 0.2265625,
+      "counting": 0.375,
+      "per_seed": [
+        {
+          "seed": 42,
+          "H": 0.2437804845161736,
+          "C": 0.2734375,
+          "categories": {
+            "attribute_binding": 0.3125,
+            "counting": 0.4375,
+            "multi_object": 0.03125,
+            "position": 0.3125
+          }
+        },
+        {
+          "seed": 43,
+          "H": 0.24110180810093879,
+          "C": 0.1796875,
+          "categories": {
+            "attribute_binding": 0.21875,
+            "counting": 0.3125,
+            "multi_object": 0.03125,
+            "position": 0.15625
+          }
+        }
+      ]
+    },
+    "VA_low": {
+      "H": 0.2533774317614734,
+      "C": 0.3359375,
+      "counting": 0.390625,
+      "per_seed": [
+        {
+          "seed": 42,
+          "H": 0.25275726765394213,
+          "C": 0.3828125,
+          "categories": {
+            "attribute_binding": 0.53125,
+            "counting": 0.4375,
+            "multi_object": 0.25,
+            "position": 0.3125
+          }
+        },
+        {
+          "seed": 43,
+          "H": 0.2539975958690047,
+          "C": 0.2890625,
+          "categories": {
+            "attribute_binding": 0.4375,
+            "counting": 0.34375,
+            "multi_object": 0.125,
+            "position": 0.25
+          }
+        }
+      ]
+    },
+    "VA_high": {
+      "H": 0.25303414998576046,
+      "C": 0.32421875,
+      "counting": 0.421875,
+      "per_seed": [
+        {
+          "seed": 42,
+          "H": 0.2522417233884335,
+          "C": 0.359375,
+          "categories": {
+            "attribute_binding": 0.5,
+            "counting": 0.46875,
+            "multi_object": 0.1875,
+            "position": 0.28125
+          }
+        },
+        {
+          "seed": 43,
+          "H": 0.25382657658308744,
+          "C": 0.2890625,
+          "categories": {
+            "attribute_binding": 0.40625,
+            "counting": 0.375,
+            "multi_object": 0.125,
+            "position": 0.25
+          }
+        }
+      ]
+    },
+    "F": {
+      "H": 0.24958554871380328,
+      "C": 0.30078125,
+      "counting": 0.4375,
+      "per_seed": [
+        {
+          "seed": 42,
+          "H": 0.2501164299249649,
+          "C": 0.3046875,
+          "categories": {
+            "attribute_binding": 0.375,
+            "counting": 0.5,
+            "multi_object": 0.09375,
+            "position": 0.25
+          }
+        },
+        {
+          "seed": 43,
+          "H": 0.24905466750264169,
+          "C": 0.296875,
+          "categories": {
+            "attribute_binding": 0.40625,
+            "counting": 0.375,
+            "multi_object": 0.1875,
+            "position": 0.21875
+          }
+        }
+      ]
+    }
+  },
+  "paired_vs_V": {
+    "V": {
+      "deltas": [
+        {
+          "seed": 42,
+          "H": 0.0,
+          "C": 0.0
+        },
+        {
+          "seed": 43,
+          "H": 0.0,
+          "C": 0.0
+        }
+      ],
+      "worthwhile_sensitivity": false
+    },
+    "Legacy": {
+      "deltas": [
+        {
+          "seed": 42,
+          "H": -0.023305637985467892,
+          "C": -0.21875
+        },
+        {
+          "seed": 43,
+          "H": -0.03111800668761136,
+          "C": -0.1796875
+        }
+      ],
+      "worthwhile_sensitivity": false
+    },
+    "VH_low": {
+      "deltas": [
+        {
+          "seed": 42,
+          "H": -0.0021663712337612884,
+          "C": -0.0546875
+        },
+        {
+          "seed": 43,
+          "H": -0.005256189703941372,
+          "C": -0.0625
+        }
+      ],
+      "worthwhile_sensitivity": false
+    },
+    "VH_high": {
+      "deltas": [
+        {
+          "seed": 42,
+          "H": -0.009105417560786006,
+          "C": -0.0859375
+        },
+        {
+          "seed": 43,
+          "H": -0.012999465540051491,
+          "C": -0.171875
+        }
+      ],
+      "worthwhile_sensitivity": false
+    },
+    "VA_low": {
+      "deltas": [
+        {
+          "seed": 42,
+          "H": -0.00012863442301747074,
+          "C": 0.0234375
+        },
+        {
+          "seed": 43,
+          "H": -0.00010367777198555528,
+          "C": -0.0625
+        }
+      ],
+      "worthwhile_sensitivity": false
+    },
+    "VA_high": {
+      "deltas": [
+        {
+          "seed": 42,
+          "H": -0.0006441786885261203,
+          "C": 0.0
+        },
+        {
+          "seed": 43,
+          "H": -0.0002746970579028396,
+          "C": -0.0625
+        }
+      ],
+      "worthwhile_sensitivity": false
+    },
+    "F": {
+      "deltas": [
+        {
+          "seed": 42,
+          "H": -0.0027694721519946897,
+          "C": -0.0546875
+        },
+        {
+          "seed": 43,
+          "H": -0.005046606138348592,
+          "C": -0.0546875
+        }
+      ],
+      "worthwhile_sensitivity": false
+    }
+  }
+}
