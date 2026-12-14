@@ -1,0 +1,20 @@
+{
+  "checkpoint_sha256": "eec23bb7571a76d34fc8602529c374e8f6eea1eae6681f1969f8197064e9b1f2",
+  "pexels_sha256": "d6be9f5550a22190dbc22a35d8e16531112fb752b27e7b76ec091cc6bda89c4a",
+  "composition_sha256": "fb1de418487fd89c381d88e5fcb5aec31c8eb2ce1c03560e19ae5b7e32aa4a65",
+  "hps_sha256": "c57a38fb4a2f7e7c15bf00da2ea377cdf165448b4dd1052a484c215a998c9837",
+  "seed": 29102,
+  "height": 512,
+  "width": 512,
+  "steps": 20,
+  "CFG": 4.0,
+  "counting_policy": "target_only_v2",
+  "quality_code_sha256": "378b17eea9c1f6423512258820deea1b62f579e69d1f2db838f123660b743cd1",
+  "composition_code_sha256": "f42528a664f67f1b138167d892c0b328e30a54c3b024d3c5c76126901c20460e",
+  "generate_code_sha256": "06e09b6b49490aafa143206110c4b5db5c72f5bf1171baec65746f89d98bbf45",
+  "generation_code_sha256": "00ce98aa0681578fee03a7e3a61f302acc5b1ef60f56fc8a40097e4dec27c31c",
+  "flux_code_sha256": "cae9edd69f626df924a3c268548eec0e571fc572d73c1304a57039ed7a30969a",
+  "scoring_code_sha256": "e820a075587e2211026a5939c645873f786610710d566ac0d360a57a1041e7a4",
+  "detector_sha256": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21",
+  "blip_sha256": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+}

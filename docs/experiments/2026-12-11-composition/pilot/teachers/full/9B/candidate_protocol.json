@@ -1,0 +1,15 @@
+{
+  "model": "9B",
+  "pipeline": "@REPO@/weights/FLUX.2-klein-base-9B",
+  "transformer": "@REPO@/weights/FLUX.2-klein-base-9B",
+  "prompt_sha256": "d0e643a9db3493c4a1edd9f0bd3716dc4f9c610eb97eb627ca28d3497a238e73",
+  "draw_seeds": [
+    61911,
+    61912,
+    61913,
+    61914
+  ],
+  "resolution": 512,
+  "steps": 20,
+  "cfg": 4.0
+}

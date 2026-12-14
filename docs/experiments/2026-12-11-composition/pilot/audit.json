@@ -1,0 +1,45 @@
+{
+  "status": "verified",
+  "training_samples_per_run": 51200,
+  "synthetic_slots": 10240,
+  "category_exposures": {
+    "multi_object": 2559,
+    "attribute_binding": 2554,
+    "counting": 2561,
+    "position": 2566
+  },
+  "runs": {
+    "A/451": {
+      "steps": 800,
+      "sha256": "055cbe5d94d8e0d52325aa93bb2fa32f93ef654d2c92e6446f3733c8c3ad0f07"
+    },
+    "A/452": {
+      "steps": 800,
+      "sha256": "da97b9fdf7c588d07f627643cfdb2c7d581e9c1b4fa97ccd52718f979bdfd7b6"
+    },
+    "B/451": {
+      "steps": 800,
+      "sha256": "27d483188eb7fc1eba75e91673e2445205bc6546ba35032510244a107a301782"
+    },
+    "B/452": {
+      "steps": 800,
+      "sha256": "eec23bb7571a76d34fc8602529c374e8f6eea1eae6681f1969f8197064e9b1f2"
+    },
+    "C/451": {
+      "steps": 800,
+      "sha256": "0f618971318ae9500662586fd020237c2801b871f97178fe686a2efccf41234c"
+    },
+    "C/452": {
+      "steps": 800,
+      "sha256": "88933b11550c3fe60eb3f341eb75959bb20efffef5fb1c7c999a042260001183"
+    },
+    "V/451": {
+      "steps": 800,
+      "sha256": "6618a5778549b62909bac1593ad4ea88c30b0bf461c2dc53e09a43b1fcc6d204"
+    },
+    "V/452": {
+      "steps": 800,
+      "sha256": "0d5fcc9e07251bd2c1050a4ea33a5f3487e95975876909ed7c9339bd0c6d6b05"
+    }
+  }
+}

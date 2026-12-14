@@ -1,0 +1,14 @@
+{
+  "H": 0.24640518799424171,
+  "C": 0.171875,
+  "categories": {
+    "attribute_binding": 0.109375,
+    "multi_object": 0.0625,
+    "counting": 0.375,
+    "position": 0.140625
+  },
+  "seed": 29101,
+  "student": "@REPO@/weights/hf_models/ecflux/stage5_main_pruned",
+  "protocol_sha256": "ff19d7f1dead4a27bf6fd07a5959d4a3c696577d1fcf6e37da2fbcd4ff47b9c9",
+  "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+}

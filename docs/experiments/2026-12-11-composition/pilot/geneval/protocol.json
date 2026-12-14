@@ -1,0 +1,53 @@
+{
+  "audit_sha256": "bbc61d19277deb4330863313810d104e44310a4ee96548b857c6205cdfe1a63d",
+  "generation": {
+    "batch_size": 4,
+    "device": "cuda",
+    "dtype": "bf16",
+    "format": "geneval",
+    "guidance_scale": 4.0,
+    "height": 512,
+    "max_sequence_length": 512,
+    "n_per_prompt": 4,
+    "seed": 29101,
+    "steps": 20,
+    "width": 512
+  },
+  "generator_sha256": "c0524a37ac90344cd25aaeda9a00a77de4d2420f991b5411093998538e9c55a1",
+  "pipeline": "@REPO@/weights/FLUX.2-klein-base-4B",
+  "prompt_protocol_sha256": "4285f432c6171b8af410a67bc1fedc8fa5bff172da708cd98af7133c4982399b",
+  "schema_version": 1,
+  "scope": "Independent composition-pilot supplement using upstream GenEval scoring on a 64-prompt slice. The slice covers four of the six tags in the 553-prompt classic benchmark.",
+  "scoring": {
+    "clip_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+    "cpu_threads": 4,
+    "cuda_visible_devices": "",
+    "detector_sha256": "743b7d99015f1224c6d57fd4b14d04b15cc8ec72ae7ee7831e7c71d8873b7a54",
+    "evaluator_sha256": "c0fdeb8315f7d3ed72b56f466652afba5216f854109c6eeea339f9982474ea46",
+    "object_names_sha256": "608f6a0e5c8ca1c7a92b818430141fe268c85b7930b50f4160f1d65893b5bacd",
+    "python": "@CODE@/.venv-composition-geneval/bin/python",
+    "wrapper_sha256": "507517b400ef71415aac3f14918e461eb44a09dcbbc198beadca6bd3bf3550c8"
+  },
+  "students": {
+    "B/451": {
+      "checkpoint": "@PILOT@/runs/B/seed_451/training/final/model.safetensors",
+      "checkpoint_sha256": "27d483188eb7fc1eba75e91673e2445205bc6546ba35032510244a107a301782",
+      "prune_spec_sha256": "2486fb36f18fe32f1f23b509b9f5f3712c195aa4e0c1de682b9e2f4c79411e0d"
+    },
+    "B/452": {
+      "checkpoint": "@PILOT@/runs/B/seed_452/training/final/model.safetensors",
+      "checkpoint_sha256": "eec23bb7571a76d34fc8602529c374e8f6eea1eae6681f1969f8197064e9b1f2",
+      "prune_spec_sha256": "2486fb36f18fe32f1f23b509b9f5f3712c195aa4e0c1de682b9e2f4c79411e0d"
+    },
+    "C/451": {
+      "checkpoint": "@PILOT@/runs/C/seed_451/training/final/model.safetensors",
+      "checkpoint_sha256": "0f618971318ae9500662586fd020237c2801b871f97178fe686a2efccf41234c",
+      "prune_spec_sha256": "2486fb36f18fe32f1f23b509b9f5f3712c195aa4e0c1de682b9e2f4c79411e0d"
+    },
+    "C/452": {
+      "checkpoint": "@PILOT@/runs/C/seed_452/training/final/model.safetensors",
+      "checkpoint_sha256": "88933b11550c3fe60eb3f341eb75959bb20efffef5fb1c7c999a042260001183",
+      "prune_spec_sha256": "2486fb36f18fe32f1f23b509b9f5f3712c195aa4e0c1de682b9e2f4c79411e0d"
+    }
+  }
+}

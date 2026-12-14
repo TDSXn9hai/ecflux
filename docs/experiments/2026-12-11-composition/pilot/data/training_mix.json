@@ -1,0 +1,26 @@
+{
+  "teacher": "9B",
+  "total_prompts": {
+    "counting": 250,
+    "position": 250,
+    "attribute_binding": 250,
+    "multi_object": 250
+  },
+  "first_correct": {
+    "attribute_binding": 113,
+    "counting": 170,
+    "multi_object": 79,
+    "position": 173
+  },
+  "verified_prompts": {
+    "attribute_binding": 164,
+    "counting": 218,
+    "multi_object": 166,
+    "position": 220
+  },
+  "per_category_used": 164,
+  "synthetic_slots": 10240,
+  "different_slots": 3216,
+  "different_unique_prompts": 206,
+  "unique_prompt_count": 656
+}

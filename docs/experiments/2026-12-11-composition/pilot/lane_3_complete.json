@@ -1,0 +1,10 @@
+{
+  "seed": 451,
+  "groups": [
+    "A",
+    "B",
+    "C",
+    "V"
+  ],
+  "baseline": "stage5_main_pruned"
+}

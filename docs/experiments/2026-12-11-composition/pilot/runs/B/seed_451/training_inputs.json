@@ -1,0 +1,54 @@
+{
+  "data_sha256": "cf41d5b9d1183761a035b68ee28c44092fde2498ad12596a749bae4fef167225",
+  "student_sha256": "88884763b49527e80895da5232e16d52ae27738bbde3635de5dde8b5336653db",
+  "spec_sha256": "f209919d4f0ad45afd8b63c74aa26cb5a5dabb18a102f7470d67e4585b6c8d1b",
+  "config": {
+    "_base_": "@CODE@/configs/distill.yaml",
+    "seed": 451,
+    "student": "@REPO@/weights/hf_models/ecflux/stage5_main_pruned",
+    "paths": {
+      "student_pipeline": "@REPO@/weights/FLUX.2-klein-base-4B",
+      "teacher_pipeline": "@REPO@/weights/FLUX.2-klein-base-4B"
+    },
+    "teacher": {
+      "mode": "gt",
+      "embeds_key": "prompt_embeds",
+      "strict_embeds": true
+    },
+    "data": {
+      "mode": "online",
+      "sources": [
+        "@PILOT@/data/train_B.jsonl"
+      ],
+      "resolution": 512,
+      "max_sequence_length": 512
+    },
+    "distill": {
+      "use_vel": false,
+      "use_hid": false,
+      "use_attn": false,
+      "lambda_vel": 0.0,
+      "lambda_gt": 1.0,
+      "lambda_hid": 0.0,
+      "lambda_attn": 0.0,
+      "robust": false,
+      "freeze_projectors": true
+    },
+    "train": {
+      "global_batch_size": 64,
+      "micro_batch_size": 4,
+      "max_steps": 800,
+      "warmup_steps": 80,
+      "save_every": 200,
+      "log_every": 10,
+      "num_workers": 0,
+      "deterministic_plan": true,
+      "require_fresh": false,
+      "deadline_utc": "2026-12-13T13:00:00Z",
+      "use_8bit_adam": true
+    },
+    "wandb": {
+      "enabled": false
+    }
+  }
+}

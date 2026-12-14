@@ -37,6 +37,18 @@ def main():
         # data.mode=online 且教师用独立文本编码器（9B 教师为 Qwen3-8B）时，同时在线编码教师文本嵌入
         t_text = cfg["paths"]["teacher_pipeline"] if cfg["teacher"].get("embeds_key") == "teacher_prompt_embeds" else None
         dataset, encoder, _ = build_train_data(cfg, device, dtype, teacher_pipeline=t_text)
+    elif tmode == "gt":
+        weights = cfg["distill"]
+        if (weights.get("lambda_gt", 0.0) <= 0 or any(
+                weights.get(f"use_{term}", True) and weights.get(f"lambda_{term}", 1.0) > 0
+                for term in ("vel", "hid", "attn"))):
+            raise ValueError("teacher.mode=gt requires ground-truth-only supervision")
+        teacher = None
+        tc = cfg["teacher"].get("config")
+        if tc is None:
+            tc = os.path.join(cfg["paths"]["student_pipeline"], "transformer", "config.json")
+        cfg["teacher"]["config"] = load_json(tc) if isinstance(tc, str) else tc
+        dataset, encoder, _ = build_train_data(cfg, device, get_dtype(cfg.get("dtype", "bf16")))
     elif tmode == "offline":
         teacher = None
         tc = cfg["teacher"].get("config")

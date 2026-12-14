@@ -1,0 +1,16 @@
+{
+  "output_order": "Ascending original source index",
+  "prompts_per_tag": 16,
+  "prompts_sha256": "90433a277a1939c977f485365a589d2c2d9f7365f71622f0ef1d5192c7190844",
+  "protocol_seed": 2026121104,
+  "ranking": "Within each tag, sort ascending by SHA256 of UTF-8 compact JSON [zero_based_source_index,protocol_seed,source_sha256], breaking ties by source index.",
+  "selected_indices_sha256": "95a43db62bfb2ade0c67839c77f9faac31b550b75b1eaad9acc096f2c2a37d9b",
+  "source": "data/benchmarks/geneval/prompts/evaluation_metadata.jsonl",
+  "source_sha256": "5c48e0813e812e3c373fa5c8ed07a8f0a483be30272b4427b0559c8048e67c13",
+  "tags": [
+    "counting",
+    "position",
+    "two_object",
+    "color_attr"
+  ]
+}

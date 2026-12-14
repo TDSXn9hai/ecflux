@@ -181,7 +181,11 @@ class Distiller:
         dcfg = self.cfg["distill"]
         dtype = next(self.student.parameters()).dtype
         fb = prepare_fm_batch(batch, self.device, dtype, generator, self.cfg.get("timesteps"))
-        v_t, t_hid, t_att = self.teacher_targets(fb, batch)
+        weights = self.loss.weights(step)
+        if any(weights[term] > 0 for term in ("vel", "hid", "attn")):
+            v_t, t_hid, t_att = self.teacher_targets(fb, batch)
+        else:
+            v_t, t_hid, t_att = None, {}, {}
         x_in = fb["x_t"]
         sigma = float(dcfg.get("robust_sigma", 0.01))
         if dcfg.get("robust", True) and sigma > 0:

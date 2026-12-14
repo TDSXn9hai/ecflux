@@ -1,0 +1,901 @@
+{
+  "root": "@PILOT@",
+  "status": "complete",
+  "training_seeds": [
+    451,
+    452
+  ],
+  "generation_seeds": [
+    29101,
+    29102
+  ],
+  "arms": {
+    "A": "Pure Pexels, GT-RF",
+    "B": "20% first teacher images mixed with Pexels, GT-RF",
+    "C": "20% verified teacher images mixed with Pexels, GT-RF",
+    "V": "Pure Pexels, 4B vel-only"
+  },
+  "metric_note": "C is an operational detector/VQA proxy. Official GenEval and human judgments require separate evaluation. The target_only_v2 counting policy checks requested labels only and cannot establish that other objects are absent. H is mean HPS on held-out Pexels prompts.",
+  "method": "Within each training seed, average the two paired generation-seed differences for each prompt. Resample these prompt differences with replacement within each category at its observed size for percentile 95% intervals. C gives each of the four categories equal weight. H uses a separate Pexels prompt stratum. Intervals are conditional on the saved training run pair and generation seeds. Pooled values are descriptive means of the two training-seed estimates. There are two training replicates per arm.",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 0
+  },
+  "progress": {
+    "checkpoints_present": 8,
+    "checkpoints_expected": 8,
+    "evaluations_valid": 16,
+    "evaluations_expected": 16
+  },
+  "coverage": {
+    "consistent_across_valid_evaluations": true,
+    "references": {
+      "composition": "@PILOT@/prompts/eval_256.jsonl",
+      "pexels": "@PILOT@/data/hps_holdout.jsonl"
+    },
+    "prompt_manifests": {
+      "composition": "@PILOT@/prompts/eval_256.jsonl",
+      "pexels": "@PILOT@/data/hps_holdout.jsonl"
+    },
+    "prompt_counts": {
+      "counting": 64,
+      "position": 64,
+      "attribute_binding": 64,
+      "multi_object": 64,
+      "pexels": 200
+    },
+    "composition_protocol": {
+      "prompt_sha256": "fb1de418487fd89c381d88e5fcb5aec31c8eb2ce1c03560e19ae5b7e32aa4a65",
+      "counting_policy": "target_only_v2",
+      "code_sha256": "f42528a664f67f1b138167d892c0b328e30a54c3b024d3c5c76126901c20460e",
+      "detector_sha256": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21",
+      "blip_sha256": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae",
+      "geometric_rule": "strict box-center ordering",
+      "detector_threshold": 0.5,
+      "nms_iou": 0.5,
+      "vqa_yes_threshold": 0.5
+    }
+  },
+  "missing_inputs": [],
+  "validation_issues": [],
+  "runs": {
+    "A": {
+      "451": {
+        "checkpoint": "runs/A/seed_451/training/final/model.safetensors",
+        "checkpoint_present": true,
+        "evaluations": {
+          "29101": {
+            "path": "runs/A/seed_451/evaluation/seed_29101",
+            "status": "valid",
+            "scores": {
+              "C": 0.16796875,
+              "H": 0.253270395770669,
+              "categories": {
+                "counting": 0.375,
+                "position": 0.09375,
+                "attribute_binding": 0.171875,
+                "multi_object": 0.03125
+              }
+            }
+          },
+          "29102": {
+            "path": "runs/A/seed_451/evaluation/seed_29102",
+            "status": "valid",
+            "scores": {
+              "C": 0.19921875,
+              "H": 0.251867693439126,
+              "categories": {
+                "counting": 0.328125,
+                "position": 0.1875,
+                "attribute_binding": 0.140625,
+                "multi_object": 0.140625
+              }
+            }
+          }
+        },
+        "mean_across_generation_seeds": {
+          "C": 0.18359375,
+          "H": 0.2525690446048975,
+          "categories": {
+            "counting": 0.3515625,
+            "position": 0.140625,
+            "attribute_binding": 0.15625,
+            "multi_object": 0.0859375
+          }
+        }
+      },
+      "452": {
+        "checkpoint": "runs/A/seed_452/training/final/model.safetensors",
+        "checkpoint_present": true,
+        "evaluations": {
+          "29101": {
+            "path": "runs/A/seed_452/evaluation/seed_29101",
+            "status": "valid",
+            "scores": {
+              "C": 0.16015625,
+              "H": 0.2527843030542135,
+              "categories": {
+                "counting": 0.359375,
+                "position": 0.125,
+                "attribute_binding": 0.109375,
+                "multi_object": 0.046875
+              }
+            }
+          },
+          "29102": {
+            "path": "runs/A/seed_452/evaluation/seed_29102",
+            "status": "valid",
+            "scores": {
+              "C": 0.2109375,
+              "H": 0.2524017588794231,
+              "categories": {
+                "counting": 0.296875,
+                "position": 0.203125,
+                "attribute_binding": 0.25,
+                "multi_object": 0.09375
+              }
+            }
+          }
+        },
+        "mean_across_generation_seeds": {
+          "C": 0.185546875,
+          "H": 0.2525930309668183,
+          "categories": {
+            "counting": 0.328125,
+            "position": 0.1640625,
+            "attribute_binding": 0.1796875,
+            "multi_object": 0.0703125
+          }
+        }
+      }
+    },
+    "B": {
+      "451": {
+        "checkpoint": "runs/B/seed_451/training/final/model.safetensors",
+        "checkpoint_present": true,
+        "evaluations": {
+          "29101": {
+            "path": "runs/B/seed_451/evaluation/seed_29101",
+            "status": "valid",
+            "scores": {
+              "C": 0.29296875,
+              "H": 0.2526814114302397,
+              "categories": {
+                "counting": 0.515625,
+                "position": 0.265625,
+                "attribute_binding": 0.28125,
+                "multi_object": 0.109375
+              }
+            }
+          },
+          "29102": {
+            "path": "runs/B/seed_451/evaluation/seed_29102",
+            "status": "valid",
+            "scores": {
+              "C": 0.26953125,
+              "H": 0.24968224979937076,
+              "categories": {
+                "counting": 0.453125,
+                "position": 0.28125,
+                "attribute_binding": 0.21875,
+                "multi_object": 0.125
+              }
+            }
+          }
+        },
+        "mean_across_generation_seeds": {
+          "C": 0.28125,
+          "H": 0.25118183061480526,
+          "categories": {
+            "counting": 0.484375,
+            "position": 0.2734375,
+            "attribute_binding": 0.25,
+            "multi_object": 0.1171875
+          }
+        }
+      },
+      "452": {
+        "checkpoint": "runs/B/seed_452/training/final/model.safetensors",
+        "checkpoint_present": true,
+        "evaluations": {
+          "29101": {
+            "path": "runs/B/seed_452/evaluation/seed_29101",
+            "status": "valid",
+            "scores": {
+              "C": 0.2578125,
+              "H": 0.2517863240838051,
+              "categories": {
+                "counting": 0.515625,
+                "position": 0.265625,
+                "attribute_binding": 0.140625,
+                "multi_object": 0.109375
+              }
+            }
+          },
+          "29102": {
+            "path": "runs/B/seed_452/evaluation/seed_29102",
+            "status": "valid",
+            "scores": {
+              "C": 0.2890625,
+              "H": 0.251064924672246,
+              "categories": {
+                "counting": 0.5625,
+                "position": 0.28125,
+                "attribute_binding": 0.203125,
+                "multi_object": 0.109375
+              }
+            }
+          }
+        },
+        "mean_across_generation_seeds": {
+          "C": 0.2734375,
+          "H": 0.2514256243780255,
+          "categories": {
+            "counting": 0.5390625,
+            "position": 0.2734375,
+            "attribute_binding": 0.171875,
+            "multi_object": 0.109375
+          }
+        }
+      }
+    },
+    "C": {
+      "451": {
+        "checkpoint": "runs/C/seed_451/training/final/model.safetensors",
+        "checkpoint_present": true,
+        "evaluations": {
+          "29101": {
+            "path": "runs/C/seed_451/evaluation/seed_29101",
+            "status": "valid",
+            "scores": {
+              "C": 0.296875,
+              "H": 0.2530221945792437,
+              "categories": {
+                "counting": 0.515625,
+                "position": 0.296875,
+                "attribute_binding": 0.25,
+                "multi_object": 0.125
+              }
+            }
+          },
+          "29102": {
+            "path": "runs/C/seed_451/evaluation/seed_29102",
+            "status": "valid",
+            "scores": {
+              "C": 0.2734375,
+              "H": 0.25060496024787426,
+              "categories": {
+                "counting": 0.484375,
+                "position": 0.265625,
+                "attribute_binding": 0.21875,
+                "multi_object": 0.125
+              }
+            }
+          }
+        },
+        "mean_across_generation_seeds": {
+          "C": 0.28515625,
+          "H": 0.251813577413559,
+          "categories": {
+            "counting": 0.5,
+            "position": 0.28125,
+            "attribute_binding": 0.234375,
+            "multi_object": 0.125
+          }
+        }
+      },
+      "452": {
+        "checkpoint": "runs/C/seed_452/training/final/model.safetensors",
+        "checkpoint_present": true,
+        "evaluations": {
+          "29101": {
+            "path": "runs/C/seed_452/evaluation/seed_29101",
+            "status": "valid",
+            "scores": {
+              "C": 0.26171875,
+              "H": 0.2533144357055426,
+              "categories": {
+                "counting": 0.484375,
+                "position": 0.234375,
+                "attribute_binding": 0.1875,
+                "multi_object": 0.140625
+              }
+            }
+          },
+          "29102": {
+            "path": "runs/C/seed_452/evaluation/seed_29102",
+            "status": "valid",
+            "scores": {
+              "C": 0.25390625,
+              "H": 0.25186067387461664,
+              "categories": {
+                "counting": 0.5,
+                "position": 0.21875,
+                "attribute_binding": 0.171875,
+                "multi_object": 0.125
+              }
+            }
+          }
+        },
+        "mean_across_generation_seeds": {
+          "C": 0.2578125,
+          "H": 0.2525875547900796,
+          "categories": {
+            "counting": 0.4921875,
+            "position": 0.2265625,
+            "attribute_binding": 0.1796875,
+            "multi_object": 0.1328125
+          }
+        }
+      }
+    },
+    "V": {
+      "451": {
+        "checkpoint": "runs/V/seed_451/training/final/model.safetensors",
+        "checkpoint_present": true,
+        "evaluations": {
+          "29101": {
+            "path": "runs/V/seed_451/evaluation/seed_29101",
+            "status": "valid",
+            "scores": {
+              "C": 0.21875,
+              "H": 0.25581538267433646,
+              "categories": {
+                "counting": 0.453125,
+                "position": 0.203125,
+                "attribute_binding": 0.1875,
+                "multi_object": 0.03125
+              }
+            }
+          },
+          "29102": {
+            "path": "runs/V/seed_451/evaluation/seed_29102",
+            "status": "valid",
+            "scores": {
+              "C": 0.23046875,
+              "H": 0.2534285291284323,
+              "categories": {
+                "counting": 0.4375,
+                "position": 0.171875,
+                "attribute_binding": 0.203125,
+                "multi_object": 0.109375
+              }
+            }
+          }
+        },
+        "mean_across_generation_seeds": {
+          "C": 0.224609375,
+          "H": 0.25462195590138437,
+          "categories": {
+            "counting": 0.4453125,
+            "position": 0.1875,
+            "attribute_binding": 0.1953125,
+            "multi_object": 0.0703125
+          }
+        }
+      },
+      "452": {
+        "checkpoint": "runs/V/seed_452/training/final/model.safetensors",
+        "checkpoint_present": true,
+        "evaluations": {
+          "29101": {
+            "path": "runs/V/seed_452/evaluation/seed_29101",
+            "status": "valid",
+            "scores": {
+              "C": 0.17578125,
+              "H": 0.2541550463438034,
+              "categories": {
+                "counting": 0.390625,
+                "position": 0.109375,
+                "attribute_binding": 0.171875,
+                "multi_object": 0.03125
+              }
+            }
+          },
+          "29102": {
+            "path": "runs/V/seed_452/evaluation/seed_29102",
+            "status": "valid",
+            "scores": {
+              "C": 0.21484375,
+              "H": 0.2539185445010662,
+              "categories": {
+                "counting": 0.34375,
+                "position": 0.234375,
+                "attribute_binding": 0.203125,
+                "multi_object": 0.078125
+              }
+            }
+          }
+        },
+        "mean_across_generation_seeds": {
+          "C": 0.1953125,
+          "H": 0.25403679542243485,
+          "categories": {
+            "counting": 0.3671875,
+            "position": 0.171875,
+            "attribute_binding": 0.1875,
+            "multi_object": 0.0546875
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "C-B": {
+      "priority": "primary",
+      "per_training_seed": {
+        "451": {
+          "C": {
+            "delta": 0.00390625,
+            "ci95": [
+              -0.02734375,
+              0.03515625
+            ],
+            "n_prompts": 256
+          },
+          "H": {
+            "delta": 0.0006317467987537384,
+            "ci95": [
+              7.201592903584242e-05,
+              0.0011818345868960013
+            ],
+            "n_prompts": 200
+          },
+          "categories": {
+            "counting": {
+              "delta": 0.015625,
+              "ci95": [
+                -0.0390625,
+                0.0703125
+              ],
+              "n_prompts": 64
+            },
+            "position": {
+              "delta": 0.0078125,
+              "ci95": [
+                -0.0625,
+                0.078125
+              ],
+              "n_prompts": 64
+            },
+            "attribute_binding": {
+              "delta": -0.015625,
+              "ci95": [
+                -0.078125,
+                0.046875
+              ],
+              "n_prompts": 64
+            },
+            "multi_object": {
+              "delta": 0.0078125,
+              "ci95": [
+                -0.046875,
+                0.0546875
+              ],
+              "n_prompts": 64
+            }
+          }
+        },
+        "452": {
+          "C": {
+            "delta": -0.015625,
+            "ci95": [
+              -0.044921875,
+              0.013671875
+            ],
+            "n_prompts": 256
+          },
+          "H": {
+            "delta": 0.001161930412054062,
+            "ci95": [
+              0.0005878734178841115,
+              0.001740853584371507
+            ],
+            "n_prompts": 200
+          },
+          "categories": {
+            "counting": {
+              "delta": -0.046875,
+              "ci95": [
+                -0.109375,
+                0.015625
+              ],
+              "n_prompts": 64
+            },
+            "position": {
+              "delta": -0.046875,
+              "ci95": [
+                -0.1171875,
+                0.0234375
+              ],
+              "n_prompts": 64
+            },
+            "attribute_binding": {
+              "delta": 0.0078125,
+              "ci95": [
+                -0.046875,
+                0.0625
+              ],
+              "n_prompts": 64
+            },
+            "multi_object": {
+              "delta": 0.0234375,
+              "ci95": [
+                -0.0078125,
+                0.0625
+              ],
+              "n_prompts": 64
+            }
+          }
+        }
+      },
+      "pooled_descriptive": {
+        "C": -0.005859375,
+        "H": 0.0008968386054039001,
+        "categories": {
+          "counting": -0.015625,
+          "position": -0.01953125,
+          "attribute_binding": -0.00390625,
+          "multi_object": 0.015625
+        }
+      }
+    },
+    "B-A": {
+      "priority": "secondary",
+      "per_training_seed": {
+        "451": {
+          "C": {
+            "delta": 0.09765625,
+            "ci95": [
+              0.0546875,
+              0.140625
+            ],
+            "n_prompts": 256
+          },
+          "H": {
+            "delta": -0.0013872139900922775,
+            "ci95": [
+              -0.0025213079648092386,
+              -0.0003022090764716276
+            ],
+            "n_prompts": 200
+          },
+          "categories": {
+            "counting": {
+              "delta": 0.1328125,
+              "ci95": [
+                0.0390625,
+                0.21894531249999893
+              ],
+              "n_prompts": 64
+            },
+            "position": {
+              "delta": 0.1328125,
+              "ci95": [
+                0.046875,
+                0.2265625
+              ],
+              "n_prompts": 64
+            },
+            "attribute_binding": {
+              "delta": 0.09375,
+              "ci95": [
+                0.015625,
+                0.171875
+              ],
+              "n_prompts": 64
+            },
+            "multi_object": {
+              "delta": 0.03125,
+              "ci95": [
+                -0.0546875,
+                0.125
+              ],
+              "n_prompts": 64
+            }
+          }
+        },
+        "452": {
+          "C": {
+            "delta": 0.087890625,
+            "ci95": [
+              0.046826171875,
+              0.12890625
+            ],
+            "n_prompts": 256
+          },
+          "H": {
+            "delta": -0.001167406588792801,
+            "ci95": [
+              -0.0022848934857174754,
+              -5.27824917808183e-05
+            ],
+            "n_prompts": 200
+          },
+          "categories": {
+            "counting": {
+              "delta": 0.2109375,
+              "ci95": [
+                0.109375,
+                0.3203125
+              ],
+              "n_prompts": 64
+            },
+            "position": {
+              "delta": 0.109375,
+              "ci95": [
+                0.0390625,
+                0.1796875
+              ],
+              "n_prompts": 64
+            },
+            "attribute_binding": {
+              "delta": -0.0078125,
+              "ci95": [
+                -0.09375,
+                0.0625
+              ],
+              "n_prompts": 64
+            },
+            "multi_object": {
+              "delta": 0.0390625,
+              "ci95": [
+                -0.03125,
+                0.1171875
+              ],
+              "n_prompts": 64
+            }
+          }
+        }
+      },
+      "pooled_descriptive": {
+        "C": 0.0927734375,
+        "H": -0.0012773102894425392,
+        "categories": {
+          "counting": 0.171875,
+          "position": 0.12109375,
+          "attribute_binding": 0.04296875,
+          "multi_object": 0.03515625
+        }
+      }
+    },
+    "C-A": {
+      "priority": "secondary",
+      "per_training_seed": {
+        "451": {
+          "C": {
+            "delta": 0.1015625,
+            "ci95": [
+              0.060546875,
+              0.142578125
+            ],
+            "n_prompts": 256
+          },
+          "H": {
+            "delta": -0.0007554671913385391,
+            "ci95": [
+              -0.0019331222251057626,
+              0.00038446502573787983
+            ],
+            "n_prompts": 200
+          },
+          "categories": {
+            "counting": {
+              "delta": 0.1484375,
+              "ci95": [
+                0.0625,
+                0.234375
+              ],
+              "n_prompts": 64
+            },
+            "position": {
+              "delta": 0.140625,
+              "ci95": [
+                0.0546875,
+                0.234375
+              ],
+              "n_prompts": 64
+            },
+            "attribute_binding": {
+              "delta": 0.078125,
+              "ci95": [
+                0.0078125,
+                0.1484375
+              ],
+              "n_prompts": 64
+            },
+            "multi_object": {
+              "delta": 0.0390625,
+              "ci95": [
+                -0.0390625,
+                0.125
+              ],
+              "n_prompts": 64
+            }
+          }
+        },
+        "452": {
+          "C": {
+            "delta": 0.072265625,
+            "ci95": [
+              0.03125,
+              0.11328125
+            ],
+            "n_prompts": 256
+          },
+          "H": {
+            "delta": -5.476176738739014e-06,
+            "ci95": [
+              -0.00112386523373425,
+              0.0010732299927622064
+            ],
+            "n_prompts": 200
+          },
+          "categories": {
+            "counting": {
+              "delta": 0.1640625,
+              "ci95": [
+                0.078125,
+                0.2578125
+              ],
+              "n_prompts": 64
+            },
+            "position": {
+              "delta": 0.0625,
+              "ci95": [
+                -0.015625,
+                0.1328125
+              ],
+              "n_prompts": 64
+            },
+            "attribute_binding": {
+              "delta": 0.0,
+              "ci95": [
+                -0.0859375,
+                0.078125
+              ],
+              "n_prompts": 64
+            },
+            "multi_object": {
+              "delta": 0.0625,
+              "ci95": [
+                -0.015625,
+                0.1484375
+              ],
+              "n_prompts": 64
+            }
+          }
+        }
+      },
+      "pooled_descriptive": {
+        "C": 0.0869140625,
+        "H": -0.00038047168403863906,
+        "categories": {
+          "counting": 0.15625,
+          "position": 0.1015625,
+          "attribute_binding": 0.0390625,
+          "multi_object": 0.05078125
+        }
+      }
+    },
+    "V-A": {
+      "priority": "secondary",
+      "per_training_seed": {
+        "451": {
+          "C": {
+            "delta": 0.041015625,
+            "ci95": [
+              0.007763671875000003,
+              0.07421875
+            ],
+            "n_prompts": 256
+          },
+          "H": {
+            "delta": 0.0020529112964868547,
+            "ci95": [
+              0.0008462992953136564,
+              0.003270616660825908
+            ],
+            "n_prompts": 200
+          },
+          "categories": {
+            "counting": {
+              "delta": 0.09375,
+              "ci95": [
+                0.0078125,
+                0.1796875
+              ],
+              "n_prompts": 64
+            },
+            "position": {
+              "delta": 0.046875,
+              "ci95": [
+                0.0,
+                0.1015625
+              ],
+              "n_prompts": 64
+            },
+            "attribute_binding": {
+              "delta": 0.0390625,
+              "ci95": [
+                -0.03125,
+                0.1171875
+              ],
+              "n_prompts": 64
+            },
+            "multi_object": {
+              "delta": -0.015625,
+              "ci95": [
+                -0.0546875,
+                0.015625
+              ],
+              "n_prompts": 64
+            }
+          }
+        },
+        "452": {
+          "C": {
+            "delta": 0.009765625,
+            "ci95": [
+              -0.0234375,
+              0.041015625
+            ],
+            "n_prompts": 256
+          },
+          "H": {
+            "delta": 0.0014437644556164742,
+            "ci95": [
+              0.00010684028454124927,
+              0.002730520715937017
+            ],
+            "n_prompts": 200
+          },
+          "categories": {
+            "counting": {
+              "delta": 0.0390625,
+              "ci95": [
+                -0.03125,
+                0.109375
+              ],
+              "n_prompts": 64
+            },
+            "position": {
+              "delta": 0.0078125,
+              "ci95": [
+                -0.0546875,
+                0.0703125
+              ],
+              "n_prompts": 64
+            },
+            "attribute_binding": {
+              "delta": 0.0078125,
+              "ci95": [
+                -0.0625,
+                0.078125
+              ],
+              "n_prompts": 64
+            },
+            "multi_object": {
+              "delta": -0.015625,
+              "ci95": [
+                -0.0703125,
+                0.039257812499998934
+              ],
+              "n_prompts": 64
+            }
+          }
+        }
+      },
+      "pooled_descriptive": {
+        "C": 0.025390625,
+        "H": 0.0017483378760516644,
+        "categories": {
+          "counting": 0.06640625,
+          "position": 0.02734375,
+          "attribute_binding": 0.0234375,
+          "multi_object": -0.015625
+        }
+      }
+    }
+  }
+}

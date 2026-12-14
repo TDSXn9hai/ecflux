@@ -1,0 +1,673 @@
+{
+  "builder_sha256": {
+    "ocat": "57867e6afb69c3fb367b4a319dc52fdfd3bf7d252d4d95227519f8f2bcd3e182",
+    "pilot": "05eb21fa3302f378df14822debc925d13977f317496738594c7363608e82f76f"
+  },
+  "candidate_draw_seeds": [
+    61911,
+    61912,
+    61913,
+    61914
+  ],
+  "counts": {
+    "data/hps_holdout.jsonl": 200,
+    "prompts/eval_256.jsonl": 256,
+    "prompts/new_candidate_prompts.jsonl": 120,
+    "prompts/paired_prompts.jsonl": 250
+  },
+  "evaluation": {
+    "categories": {
+      "attribute_binding": {
+        "count": 64,
+        "labels": [
+          "balloon",
+          "barrel",
+          "baseball glove",
+          "basketball",
+          "belt",
+          "boot",
+          "bottle",
+          "bow tie",
+          "bracelet",
+          "calculator",
+          "camera",
+          "electric drill",
+          "folder",
+          "globe",
+          "handbag",
+          "helmet",
+          "jacket",
+          "marker",
+          "mop",
+          "paint brush",
+          "parachute",
+          "pencil case",
+          "picnic basket",
+          "pitcher",
+          "ruler",
+          "scarf",
+          "serving tray",
+          "shirt",
+          "skirt",
+          "sock",
+          "stapler",
+          "stool",
+          "suitcase",
+          "sun hat",
+          "tennis racket",
+          "tent",
+          "towel",
+          "umbrella"
+        ],
+        "prompts_with_historical_labels": 0,
+        "strata": {
+          "all": 64
+        },
+        "unique_groups": 64,
+        "unique_semantics": 64
+      },
+      "counting": {
+        "count": 64,
+        "labels": [
+          "bagel",
+          "balloon",
+          "barrel",
+          "basket",
+          "beaker",
+          "bow tie",
+          "broom",
+          "cello",
+          "coin",
+          "croissant",
+          "cymbal",
+          "flowerpot",
+          "flute",
+          "hammer",
+          "marker",
+          "medal",
+          "mop",
+          "muffin",
+          "paint brush",
+          "pancake",
+          "pretzel",
+          "ruler",
+          "saxophone",
+          "screwdriver",
+          "stapler",
+          "stool",
+          "sunflower",
+          "tennis ball",
+          "traffic cone",
+          "trumpet",
+          "violin",
+          "waffle",
+          "wrench"
+        ],
+        "prompts_with_historical_labels": 0,
+        "strata": {
+          "2": 22,
+          "3": 21,
+          "4": 21
+        },
+        "unique_groups": 64,
+        "unique_semantics": 64
+      },
+      "multi_object": {
+        "count": 64,
+        "labels": [
+          "accordion",
+          "apple",
+          "backpack",
+          "bagel",
+          "balloon",
+          "barrel",
+          "baseball bat",
+          "baseball glove",
+          "basketball",
+          "blender",
+          "book",
+          "bottle",
+          "bowl",
+          "broom",
+          "calculator",
+          "camera",
+          "cello",
+          "croissant",
+          "cymbal",
+          "drum",
+          "electric drill",
+          "envelope",
+          "flashlight",
+          "flute",
+          "folder",
+          "frisbee",
+          "frying pan",
+          "globe",
+          "golf ball",
+          "golf club",
+          "guitar",
+          "hammer",
+          "helmet",
+          "kettle",
+          "laptop",
+          "marker",
+          "microphone",
+          "mop",
+          "paint brush",
+          "pear",
+          "pencil case",
+          "picnic basket",
+          "pitcher",
+          "pretzel",
+          "ruler",
+          "sandwich",
+          "saxophone",
+          "screwdriver",
+          "serving tray",
+          "skateboard",
+          "spoon",
+          "stapler",
+          "stool",
+          "tennis ball",
+          "tennis racket",
+          "towel",
+          "trombone",
+          "trumpet",
+          "umbrella",
+          "violin",
+          "volleyball",
+          "wok",
+          "wrench"
+        ],
+        "prompts_with_historical_labels": 0,
+        "strata": {
+          "all": 64
+        },
+        "unique_groups": 192,
+        "unique_semantics": 64
+      },
+      "position": {
+        "count": 64,
+        "labels": [
+          "accordion",
+          "apple",
+          "avocado",
+          "backpack",
+          "balloon",
+          "barrel",
+          "baseball bat",
+          "baseball glove",
+          "basketball",
+          "book",
+          "bottle",
+          "bowl",
+          "broom",
+          "cabbage",
+          "calculator",
+          "camera",
+          "cat",
+          "cello",
+          "croissant",
+          "cymbal",
+          "deer",
+          "drum",
+          "electric drill",
+          "envelope",
+          "flashlight",
+          "folder",
+          "frying pan",
+          "giraffe",
+          "globe",
+          "golf ball",
+          "golf club",
+          "guitar",
+          "hammer",
+          "helmet",
+          "kangaroo",
+          "kettle",
+          "laptop",
+          "lettuce",
+          "marker",
+          "mop",
+          "paint brush",
+          "pear",
+          "pencil case",
+          "picnic basket",
+          "pig",
+          "pitcher",
+          "plate",
+          "potato",
+          "ruler",
+          "sandwich",
+          "screwdriver",
+          "serving tray",
+          "skateboard",
+          "stapler",
+          "stool",
+          "strawberry",
+          "tennis ball",
+          "tennis racket",
+          "toaster",
+          "towel",
+          "trombone",
+          "trumpet",
+          "violin",
+          "volleyball"
+        ],
+        "prompts_with_historical_labels": 1,
+        "strata": {
+          "above": 16,
+          "below": 16,
+          "left of": 16,
+          "right of": 16
+        },
+        "unique_groups": 64,
+        "unique_semantics": 64
+      }
+    },
+    "eligible": {
+      "attribute_binding": {
+        "extension": {
+          "groups": 76,
+          "scenes": 2280
+        },
+        "pilot_recipe": {
+          "groups": 0,
+          "scenes": 0
+        }
+      },
+      "counting": {
+        "extension": {
+          "groups": 108,
+          "scenes": 108
+        },
+        "pilot_recipe": {
+          "groups": 0,
+          "scenes": 0
+        }
+      },
+      "multi_object": {
+        "extension": {
+          "groups": 850,
+          "scenes": 850
+        },
+        "pilot_recipe": {
+          "groups": 0,
+          "scenes": 0
+        }
+      },
+      "position": {
+        "extension": {
+          "groups": 126,
+          "scenes": 504
+        },
+        "pilot_recipe": {
+          "groups": 14,
+          "scenes": 56
+        }
+      }
+    },
+    "extension": {
+      "all_labels_verified_in_unidet": true,
+      "color_pools": {
+        "desk": [
+          "book",
+          "calculator",
+          "envelope",
+          "folder",
+          "globe",
+          "marker",
+          "pencil case",
+          "ruler",
+          "stapler"
+        ],
+        "kitchen": [
+          "blender",
+          "bowl",
+          "kettle",
+          "pitcher",
+          "plate",
+          "serving tray",
+          "toaster"
+        ],
+        "picnic": [
+          "balloon",
+          "bottle",
+          "frisbee",
+          "picnic basket",
+          "towel",
+          "umbrella"
+        ],
+        "sports": [
+          "backpack",
+          "baseball glove",
+          "basketball",
+          "helmet",
+          "skateboard",
+          "tennis racket",
+          "volleyball"
+        ],
+        "travel": [
+          "camera",
+          "handbag",
+          "parachute",
+          "suitcase",
+          "tent",
+          "umbrella"
+        ],
+        "wardrobe": [
+          "belt",
+          "boot",
+          "bow tie",
+          "bracelet",
+          "jacket",
+          "scarf",
+          "shirt",
+          "skirt",
+          "sock",
+          "sun hat"
+        ],
+        "workshop": [
+          "barrel",
+          "broom",
+          "electric drill",
+          "flashlight",
+          "marker",
+          "mop",
+          "paint brush",
+          "ruler",
+          "stool",
+          "screwdriver"
+        ]
+      },
+      "confusable_pairs_excluded": [
+        [
+          "ambulance",
+          "truck"
+        ],
+        [
+          "ambulance",
+          "van"
+        ],
+        [
+          "basketball",
+          "volleyball"
+        ],
+        [
+          "bowl",
+          "cup"
+        ],
+        [
+          "broom",
+          "mop"
+        ],
+        [
+          "car",
+          "taxi"
+        ],
+        [
+          "car",
+          "van"
+        ],
+        [
+          "cello",
+          "violin"
+        ],
+        [
+          "croissant",
+          "pretzel"
+        ],
+        [
+          "frying pan",
+          "wok"
+        ],
+        [
+          "golf ball",
+          "tennis ball"
+        ],
+        [
+          "plate",
+          "serving tray"
+        ],
+        [
+          "trombone",
+          "trumpet"
+        ]
+      ],
+      "counting_labels": [
+        "bagel",
+        "balloon",
+        "barrel",
+        "basket",
+        "beaker",
+        "bow tie",
+        "broom",
+        "calculator",
+        "cello",
+        "coin",
+        "croissant",
+        "cymbal",
+        "flute",
+        "flowerpot",
+        "hammer",
+        "ladder",
+        "marker",
+        "medal",
+        "mop",
+        "muffin",
+        "paint brush",
+        "pancake",
+        "pomelo",
+        "pretzel",
+        "ruler",
+        "saxophone",
+        "screwdriver",
+        "stapler",
+        "stool",
+        "sunflower",
+        "tennis ball",
+        "traffic cone",
+        "trumpet",
+        "violin",
+        "waffle",
+        "wrench"
+      ],
+      "counting_plurals": {
+        "paint brush": "paint brushes",
+        "wrench": "wrenches"
+      },
+      "object_pools": {
+        "desk": [
+          "book",
+          "calculator",
+          "camera",
+          "envelope",
+          "folder",
+          "globe",
+          "laptop",
+          "marker",
+          "pencil case",
+          "ruler",
+          "stapler"
+        ],
+        "kitchen": [
+          "apple",
+          "blender",
+          "bowl",
+          "frying pan",
+          "kettle",
+          "pitcher",
+          "plate",
+          "serving tray",
+          "spoon",
+          "toaster",
+          "wok"
+        ],
+        "music": [
+          "accordion",
+          "cello",
+          "cymbal",
+          "drum",
+          "flute",
+          "guitar",
+          "microphone",
+          "saxophone",
+          "trombone",
+          "trumpet",
+          "violin"
+        ],
+        "picnic": [
+          "bagel",
+          "balloon",
+          "bottle",
+          "croissant",
+          "frisbee",
+          "pear",
+          "picnic basket",
+          "pretzel",
+          "sandwich",
+          "towel",
+          "umbrella"
+        ],
+        "sports": [
+          "backpack",
+          "baseball bat",
+          "baseball glove",
+          "basketball",
+          "golf ball",
+          "golf club",
+          "helmet",
+          "skateboard",
+          "tennis ball",
+          "tennis racket",
+          "volleyball",
+          "bottle"
+        ],
+        "workshop": [
+          "barrel",
+          "broom",
+          "electric drill",
+          "flashlight",
+          "hammer",
+          "marker",
+          "mop",
+          "paint brush",
+          "ruler",
+          "screwdriver",
+          "stool",
+          "wrench"
+        ]
+      }
+    },
+    "overlap": {
+      "geneval": {
+        "exact_normalized_prompts": 0,
+        "group_signatures": 0,
+        "semantic_signatures": 0
+      },
+      "historical": {
+        "exact_normalized_prompts": 0,
+        "group_signatures": 0,
+        "semantic_signatures": 0
+      },
+      "reversals": {
+        "exact_normalized_prompts": 0,
+        "group_signatures": 0,
+        "semantic_signatures": 0
+      },
+      "round1_eval": {
+        "exact_normalized_prompts": 0,
+        "group_signatures": 0,
+        "semantic_signatures": 0
+      },
+      "round1_train": {
+        "exact_normalized_prompts": 0,
+        "group_signatures": 0,
+        "semantic_signatures": 0
+      }
+    },
+    "scene_sources": {
+      "attribute_binding": {
+        "extension": 64
+      },
+      "counting": {
+        "extension": 64
+      },
+      "multi_object": {
+        "extension": 64
+      },
+      "position": {
+        "extension": 58,
+        "pilot_recipe": 6
+      }
+    }
+  },
+  "files": {
+    "data/hps_holdout.jsonl": "8c1ea74c41fca95b7b73181a9f1571b2ee7710630eb27fc26ca17bae14d7e26e",
+    "prompts/eval_256.jsonl": "cc2f25c49e416adaa10f5487289e6f8b5e561693866b425d01ef52790206c982",
+    "prompts/new_candidate_prompts.jsonl": "ac80823ee738d226975e7914cd40df380e155afa12949e7bdcb05856b2f0ac31",
+    "prompts/paired_prompts.jsonl": "295a3344447558d99bfca044327dc97183cfb94bd3cae1db144702f3143f44fc"
+  },
+  "hps": {
+    "overlap_with_round1_A_or_hps": {
+      "image_sha256": 0,
+      "normalized_caption": 0
+    },
+    "selection": {
+      "eligible": 97600,
+      "excluded_prior_caption": 51400,
+      "excluded_prior_sha": 51400,
+      "source_rows": 149000
+    },
+    "source_sha256": "6422e2a6634456c7cef5bb5b50b6d679796a921f6233c802443e25805f42d418"
+  },
+  "pair_inventory": {
+    "attribute_binding": {
+      "distinct_label_groups": 125,
+      "member_sources": {
+        "reversal": 120,
+        "round1": 130
+      },
+      "pairs": 125
+    },
+    "position": {
+      "distinct_label_groups": 63,
+      "member_sources": {
+        "round1": 250
+      },
+      "pairs": 125
+    }
+  },
+  "phase": "prepare",
+  "references_sha256": {
+    "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+    "data/benchmarks/geneval/prompts/create_prompts.py": "9e0789be772ef6f413f47877f454731c98eace3d29115dfae1422c550914765a",
+    "data/benchmarks/geneval/prompts/evaluation_metadata.jsonl": "5c48e0813e812e3c373fa5c8ed07a8f0a483be30272b4427b0559c8048e67c13",
+    "data/benchmarks/geneval/prompts/generation_prompts.txt": "55b6e3650e980c13daf30569eb666e000faf19bfc2b7b4cbe999fcdb7aa9d680",
+    "outputs/task1_20261204/composition_calibration/confirmation.jsonl": "5e15ca076455dd7ce0a0be44ab0b3426ae6962994792eff0b321abdb72698d39",
+    "outputs/task1_20261204/composition_calibration/manifest.json": "b6a97fce312ed6db2b15c561d30e367b629785aa6331c1c15fcdf9edd1fda355",
+    "outputs/task1_20261204/composition_calibration/selection.jsonl": "7fa130cabafa93b2e2e993f5c35e487bdf40edc51d23cae0043dae40a7845ba3",
+    "outputs/task1_20261204/prepared_verified/confirmation.jsonl": "8663146fcabadcaacc528c97e0db7db2a0b70d7d1ddca599b28b94b9a4112d81",
+    "outputs/task1_20261204/prepared_verified/selection.jsonl": "d60de635eb3bcfaebd458d2b2a0f5b505bdb5b26ee87160c162cc14ca8813b3b",
+    "outputs/teacher_align_20261207/data/composition_confirmation.jsonl": "df0a611455f6a35a5680849686f4f14959fe98bd79fdad81b5a907cd5049503b",
+    "outputs/teacher_align_20261207/data/composition_selection.jsonl": "7fa130cabafa93b2e2e993f5c35e487bdf40edc51d23cae0043dae40a7845ba3",
+    "outputs/teacher_align_20261207/data/confirmation.jsonl": "db6d772aa562e081d3db977e045d4fa0143a7b5fe13144fc35aae05558f1930b",
+    "outputs/teacher_align_20261207/data/selection.jsonl": "d60de635eb3bcfaebd458d2b2a0f5b505bdb5b26ee87160c162cc14ca8813b3b",
+    "outputs/teacher_align_20261207/data_manifest.json": "f787743a0bb35ae3fe91bdf817bc42368e21768991a22952282796be3235475d"
+  },
+  "round1_sha256": {
+    "data/hps_holdout.jsonl": "d6be9f5550a22190dbc22a35d8e16531112fb752b27e7b76ec091cc6bda89c4a",
+    "data/train_A.jsonl": "45d00a469c9472b381b1368d838336665d0a9d82c6a1e3aea0ef5a10aad23d17",
+    "prompts/eval.jsonl": "ffd3c1f97bd0104e06bf8e3f1b5ce264d65151ee1f529e209e3ab4ddbfe73895",
+    "prompts/eval_256.jsonl": "fb1de418487fd89c381d88e5fcb5aec31c8eb2ce1c03560e19ae5b7e32aa4a65",
+    "prompts/manifest.json": "77aef82706794ffca58300af3e92569e8b546c26a61ecf4533e796ae3a6a256e",
+    "prompts/train.jsonl": "d0e643a9db3493c4a1edd9f0bd3716dc4f9c610eb97eb627ca28d3497a238e73"
+  },
+  "schema_version": 1,
+  "seeds": {
+    "eval": 2026121121,
+    "hps": 2026121123,
+    "image": 2026121122,
+    "mix": 2026121124
+  }
+}

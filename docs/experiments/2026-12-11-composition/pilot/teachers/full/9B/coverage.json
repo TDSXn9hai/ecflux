@@ -1,0 +1,22 @@
+{
+  "attribute_binding": {
+    "prompts": 250,
+    "first": 113,
+    "any": 164
+  },
+  "counting": {
+    "prompts": 250,
+    "first": 170,
+    "any": 218
+  },
+  "multi_object": {
+    "prompts": 250,
+    "first": 79,
+    "any": 166
+  },
+  "position": {
+    "prompts": 250,
+    "first": 173,
+    "any": 220
+  }
+}

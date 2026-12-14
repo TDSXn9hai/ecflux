@@ -1,0 +1,14 @@
+{
+  "H": 0.253270395770669,
+  "C": 0.16796875,
+  "categories": {
+    "multi_object": 0.03125,
+    "attribute_binding": 0.171875,
+    "counting": 0.375,
+    "position": 0.09375
+  },
+  "seed": 29101,
+  "student": "@PILOT@/runs/A/seed_451/training/final",
+  "protocol_sha256": "d5e2f5a1c1e2b9d40cb3801a51c9d8b70e023db5f53f6dc89275caaee1f80f8c",
+  "metric_note": "Detector and VQA proxy, not official GenEval or human ground truth. target_only_v2 does not verify 'no other objects'."
+}

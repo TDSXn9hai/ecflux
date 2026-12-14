@@ -1,0 +1,109 @@
+{
+  "coverage": {
+    "draws_per_prompt": 4,
+    "images_per_student": 256,
+    "images_total": 1024,
+    "prompts": 64,
+    "prompts_per_tag": 16,
+    "students": 4
+  },
+  "delta_metric": "C−B pairs the same prompt index and draw within each training seed. The descriptive C−B weights seeds 451 and 452 equally.",
+  "descriptive_delta_C_minus_B": {
+    "categories": {
+      "color_attr": 0.03125,
+      "counting": 0.078125,
+      "position": -0.046875,
+      "two_object": 0.0234375
+    },
+    "macro": 0.021484375
+  },
+  "metric": "Category scores are fractions of correct images across all four draws. Macro averages the four category scores equally.",
+  "paired_by_training_seed": {
+    "451": {
+      "B": "B/451",
+      "C": "C/451",
+      "delta_C_minus_B": {
+        "categories": {
+          "color_attr": 0.046875,
+          "counting": 0.046875,
+          "position": -0.015625,
+          "two_object": -0.015625
+        },
+        "macro": 0.015625
+      },
+      "matched_images": 256
+    },
+    "452": {
+      "B": "B/452",
+      "C": "C/452",
+      "delta_C_minus_B": {
+        "categories": {
+          "color_attr": 0.015625,
+          "counting": 0.109375,
+          "position": -0.078125,
+          "two_object": 0.0625
+        },
+        "macro": 0.02734375
+      },
+      "matched_images": 256
+    }
+  },
+  "protocol_sha256": "d3db9d297101615b84824d1ea367bccdd40ec86516644ce504acccef14aec938",
+  "runs": {
+    "B/451": {
+      "categories": {
+        "color_attr": 0.390625,
+        "counting": 0.578125,
+        "position": 0.390625,
+        "two_object": 0.78125
+      },
+      "checkpoint_sha256": "27d483188eb7fc1eba75e91673e2445205bc6546ba35032510244a107a301782",
+      "index_sha256": "9a3d2f9a0602ab0e6bfaa3147103879c1758b9a161849d0837f709de4b5575cc",
+      "macro": 0.53515625,
+      "score_inputs_sha256": "2aebf14a2ba5c2204e0208ad75cf156c6b53eb87e7d1877b9a9d7200ec5bf453",
+      "scores_sha256": "7d5ca6b1f2c8631f67936f3d4c7894b548b8b4444b98367ed5bb8ff6d186963d"
+    },
+    "B/452": {
+      "categories": {
+        "color_attr": 0.390625,
+        "counting": 0.546875,
+        "position": 0.4375,
+        "two_object": 0.703125
+      },
+      "checkpoint_sha256": "eec23bb7571a76d34fc8602529c374e8f6eea1eae6681f1969f8197064e9b1f2",
+      "index_sha256": "01bf6fed3feae3a3694638856895f14a032703f345937f880eb7432f8495d775",
+      "macro": 0.51953125,
+      "score_inputs_sha256": "5ae9d3989ba3f3bd64dd12b9f2fcb35e8e1e95f25208b101d1801ceccc0d54b6",
+      "scores_sha256": "9e1e7753ef755d2f5515f234a43fc38b7b199a5aafb739ef40dd7e70b0fad55b"
+    },
+    "C/451": {
+      "categories": {
+        "color_attr": 0.4375,
+        "counting": 0.625,
+        "position": 0.375,
+        "two_object": 0.765625
+      },
+      "checkpoint_sha256": "0f618971318ae9500662586fd020237c2801b871f97178fe686a2efccf41234c",
+      "index_sha256": "d3b915888def647a7f54a5d40a5170468e9e19d1425832fd9f2793200a8b7b5a",
+      "macro": 0.55078125,
+      "score_inputs_sha256": "b2181a8b905bc0bf7a52af6d58c22745a0d7c19e15741e107cc87f13586c9260",
+      "scores_sha256": "b5f80a5cd628fe9cb0b1b775c0d93bb5f9b62e36904df29bcb3cb7c653c8614c"
+    },
+    "C/452": {
+      "categories": {
+        "color_attr": 0.40625,
+        "counting": 0.65625,
+        "position": 0.359375,
+        "two_object": 0.765625
+      },
+      "checkpoint_sha256": "88933b11550c3fe60eb3f341eb75959bb20efffef5fb1c7c999a042260001183",
+      "index_sha256": "1b05106bffbc5f4f14326c427cf5b62cf89f5c4c9c36377971bebe96baa624a5",
+      "macro": 0.546875,
+      "score_inputs_sha256": "839fa7cd727f7b7b3be367d1e158a481db2700f5ffe79b2acd84605cc3db6260",
+      "scores_sha256": "522c2d523081287501b65be15de518ebcc240a6d017bc77bb7a308e81745919e"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Independent composition-pilot supplement using upstream GenEval scoring on a 64-prompt slice. The slice covers four of the six tags in the 553-prompt classic benchmark.",
+  "status": "complete"
+}

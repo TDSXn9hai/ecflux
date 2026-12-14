@@ -1,0 +1,26 @@
+{
+  "status": "skipped",
+  "reason": "首轮验真筛选未达到预设门槛，第二轮未启动",
+  "updated_utc": "2026-12-12T14:10:00+00:00",
+  "round1_gate": {
+    "passed": false,
+    "per_training_seed": {
+      "451": {
+        "C": 0.00390625,
+        "H": 0.0006317467987537384
+      },
+      "452": {
+        "C": -0.015625,
+        "H": 0.001161930412054062
+      }
+    },
+    "mean_C": -0.005859375,
+    "criteria": {
+      "minimum_each_C": 0,
+      "minimum_mean_C": 0.01,
+      "minimum_each_H": -0.003
+    },
+    "summary_sha256": "683884746a1c7ca713f0cb4a49093bd5df0d3263ab54e1d8bd4b3c830e9daecd",
+    "audit_sha256": "bbc61d19277deb4330863313810d104e44310a4ee96548b857c6205cdfe1a63d"
+  }
+}
