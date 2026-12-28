@@ -1,0 +1,160 @@
+{
+  "all": {
+    "prompts": 80,
+    "images": 320,
+    "legacy_positive": 27,
+    "old_raw_positive": 50,
+    "corrected_positive": 50,
+    "retained_in_v3": 75,
+    "corrected_ties": 7,
+    "legacy_flips": 23,
+    "group_flips": 0
+  },
+  "retained": {
+    "prompts": 75,
+    "images": 300,
+    "legacy_positive": 27,
+    "old_raw_positive": 48,
+    "corrected_positive": 48,
+    "retained_in_v3": 75,
+    "corrected_ties": 6,
+    "legacy_flips": 21,
+    "group_flips": 0
+  },
+  "excluded_ids": [
+    "shape-train-0380",
+    "spatial-train-0224",
+    "complex-train-0039",
+    "complex-train-0467",
+    "3d_spatial-train-0638"
+  ],
+  "by_category": {
+    "color": {
+      "prompts": 10,
+      "images": 40,
+      "legacy_positive": 6,
+      "old_raw_positive": 8,
+      "corrected_positive": 8,
+      "retained_in_v3": 10,
+      "corrected_ties": 0,
+      "legacy_flips": 2,
+      "group_flips": 0
+    },
+    "shape": {
+      "prompts": 10,
+      "images": 40,
+      "legacy_positive": 5,
+      "old_raw_positive": 8,
+      "corrected_positive": 8,
+      "retained_in_v3": 9,
+      "corrected_ties": 0,
+      "legacy_flips": 3,
+      "group_flips": 0
+    },
+    "texture": {
+      "prompts": 10,
+      "images": 40,
+      "legacy_positive": 3,
+      "old_raw_positive": 8,
+      "corrected_positive": 8,
+      "retained_in_v3": 10,
+      "corrected_ties": 0,
+      "legacy_flips": 5,
+      "group_flips": 0
+    },
+    "spatial": {
+      "prompts": 10,
+      "images": 40,
+      "legacy_positive": 2,
+      "old_raw_positive": 2,
+      "corrected_positive": 2,
+      "retained_in_v3": 9,
+      "corrected_ties": 4,
+      "legacy_flips": 0,
+      "group_flips": 0
+    },
+    "non_spatial": {
+      "prompts": 10,
+      "images": 40,
+      "legacy_positive": 0,
+      "old_raw_positive": 7,
+      "corrected_positive": 7,
+      "retained_in_v3": 10,
+      "corrected_ties": 0,
+      "legacy_flips": 7,
+      "group_flips": 0
+    },
+    "numeracy": {
+      "prompts": 10,
+      "images": 40,
+      "legacy_positive": 4,
+      "old_raw_positive": 4,
+      "corrected_positive": 4,
+      "retained_in_v3": 10,
+      "corrected_ties": 3,
+      "legacy_flips": 0,
+      "group_flips": 0
+    },
+    "3d_spatial": {
+      "prompts": 10,
+      "images": 40,
+      "legacy_positive": 4,
+      "old_raw_positive": 5,
+      "corrected_positive": 5,
+      "retained_in_v3": 9,
+      "corrected_ties": 0,
+      "legacy_flips": 1,
+      "group_flips": 0
+    },
+    "complex": {
+      "prompts": 10,
+      "images": 40,
+      "legacy_positive": 3,
+      "old_raw_positive": 8,
+      "corrected_positive": 8,
+      "retained_in_v3": 8,
+      "corrected_ties": 0,
+      "legacy_flips": 5,
+      "group_flips": 0
+    }
+  },
+  "original_inventory_sha256": "69da871d8d12d3fe73ceacb807b9f478fe25e1db00f2aca84c3a919b7bedfa36",
+  "final_inventory_sha256": "5865599fc2ce88d9456c5f38f35716c5df1192c09745b8d1f8209bd25f305732",
+  "legacy_z_center": 0.06731916789951115,
+  "legacy_z_scale": 0.18891109584816715,
+  "seeds": [
+    701,
+    702
+  ],
+  "strict_command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/build_router_labels.py",
+    "--prompts",
+    "outputs/router_20261225/pilot_reaudit/prompts.jsonl",
+    "--pairs",
+    "./outputs/router_pairs_20261221",
+    "--bench",
+    "outputs/router_20261225/pilot_reaudit/bench",
+    "--aux",
+    "outputs/router_20261225/aux_pilot",
+    "--seeds",
+    "701",
+    "702",
+    "--splits",
+    "train",
+    "--out",
+    "outputs/router_20261225/pilot_reaudit/labels"
+  ],
+  "train_groups_sha256": {
+    "complex_train_action.txt": "2bf41d7d857883a7344aed46c45343f5089a71cc394d81c00f4aab5348a81dc8",
+    "complex_train_spatial.txt": "a7ccfa228a825497db4e6e688332a90f3b53da66a76da324390b597be92a0da0",
+    "complex_train_spatialaction.txt": "933cdc3e6eeaa6564f762736dd32f5e74c4809381fc2c2787bec434bc6b0c7ea"
+  },
+  "aux_sha256": {
+    "edge": "194d1133a07094818afca89adccf25863bf66981b535b25eaa65a3f0b5815e2b",
+    "cloud": "ee23f7dd0f936961920028fe992c83a78283538ccaf59dd393a930ea28b613b0"
+  },
+  "raw_checks": 22,
+  "max_raw_mean_error": 1.1102230246251565e-16
+}

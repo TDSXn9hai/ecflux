@@ -95,3 +95,17 @@
   - `stage5_main_pruned`：Ours-PruneOnly。
   - 以 Base64 分片存放，下载与合并用 `tools/hf_shards/`。
 - stage2 v2 的剪枝模型：<https://huggingface.co/TDSXn9hai/exflux>，含 `full`、`fixed_ratio`、`no_block` 三个。
+
+## 5. 路由实验完成状态（2026-12-28）
+
+研究内容三“任务复杂度判别器与端云协同”已完成正式实验，过程记录和结论见
+[`ROUTER_EXPERIMENT.md`](ROUTER_EXPERIMENT.md) 与
+[`outputs/router_20261225/RESULTS.md`](outputs/router_20261225/RESULTS.md)。
+
+- 最终清单为 `data_v3`：train 392、dev 84、calib 84、test 2,400 条提示词，四个生成种子，共 23,680 张配对候选图。
+- 训练并保存 18 个路由模型（BCE / 收益回归 × 三种特征 × 三个训练种子），另列固定结构规则。
+- 主检验 30% 名义预算：直接 BCE 路由相对同实际调用数随机提升 0.00367；HPS 级联提升 0.01175，但实际云率 33.31%，未守住预算上限。
+- 收益回归（文本加结构）平均云率 30.29%，相对随机提升 0.01414，作为后续独立复核方向。
+- 161 项路由测试通过；模型、冻结特征、回放和归一化逐图分数位于 HF `router_20261225/`。
+
+原“待完成”第 1 项已由本轮实验关闭；其他阶段待完成事项保持不变。

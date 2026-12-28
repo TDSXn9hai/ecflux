@@ -1,0 +1,80 @@
+{"prompt_id": "color-train-0415", "prompt": "a gold watch and a silver bracelet", "category": "color", "split": "train", "gap": 0.0807, "label": 1}
+{"prompt_id": "color-train-0508", "prompt": "a green leaf and a brown tree", "category": "color", "split": "train", "gap": 0.17535000000000003, "label": 1}
+{"prompt_id": "color-train-0243", "prompt": "a red banana and a green bowl", "category": "color", "split": "train", "gap": 0.007749999999999979, "label": 1}
+{"prompt_id": "color-train-0185", "prompt": "a brown cat and a yellow sheep", "category": "color", "split": "train", "gap": -0.49294999999999994, "label": 0}
+{"prompt_id": "color-train-0642", "prompt": "a man throwing a white piece of paper into a black seated toilet.", "category": "color", "split": "train", "gap": 0.31195, "label": 1}
+{"prompt_id": "color-train-0347", "prompt": "a green carrot and a orange broccoli", "category": "color", "split": "train", "gap": 0.09234999999999999, "label": 1}
+{"prompt_id": "color-train-0335", "prompt": "a brown book and a red giraffe", "category": "color", "split": "train", "gap": 0.3117, "label": 1}
+{"prompt_id": "color-train-0620", "prompt": "A man in a red shirt and black pants resting on a bench.", "category": "color", "split": "train", "gap": 0.012700000000000045, "label": 1}
+{"prompt_id": "color-train-0454", "prompt": "a silver spoon and a gold fork", "category": "color", "split": "train", "gap": -0.11835000000000001, "label": 0}
+{"prompt_id": "color-train-0063", "prompt": "a yellow cat and a brown dog", "category": "color", "split": "train", "gap": 0.31334999999999996, "label": 1}
+{"prompt_id": "shape-train-0633", "prompt": "The rectangular mirror with its oval frame and diamond accents reflected the round lamp in the cubic bedroom.", "category": "shape", "split": "train", "gap": -0.035649999999999994, "label": 0}
+{"prompt_id": "shape-train-0670", "prompt": "The diamond chandelier with its circular bulbs and oblong crystals illuminated the triangular ballroom.", "category": "shape", "split": "train", "gap": 0.06234999999999999, "label": 1}
+{"prompt_id": "shape-train-0362", "prompt": "a round pancake and a rectangular piece of toast", "category": "shape", "split": "train", "gap": 0.52565, "label": 1}
+{"prompt_id": "shape-train-0519", "prompt": "a diamond engagement ring and a round wristwatch", "category": "shape", "split": "train", "gap": 0.3204, "label": 1}
+{"prompt_id": "shape-train-0611", "prompt": "The pentagonal desk with its oblong drawers and diamond handles provided a functional workspace in the square office.", "category": "shape", "split": "train", "gap": 0.12285, "label": 1}
+{"prompt_id": "shape-train-0689", "prompt": "The diamond bookshelf with its circular shelves and oblong dividers organized books in the triangular library.", "category": "shape", "split": "train", "gap": 0.022400000000000003, "label": 1}
+{"prompt_id": "shape-train-0009", "prompt": "a teardrop pendant and a rectangular locket", "category": "shape", "split": "train", "gap": 0.7823500000000001, "label": 1}
+{"prompt_id": "shape-train-0593", "prompt": "The cubic paperweight with its diamond facets and spherical base was a functional and decorative addition to the conical desk.", "category": "shape", "split": "train", "gap": 0.07655, "label": 1}
+{"prompt_id": "shape-train-0346", "prompt": "a tall redwood tree and a short cactus", "category": "shape", "split": "train", "gap": 0.04819999999999999, "label": 1}
+{"prompt_id": "shape-train-0380", "prompt": "a cubic block and a cylindrical water bottle", "category": "shape", "split": "train", "gap": -0.027150000000000007, "label": 0}
+{"prompt_id": "texture-train-0510", "prompt": "a metallic car and a glass window", "category": "texture", "split": "train", "gap": 0.02134999999999998, "label": 1}
+{"prompt_id": "texture-train-0208", "prompt": "a fabric towel and a fluffy sweater", "category": "texture", "split": "train", "gap": 0.07684999999999997, "label": 1}
+{"prompt_id": "texture-train-0030", "prompt": "wooden chopsticks and a fluffy rug", "category": "texture", "split": "train", "gap": 0.039500000000000035, "label": 1}
+{"prompt_id": "texture-train-0149", "prompt": "a plastic cutlery and a metallic keychain", "category": "texture", "split": "train", "gap": 0.49465, "label": 1}
+{"prompt_id": "texture-train-0291", "prompt": "a metallic knife and a fabric pants", "category": "texture", "split": "train", "gap": -0.048150000000000026, "label": 0}
+{"prompt_id": "texture-train-0624", "prompt": "The metallic key unlocks the wooden door, revealing the fluffy cat sitting on the rug.", "category": "texture", "split": "train", "gap": 0.0174, "label": 1}
+{"prompt_id": "texture-train-0511", "prompt": "a leather bag and a glass cup", "category": "texture", "split": "train", "gap": 0.03550000000000003, "label": 1}
+{"prompt_id": "texture-train-0612", "prompt": "The fluffy blankets and glass of warm milk provide comfort on the wooden bed.", "category": "texture", "split": "train", "gap": 0.25675000000000003, "label": 1}
+{"prompt_id": "texture-train-0203", "prompt": "a rubber band and a plastic cutlery", "category": "texture", "split": "train", "gap": -0.02184999999999998, "label": 0}
+{"prompt_id": "texture-train-0150", "prompt": "rubber sole shoes and a leather jacket", "category": "texture", "split": "train", "gap": 0.035600000000000014, "label": 1}
+{"prompt_id": "spatial-train-0111", "prompt": "a car on the bottom of a cow", "category": "spatial", "split": "train", "gap": 0.0, "label": 0}
+{"prompt_id": "spatial-train-0624", "prompt": "a suitcase on the left of a turtle", "category": "spatial", "split": "train", "gap": 0.5048828125, "label": 1}
+{"prompt_id": "spatial-train-0465", "prompt": "a refrigerator on the top of a bird", "category": "spatial", "split": "train", "gap": 0.0, "label": 0}
+{"prompt_id": "spatial-train-0251", "prompt": "a turtle on the right of a candle", "category": "spatial", "split": "train", "gap": 0.513702392578125, "label": 1}
+{"prompt_id": "spatial-train-0299", "prompt": "a person near a cup", "category": "spatial", "split": "train", "gap": -0.025390625, "label": 0}
+{"prompt_id": "spatial-train-0437", "prompt": "a bird on the top of a plate", "category": "spatial", "split": "train", "gap": -0.01409912109375, "label": 0}
+{"prompt_id": "spatial-train-0597", "prompt": "a vase on the bottom of a cat", "category": "spatial", "split": "train", "gap": -0.0312957763671875, "label": 0}
+{"prompt_id": "spatial-train-0267", "prompt": "a microwave on the left of a cow", "category": "spatial", "split": "train", "gap": 0.0, "label": 0}
+{"prompt_id": "spatial-train-0224", "prompt": "a phone on the right of a frog", "category": "spatial", "split": "train", "gap": 0.0, "label": 0}
+{"prompt_id": "spatial-train-0117", "prompt": "a bird on side of a plate", "category": "spatial", "split": "train", "gap": -0.01287841796875, "label": 0}
+{"prompt_id": "non_spatial-train-0004", "prompt": "A woman is holding a microphone and giving a motivational speech.", "category": "non_spatial", "split": "train", "gap": -0.0032958984375, "label": 0}
+{"prompt_id": "non_spatial-train-0428", "prompt": "The sun is setting behind a row of palm trees on the beach.", "category": "non_spatial", "split": "train", "gap": -0.008056640625, "label": 0}
+{"prompt_id": "non_spatial-train-0270", "prompt": "A fashion designer is creating a new collection, choosing fabrics and designing unique styles.", "category": "non_spatial", "split": "train", "gap": 0.0064697265625, "label": 1}
+{"prompt_id": "non_spatial-train-0023", "prompt": "A tree is swaying in the breeze.", "category": "non_spatial", "split": "train", "gap": 0.0159912109375, "label": 1}
+{"prompt_id": "non_spatial-train-0642", "prompt": "A child is playing with a toy dinosaur and making it roar.", "category": "non_spatial", "split": "train", "gap": 0.0074462890625, "label": 1}
+{"prompt_id": "non_spatial-train-0443", "prompt": "The musician is playing a trumpet solo in a jazz band.", "category": "non_spatial", "split": "train", "gap": 0.03460693359375, "label": 1}
+{"prompt_id": "non_spatial-train-0272", "prompt": "A child is playing with a toy car in the sandbox.", "category": "non_spatial", "split": "train", "gap": 0.0213623046875, "label": 1}
+{"prompt_id": "non_spatial-train-0025", "prompt": "The detective is questioning a suspect in the interrogation room.", "category": "non_spatial", "split": "train", "gap": 0.0235595703125, "label": 1}
+{"prompt_id": "non_spatial-train-0650", "prompt": "A man is playing soccer in the park.", "category": "non_spatial", "split": "train", "gap": 0.0240478515625, "label": 1}
+{"prompt_id": "non_spatial-train-0394", "prompt": "A writer is typing away at their keyboard, lost in the world they're creating.", "category": "non_spatial", "split": "train", "gap": -0.02288818359375, "label": 0}
+{"prompt_id": "complex-train-0108", "prompt": "The rectangular painting was hung above the blue couch.", "category": "complex", "split": "train", "gap": -0.059194042968749944, "label": 0}
+{"prompt_id": "complex-train-0385", "prompt": "The heavy hammer struck the solid nail and the brittle glass.", "category": "complex", "split": "train", "gap": 0.12393217773437498, "label": 1}
+{"prompt_id": "complex-train-0039", "prompt": "The soft pillow was on top of the hard wooden chair.", "category": "complex", "split": "train", "gap": 0.08164999999999997, "label": 1}
+{"prompt_id": "complex-train-0467", "prompt": "The conical funnel was nestled between the rectangular box and the cylindrical tube.", "category": "complex", "split": "train", "gap": 0.07652695312500002, "label": 1}
+{"prompt_id": "complex-train-0058", "prompt": "The black phone was on top of the white charging dock.", "category": "complex", "split": "train", "gap": -0.07288496093750002, "label": 0}
+{"prompt_id": "complex-train-0350", "prompt": "The sweet caramel popcorn mixed the crunchy kernels and the soft marshmallows.", "category": "complex", "split": "train", "gap": 0.07947587890625002, "label": 1}
+{"prompt_id": "complex-train-0064", "prompt": "The rectangular remote was next to the black television.", "category": "complex", "split": "train", "gap": 0.307325, "label": 1}
+{"prompt_id": "complex-train-0307", "prompt": "The soft yellow sunflower stood tall next to the deep green leaves.", "category": "complex", "split": "train", "gap": 0.06358417968750002, "label": 1}
+{"prompt_id": "complex-train-0148", "prompt": "The blue plate was on top of the white tablecloth.", "category": "complex", "split": "train", "gap": 0.013550000000000006, "label": 1}
+{"prompt_id": "complex-train-0276", "prompt": "The soft white feathers of the dove contrasted with the sharp black eyes.", "category": "complex", "split": "train", "gap": 0.14103671875, "label": 1}
+{"prompt_id": "numeracy-train-0034", "prompt": "six apples", "category": "numeracy", "split": "train", "gap": 0.25, "label": 1}
+{"prompt_id": "numeracy-train-0650", "prompt": "four rabbits, two stools, and three turtles played in the garden", "category": "numeracy", "split": "train", "gap": -0.08333333333333331, "label": 0}
+{"prompt_id": "numeracy-train-0094", "prompt": "six tents", "category": "numeracy", "split": "train", "gap": 0.0, "label": 0}
+{"prompt_id": "numeracy-train-0376", "prompt": "three suitcases and four helmets", "category": "numeracy", "split": "train", "gap": 0.0, "label": 0}
+{"prompt_id": "numeracy-train-0502", "prompt": "four fish, one rabbit, four tents, one girl and two televisions", "category": "numeracy", "split": "train", "gap": 0.14999999999999997, "label": 1}
+{"prompt_id": "numeracy-train-0279", "prompt": "two ships and one hamburger", "category": "numeracy", "split": "train", "gap": -0.25, "label": 0}
+{"prompt_id": "numeracy-train-0200", "prompt": "six microphones amplified the voices", "category": "numeracy", "split": "train", "gap": 0.0, "label": 0}
+{"prompt_id": "numeracy-train-0646", "prompt": "three backpacks, three pigs, and a paddle sat by the lake", "category": "numeracy", "split": "train", "gap": 0.25, "label": 1}
+{"prompt_id": "numeracy-train-0062", "prompt": "two paddles", "category": "numeracy", "split": "train", "gap": -0.5, "label": 0}
+{"prompt_id": "numeracy-train-0611", "prompt": "two clocks, four shrimp, four bowls, three sheep and four microwaves", "category": "numeracy", "split": "train", "gap": 0.19999999999999998, "label": 1}
+{"prompt_id": "3d_spatial-train-0437", "prompt": "a cow hidden by a horse", "category": "3d_spatial", "split": "train", "gap": -0.0130157470703125, "label": 0}
+{"prompt_id": "3d_spatial-train-0666", "prompt": "a bee behind a boy", "category": "3d_spatial", "split": "train", "gap": -0.05889892578125, "label": 0}
+{"prompt_id": "3d_spatial-train-0515", "prompt": "a frog hidden by a vase", "category": "3d_spatial", "split": "train", "gap": -0.156890869140625, "label": 0}
+{"prompt_id": "3d_spatial-train-0216", "prompt": "a bag hidden by a bee", "category": "3d_spatial", "split": "train", "gap": 0.11294271828596747, "label": 1}
+{"prompt_id": "3d_spatial-train-0170", "prompt": "a man in front of a train", "category": "3d_spatial", "split": "train", "gap": 0.3006546937004769, "label": 1}
+{"prompt_id": "3d_spatial-train-0019", "prompt": "a airplane behind a pig", "category": "3d_spatial", "split": "train", "gap": 0.03253173828125, "label": 1}
+{"prompt_id": "3d_spatial-train-0205", "prompt": "a giraffe behind a couch", "category": "3d_spatial", "split": "train", "gap": 0.09054865018202643, "label": 1}
+{"prompt_id": "3d_spatial-train-0638", "prompt": "a television behind a vase", "category": "3d_spatial", "split": "train", "gap": -0.0455780029296875, "label": 0}
+{"prompt_id": "3d_spatial-train-0656", "prompt": "a bowl hidden by a woman", "category": "3d_spatial", "split": "train", "gap": -0.08957816487646869, "label": 0}
+{"prompt_id": "3d_spatial-train-0142", "prompt": "a table behind a candle", "category": "3d_spatial", "split": "train", "gap": 0.11300388916107632, "label": 1}

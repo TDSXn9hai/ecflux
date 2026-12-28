@@ -1,0 +1,3253 @@
+{
+  "version": 1,
+  "partial": false,
+  "created_utc": "2026-12-25T13:04:22.482306+00:00",
+  "pending": [],
+  "root": "outputs/router_20261225",
+  "files": {
+    "data_v3/split_manifest.json": {
+      "bytes": 3843,
+      "sha256": "e73040db54d69e985e13d93bf26a9a67f5431937bc19443080efb66b908d1b30"
+    },
+    "data_v3/prompts.jsonl": {
+      "bytes": 610896,
+      "sha256": "5865599fc2ce88d9456c5f38f35716c5df1192c09745b8d1f8209bd25f305732"
+    },
+    "data_v3/latency_prompts.jsonl": {
+      "bytes": 19678,
+      "sha256": "b0c66d9e884b65334b4c40aaaba3cc27494233f951a8603e1d04a6d98c9ac2d2"
+    },
+    "data_v3/sampling_table.json": {
+      "bytes": 20057,
+      "sha256": "fc1163c4aebb63e8718598cc12a73b780fd26d77dcfbc898c9655cd6de0d8578"
+    },
+    "data_v3/isolation_audit.json": {
+      "bytes": 14971,
+      "sha256": "9b2008e5515c8874747093c7ffe63d58dde88276b6f50438d4156b61300d6329"
+    },
+    "gpu.csv": {
+      "bytes": 1219135,
+      "sha256": "a5c5455b3e17971cb80e540992947019f488277db653dcd5f5b7985779d606d4"
+    },
+    "commands.jsonl": {
+      "bytes": 44008,
+      "sha256": "88938e270ced74d9ab50dee4ef3161d8166ab31c18a7613681be279a6132a146"
+    },
+    "live/manifest.json": {
+      "bytes": 1859,
+      "sha256": "507e901e2e9f7082ae755ccb68587e36507b7fe8b4fcb6eed50fdc63c49baea9"
+    },
+    "models/manifest.json": {
+      "bytes": 13178,
+      "sha256": "445eb54fce44326f722727992ee06d4489080c6f5c21ae4761e3360b6ce023bd"
+    },
+    "development/labels/labels.jsonl": {
+      "bytes": 96461,
+      "sha256": "fbad03df791f429cda4de880846dd8d36c63d1f10651da6d6cfa64f93e15be7c"
+    },
+    "models/predictions.jsonl": {
+      "bytes": 8158871,
+      "sha256": "719bfe3fcfab54c9af4e6a2f66ba6c16b3b601df8d572d6abe9ea29e20a1981f"
+    },
+    "models/bce/emb+struct/seed_42/router.pt": {
+      "bytes": 15821961,
+      "sha256": "31cbc9f16e95556a41d336a2831db7ad3a8c5b06514df1cff66519725e8a74da"
+    },
+    "models/bce/emb+struct/seed_43/router.pt": {
+      "bytes": 15821961,
+      "sha256": "eb4ad4fbeef0d78cd64b340e629e7061307a5c8381b9c6a1f8f3775a5506b2a8"
+    },
+    "models/bce/emb+struct/seed_44/router.pt": {
+      "bytes": 15821961,
+      "sha256": "91bf1b3860795119f6e0dccc8dbef5fbf76cf4ec9d9f34922936c9b41fcc6d0c"
+    },
+    "models/bce/emb/seed_42/router.pt": {
+      "bytes": 15797193,
+      "sha256": "bf5d167edaa1f0f9f36f5ff53bb894b2501f2ab9f4d7f848fc462ddeee8cff6c"
+    },
+    "models/bce/emb/seed_43/router.pt": {
+      "bytes": 15797193,
+      "sha256": "1229f6eb4f74ed9f813a4477e7312b5644b538f3f5ed09bb6871a8369aacce34"
+    },
+    "models/bce/emb/seed_44/router.pt": {
+      "bytes": 15797193,
+      "sha256": "a223b33133e5dea344a5035fd4248950cd29dfe3664605ce22b3542cab76483c"
+    },
+    "models/bce/struct/seed_42/router.pt": {
+      "bytes": 31817,
+      "sha256": "719d16f75cbbc8dcaeabf420dbc9280f9ef7bae329460ecadd9cf41d0fcda07f"
+    },
+    "models/bce/struct/seed_43/router.pt": {
+      "bytes": 31817,
+      "sha256": "21c9852abd317cb4efbb8f4096eba3c06f072db8798e8efebe2a0af428f72d93"
+    },
+    "models/bce/struct/seed_44/router.pt": {
+      "bytes": 31817,
+      "sha256": "7e2646088123d48478703891493991128341d10d92ff2858384530e2e94280ed"
+    },
+    "models/regression/emb+struct/seed_42/router.pt": {
+      "bytes": 15821961,
+      "sha256": "89cc8b471b2200d35cccd811e0f542a0ca31bcdd0b37b33c3508bf279564af72"
+    },
+    "models/regression/emb+struct/seed_43/router.pt": {
+      "bytes": 15821961,
+      "sha256": "fddd57feae460d745f14cc0074fedc38c93a8142191b864592f59aad816124d5"
+    },
+    "models/regression/emb+struct/seed_44/router.pt": {
+      "bytes": 15821961,
+      "sha256": "6ec4d565501db77c12f5dfec4533ad73320e584cff69b7bd25f79e0ccdc4d062"
+    },
+    "models/regression/emb/seed_42/router.pt": {
+      "bytes": 15797257,
+      "sha256": "6de3190ecc791b5a01ed4e54bc1ede519e914d424e7c939c897e2c243494823a"
+    },
+    "models/regression/emb/seed_43/router.pt": {
+      "bytes": 15797257,
+      "sha256": "38c29d23fba1ecd6b194af85583cc2ce33f1a4c96008d2d27dcd087d7d895bc9"
+    },
+    "models/regression/emb/seed_44/router.pt": {
+      "bytes": 15797257,
+      "sha256": "1c5b57d7c32d44c81e836431ea9fba240b5964ad3540855b8a26428620d72629"
+    },
+    "models/regression/struct/seed_42/router.pt": {
+      "bytes": 31817,
+      "sha256": "2b8f70ba36d0f89d8f691817b871fba759f457a94ea3db88d4023e7aad645b82"
+    },
+    "models/regression/struct/seed_43/router.pt": {
+      "bytes": 31817,
+      "sha256": "621dd1da89ba8ad5f37bd1bd01f20e2f9483a4cdb8916e9edee763721555b1f1"
+    },
+    "models/regression/struct/seed_44/router.pt": {
+      "bytes": 31817,
+      "sha256": "536f0f8301591e0409554a762d68165d72c39434b57a253290d48b67147d2069"
+    },
+    "replay/frozen.json": {
+      "bytes": 499,
+      "sha256": "8785a539c790f2d5ecb617a23e9e8f5a25fddf22acdad5c2069cff0cf1511172"
+    },
+    "replay/thresholds.json": {
+      "bytes": 51675,
+      "sha256": "17cb5b06313b6951591b04cbccac23296b061b5ec15cc0e08386b156b903a3ae"
+    },
+    "development/generation_edge.json": {
+      "bytes": 264,
+      "sha256": "4bbd7761fef2aae360f0f6ced8c501b321d731be2f0c4b329512987a675b77d1"
+    },
+    "development/audit_edge.json": {
+      "bytes": 992,
+      "sha256": "269eeabe55a2757bbdadef77eec94ab124d3c221c4137dbbbf7a98a50abde5a5"
+    },
+    "development/pairs/edge/shard-00000-of-00002/index.jsonl": {
+      "bytes": 1005145,
+      "sha256": "35f6713aeb62eacc250c8e2147364f2fb7d183fac723208f5ad4eae6c21c7b5f"
+    },
+    "development/pairs/edge/shard-00001-of-00002/index.jsonl": {
+      "bytes": 1005376,
+      "sha256": "3fbb91cc97f8888f3b5465aa0fac93310ab926598e5fe4b63003f32e4d0e4f7f"
+    },
+    "development/aux/edge/per_image.jsonl": {
+      "bytes": 1194795,
+      "sha256": "ea76f7ba174787aa3d0722b7301c4790c7dbf3c8de02cf2d83a5ded3d99e91e9"
+    },
+    "development/bench/edge/3d_spatial/summary.json": {
+      "bytes": 2486,
+      "sha256": "3c14250f9918c5eabdcdc6a24a35fc084718f8c8593c9b32d37fc8c5420dd747"
+    },
+    "development/bench/edge/3d_spatial/per_image.jsonl": {
+      "bytes": 389576,
+      "sha256": "a69023ca5b56faa9b35c65fc7c7ee0bd90ff3f05000b94dd20b85f128c57c248"
+    },
+    "development/bench/edge/3d_spatial/mapping.jsonl": {
+      "bytes": 358236,
+      "sha256": "d1959635effe679aefe3eb103b44a5840d66906992bbb01277ef5585ad0efd9d"
+    },
+    "development/bench/edge/3d_spatial/raw/3d_spatial-ugib8r61/labels/annotation_obj_detection_3d/vqa_result.json": {
+      "bytes": 13363,
+      "sha256": "c8ff15b9a8934ed910e1899f3b9d7d30ab64f01cd82a7084fb354bace1ca1740"
+    },
+    "development/bench/edge/3d_spatial/raw/3d_spatial-ugib8r61/labels/annotation_obj_detection_3d/avg_result.txt": {
+      "bytes": 32,
+      "sha256": "6c27867076e87096bea8085b5541d4be43a5ec10c1dd915fd83207a51f857ba3"
+    },
+    "development/bench/edge/color/summary.json": {
+      "bytes": 2154,
+      "sha256": "c9f76bc852aae0660de17a072620d055657b1728cf611e4e58574f975d3aa1e0"
+    },
+    "development/bench/edge/color/per_image.jsonl": {
+      "bytes": 385223,
+      "sha256": "2499fed5ef7c30ec424445c4ef27f153499508f488981edc280c3a8d06f35029"
+    },
+    "development/bench/edge/color/mapping.jsonl": {
+      "bytes": 357921,
+      "sha256": "8a155240ed40f56d207895305a351e0ddb209696ec284aa1dccfbca79f5036e4"
+    },
+    "development/bench/edge/color/raw/attribute-x9rnvfo1/annotation_blip/vqa_result.json": {
+      "bytes": 11650,
+      "sha256": "1bc9f97cd0762be657b2c5c13c8c139b5a9b1dd8cd60ff44e9cc6559fa5e1f60"
+    },
+    "development/bench/edge/color/raw/attribute-x9rnvfo1/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "b231016ebf7b2efc5a04e26311393b1879de6105e52ace2c443af847a27a0e9d"
+    },
+    "development/bench/edge/complex/summary.json": {
+      "bytes": 6312,
+      "sha256": "3ea9b9c2afffa0bc72faa4927599d9421585a7f87e981d376d043ce556ee5611"
+    },
+    "development/bench/edge/complex/per_image.jsonl": {
+      "bytes": 470112,
+      "sha256": "22e9df1d62ef627f622251cbb5eb0f99323ca83435b153ca86e0e44a24f8d488"
+    },
+    "development/bench/edge/complex/mapping.jsonl": {
+      "bytes": 381560,
+      "sha256": "547c399f93c8f09770865367269fabf889960615f8358c0465a4460d3a579bda"
+    },
+    "development/bench/edge/complex/raw/attribute-90indqch/annotation_blip/vqa_result.json": {
+      "bytes": 11650,
+      "sha256": "adba834318aac4a9e0f6ea94961c83b3af1b6eef81571546a2435318aeaaff65"
+    },
+    "development/bench/edge/complex/raw/attribute-90indqch/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "567ab74f9785047c2e644229128584bdf642b54ed918d1ef9a90ca70965ab109"
+    },
+    "development/bench/edge/complex/raw/spatial-ekw66oi4/labels/annotation_obj_detection_2d/vqa_result.json": {
+      "bytes": 9690,
+      "sha256": "8c057aa4b24b8b5f2ffe29cd8d95d5b5dddbd003aacae80a102cd1380d484322"
+    },
+    "development/bench/edge/complex/raw/spatial-ekw66oi4/labels/annotation_obj_detection_2d/avg_score.txt": {
+      "bytes": 13,
+      "sha256": "65c91a3fc9bc5dc86f997605c1c9d3c1da8f838f73cbb54c15a1dd25dba7fa7e"
+    },
+    "development/bench/edge/complex/raw/action-zqgwv2qt/annotation_clip/vqa_result.json": {
+      "bytes": 13048,
+      "sha256": "c67ed1135148aa9fdbb14af3b5c5fd77db52b92506cae104e311ca4855f4295b"
+    },
+    "development/bench/edge/complex/raw/action-zqgwv2qt/annotation_clip/score_avg.txt": {
+      "bytes": 29,
+      "sha256": "f6dced791d6795bc8fd2f478fc9ee4fdcf5b1fe3f720063190a59ed8eb52303b"
+    },
+    "development/bench/edge/complex/raw/complex-6lrckxt5/annotation_3_in_1/vqa_result.json": {
+      "bytes": 13269,
+      "sha256": "2f23422426a4ce98d74d4b8234441df025400cb049f96d007d97f5c55a804645"
+    },
+    "development/bench/edge/complex/raw/complex-6lrckxt5/annotation_3_in_1/vqa_score.txt": {
+      "bytes": 28,
+      "sha256": "52336a8a3125584feec903a2ec397d6ad412aac859610594b9ceabb673b294be"
+    },
+    "development/bench/edge/non_spatial/summary.json": {
+      "bytes": 1860,
+      "sha256": "f3b5947ae9100f7b793d15ce6e2f395ebf04553c2f569029681d5b3b3c04ae86"
+    },
+    "development/bench/edge/non_spatial/per_image.jsonl": {
+      "bytes": 407815,
+      "sha256": "1bf1af150c71dc2f3738dc0f72d0a6510bc5027265b9f329581393fb3a7b90a1"
+    },
+    "development/bench/edge/non_spatial/mapping.jsonl": {
+      "bytes": 377021,
+      "sha256": "3e8ce3f6761a5f488a64024299c346449a82545b4d1a914ca8f514d49261be38"
+    },
+    "development/bench/edge/non_spatial/raw/action-96cokto_/annotation_clip/vqa_result.json": {
+      "bytes": 13102,
+      "sha256": "c00ad6f3ab256ab8d4221f3879728f9ff5f367afb82d3c72c0cf6fd4586937d7"
+    },
+    "development/bench/edge/non_spatial/raw/action-96cokto_/annotation_clip/score_avg.txt": {
+      "bytes": 26,
+      "sha256": "df9f84b1c5fc72e2f70f012e20b64e0dd077a2adece4418d971c2cd98ad53cae"
+    },
+    "development/bench/edge/numeracy/summary.json": {
+      "bytes": 2383,
+      "sha256": "f72f04e1fb2e9c5602b1e79834fbbabc97bd7ab08e2596982115a36ab21946d0"
+    },
+    "development/bench/edge/numeracy/per_image.jsonl": {
+      "bytes": 388797,
+      "sha256": "ec5276d957abc8a8375e60fb8cdcceaea00694db90c320489befecc14403e323"
+    },
+    "development/bench/edge/numeracy/mapping.jsonl": {
+      "bytes": 362327,
+      "sha256": "9c4f72f27c6e274bcf5a9842e68d91ca0a7cf31b02914722e9e9efa6f7deb376"
+    },
+    "development/bench/edge/numeracy/raw/numeracy-a_ym9iw4/annotation_num/vqa_result.json": {
+      "bytes": 10932,
+      "sha256": "fb15f4663e06573a2d8ffb62b7529d63ced06785b042f316e9d01475d6657aaa"
+    },
+    "development/bench/edge/numeracy/raw/numeracy-a_ym9iw4/annotation_num/score.txt": {
+      "bytes": 54,
+      "sha256": "0c2206dd6f6848651e33a8b58c898097d250ef5a3cce8bcd0c5c01014968dbb0"
+    },
+    "development/bench/edge/shape/summary.json": {
+      "bytes": 2172,
+      "sha256": "ca17adbe3150b82d58d962220f5bc76cf36403bf2e7c2cc2c6ff89619d761440"
+    },
+    "development/bench/edge/shape/per_image.jsonl": {
+      "bytes": 395917,
+      "sha256": "d58d83c392a8a966fe47b64c84f16228a1ebf3436b662d6057c13d26b3e497e7"
+    },
+    "development/bench/edge/shape/mapping.jsonl": {
+      "bytes": 368624,
+      "sha256": "c1b14fd469c11da23f00ec00b0f738e1c5c2337ccb9eb2010bbc6586007294f1"
+    },
+    "development/bench/edge/shape/raw/attribute-4l9qa0pc/annotation_blip/vqa_result.json": {
+      "bytes": 11650,
+      "sha256": "cc8beb40b2eed652583663b1609ae57c148b8e18160ca9a95b9fe16a569233f5"
+    },
+    "development/bench/edge/shape/raw/attribute-4l9qa0pc/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "e243100874444fa2e64c1d08eb9ae7862d67b1accf74f404d747f33a017f643a"
+    },
+    "development/bench/edge/spatial/summary.json": {
+      "bytes": 2291,
+      "sha256": "a87e5c61a25c40f634e825aae3ee7e642de150991f2d65a097644e6801973dd4"
+    },
+    "development/bench/edge/spatial/per_image.jsonl": {
+      "bytes": 384229,
+      "sha256": "2d016892d8dd9811c2da8c0a63d522e08aff010c6e97665781898c09793b8d46"
+    },
+    "development/bench/edge/spatial/mapping.jsonl": {
+      "bytes": 356715,
+      "sha256": "04475e793964103298c7a5e246a768e0ff2337c92f76b66d8de8f8b049a4f294"
+    },
+    "development/bench/edge/spatial/raw/spatial-zkv8vp50/labels/annotation_obj_detection_2d/vqa_result.json": {
+      "bytes": 11298,
+      "sha256": "ab2c8ec6dcb7f03387eee1253a39a70afc066d8bbb3b6eb78b5d899833934dae"
+    },
+    "development/bench/edge/spatial/raw/spatial-zkv8vp50/labels/annotation_obj_detection_2d/avg_score.txt": {
+      "bytes": 28,
+      "sha256": "ee665045ea7d73719988ba1f46d102837f647319c3af8582d82f6d1dcd2dd8a1"
+    },
+    "development/bench/edge/texture/summary.json": {
+      "bytes": 2178,
+      "sha256": "91680ac0267ea714fbd1bd693cef0e9b659e0096ece1aca34d9b20faea76baa5"
+    },
+    "development/bench/edge/texture/per_image.jsonl": {
+      "bytes": 391325,
+      "sha256": "ac2835feb19cf43af091785064a0a951a06c40abed670e94ff2a7db625402428"
+    },
+    "development/bench/edge/texture/mapping.jsonl": {
+      "bytes": 364021,
+      "sha256": "7c9978c850d70b1574535f7a3e16fc9a06718fa8055dbf90243eaa0b7094b3bd"
+    },
+    "development/bench/edge/texture/raw/attribute-s5uer44z/annotation_blip/vqa_result.json": {
+      "bytes": 11650,
+      "sha256": "e31f6558242053918102e28fafe33b9baaaac5928617689ec34b2e60a4cc92d9"
+    },
+    "development/bench/edge/texture/raw/attribute-s5uer44z/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 32,
+      "sha256": "d55f81326b9a07387ea86bec0596c1dfa3e97a307f1e3d573b22389b304800c9"
+    },
+    "development/generation_cloud.json": {
+      "bytes": 264,
+      "sha256": "1fe0a1f6a208ed48255661cb9601b34946f3d72fe3d3ec60c7187a616cdf3b91"
+    },
+    "development/audit_cloud.json": {
+      "bytes": 1381,
+      "sha256": "bb079681458ec3a309064d28b1f2bdb54977557a95952523ca5835f48da4545e"
+    },
+    "development/pairs/cloud/shard-00000-of-00005/index.jsonl": {
+      "bytes": 402911,
+      "sha256": "423996f2095519a5eba8bfa48580b36a698a4343b4d695a6863f66cdd9146456"
+    },
+    "development/pairs/cloud/shard-00001-of-00005/index.jsonl": {
+      "bytes": 402797,
+      "sha256": "0b3e6e6323852ebcfb92d03ee0ce38019b0e9c56ee8e106699d2e17b59c77db2"
+    },
+    "development/pairs/cloud/shard-00002-of-00005/index.jsonl": {
+      "bytes": 402692,
+      "sha256": "ec1904d94b026f8e259074d97d506e1624c9cef0dd39fd950ad2d09d37f77e69"
+    },
+    "development/pairs/cloud/shard-00003-of-00005/index.jsonl": {
+      "bytes": 402762,
+      "sha256": "17904f65b724e904a257617c5cab4d03005341790e14120c2f9851dcaefc2749"
+    },
+    "development/pairs/cloud/shard-00004-of-00005/index.jsonl": {
+      "bytes": 402741,
+      "sha256": "f262b556ace90556c853e611f2fb62d89834032c9557ace0dd3c619f7a41e5c7"
+    },
+    "development/aux/cloud/per_image.jsonl": {
+      "bytes": 1198923,
+      "sha256": "5798db82df75d2a4953516b2d1fe35a01c84d0a8a3f17e60f00d0dcd86338654"
+    },
+    "development/bench/cloud/3d_spatial/summary.json": {
+      "bytes": 2474,
+      "sha256": "6b372dcd1fb2d5ec7b6519a1c9e4a2a337037544e0175612e5c122a14ac58f4a"
+    },
+    "development/bench/cloud/3d_spatial/per_image.jsonl": {
+      "bytes": 391127,
+      "sha256": "6baa98b6f425b4f97b8ecf0f7765d245406e220f80fedb2ac287d692404e9f8e"
+    },
+    "development/bench/cloud/3d_spatial/mapping.jsonl": {
+      "bytes": 359201,
+      "sha256": "4ea38df640ce05b22db1dd53767440b47c80bfd2ad33565f51e617da3e6cbd63"
+    },
+    "development/bench/cloud/3d_spatial/raw/3d_spatial-n3y73m_s/labels/annotation_obj_detection_3d/vqa_result.json": {
+      "bytes": 13666,
+      "sha256": "248d510fe6db37b4e80065ea347aa99c6ee3bec97d4258507b5957a9a33b83e2"
+    },
+    "development/bench/cloud/3d_spatial/raw/3d_spatial-n3y73m_s/labels/annotation_obj_detection_3d/avg_result.txt": {
+      "bytes": 32,
+      "sha256": "882ff5327cbde95ac7210e979e4622c2513ce4481b254df211e7b4e550e1cbe3"
+    },
+    "development/bench/cloud/color/summary.json": {
+      "bytes": 2174,
+      "sha256": "06439ec8ddd99a2f8c8308c637bed8c1fff6a6422bb453153fcdda9c387b6e73"
+    },
+    "development/bench/cloud/color/per_image.jsonl": {
+      "bytes": 386249,
+      "sha256": "0aca5ef381231726c59e1064229856c2110c82693ce77237a071114cb49297ca"
+    },
+    "development/bench/cloud/color/mapping.jsonl": {
+      "bytes": 358954,
+      "sha256": "850bb25e63d611a57a43467d91d606294e5689de87ca4058721d0a37d043b5b9"
+    },
+    "development/bench/cloud/color/raw/attribute-jo5l1nvp/annotation_blip/vqa_result.json": {
+      "bytes": 11650,
+      "sha256": "7ab0c9132c004ca622f88973afd3074f963417cd76ee781c16fb4ec7f3079307"
+    },
+    "development/bench/cloud/color/raw/attribute-jo5l1nvp/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 32,
+      "sha256": "8b6656d390c48f4782e36bc67d8d0767058025108fe67f04a6d2d42f93ff9436"
+    },
+    "development/bench/cloud/complex/summary.json": {
+      "bytes": 6335,
+      "sha256": "a41f564d1172d5025727a9b15e9dd39c72f0268129f4fa0c8d91a6d67424b5c3"
+    },
+    "development/bench/cloud/complex/per_image.jsonl": {
+      "bytes": 471086,
+      "sha256": "51dc0b8e5128157eccdbdf4a5b5a4eba0d9c71990dac40e3c7d495c97c0b9e36"
+    },
+    "development/bench/cloud/complex/mapping.jsonl": {
+      "bytes": 382545,
+      "sha256": "a508a5bd19ac392386e6c0987cdf548aa26dd4d8234c68390c9a29d36959f8cf"
+    },
+    "development/bench/cloud/complex/raw/attribute-7sqie5cf/annotation_blip/vqa_result.json": {
+      "bytes": 11650,
+      "sha256": "4d40fd41e3b5f54e60cba7e5a86e479313671fa05f7c975fff509eecb95396df"
+    },
+    "development/bench/cloud/complex/raw/attribute-7sqie5cf/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "8326eb092f6cdb21b9cf2451eab450f02fa5676b593aced8cb3bebcb31e930b9"
+    },
+    "development/bench/cloud/complex/raw/spatial-77rnb3ib/labels/annotation_obj_detection_2d/vqa_result.json": {
+      "bytes": 9707,
+      "sha256": "3150a186aa04e8dc016f58f12e31dbbd8b137e08f8abc23887eae674ac248653"
+    },
+    "development/bench/cloud/complex/raw/spatial-77rnb3ib/labels/annotation_obj_detection_2d/avg_score.txt": {
+      "bytes": 31,
+      "sha256": "913606230a9c91575b0b9da8b97d74f3cdb2d75249cb1c5822fca35c8318fd4d"
+    },
+    "development/bench/cloud/complex/raw/action-ojeztxqi/annotation_clip/vqa_result.json": {
+      "bytes": 13092,
+      "sha256": "5ed01b7163a9206d2f113fc9d211da805a2096502440204650d7a7c0769268f9"
+    },
+    "development/bench/cloud/complex/raw/action-ojeztxqi/annotation_clip/score_avg.txt": {
+      "bytes": 28,
+      "sha256": "882cb4f00d2dd95833b87635c1639c3e87eb00bc36f89cd5404f3e7aae5900fe"
+    },
+    "development/bench/cloud/complex/raw/complex-c77uyfu1/annotation_3_in_1/vqa_result.json": {
+      "bytes": 13233,
+      "sha256": "ef70ed7afc600b5a52739712193d753592df184cef6decd5d52859d907944822"
+    },
+    "development/bench/cloud/complex/raw/complex-c77uyfu1/annotation_3_in_1/vqa_score.txt": {
+      "bytes": 28,
+      "sha256": "f056c858842ed71d46fec484e0400901d0a2733b3131a098bcd1c88968f0e674"
+    },
+    "development/bench/cloud/non_spatial/summary.json": {
+      "bytes": 1873,
+      "sha256": "5d1b5879117de8f34746143469aa7a31fa6b8719d176adb3fd256556be3d3742"
+    },
+    "development/bench/cloud/non_spatial/per_image.jsonl": {
+      "bytes": 408777,
+      "sha256": "4cd0a07b5096d7541a43f9ba9419d5679ec3a73c77641b2b336a41da15c192da"
+    },
+    "development/bench/cloud/non_spatial/mapping.jsonl": {
+      "bytes": 378001,
+      "sha256": "a40fa8d7e66ec9d2cb67c99fc37b59a2e5cd94bd8171d573d471e42bc97ff9fe"
+    },
+    "development/bench/cloud/non_spatial/raw/action-xgbbb0kc/annotation_clip/vqa_result.json": {
+      "bytes": 13093,
+      "sha256": "a6e2c75b054cb162d1e30a8de989dd8bdde16397ff362603be96f3e54917d29d"
+    },
+    "development/bench/cloud/non_spatial/raw/action-xgbbb0kc/annotation_clip/score_avg.txt": {
+      "bytes": 28,
+      "sha256": "2b2a93db2555f31e5020c01d45ce20c6337531f484a5f7fc0e9b2b3bc743542a"
+    },
+    "development/bench/cloud/numeracy/summary.json": {
+      "bytes": 2367,
+      "sha256": "2bbedc9c5f7067c510c146a3f771e950a0b0cf2f47e3fec9a9cf2f688c3aa167"
+    },
+    "development/bench/cloud/numeracy/per_image.jsonl": {
+      "bytes": 389643,
+      "sha256": "d999646fa528f299860d8d6d72752fb5701ac55d28aaf4429719933e2a8006f3"
+    },
+    "development/bench/cloud/numeracy/mapping.jsonl": {
+      "bytes": 363289,
+      "sha256": "594c1c1b640c55140a55a3b35966ee252b143645dc9086a918acc5a45f19f52e"
+    },
+    "development/bench/cloud/numeracy/raw/numeracy-onvrg6o_/annotation_num/vqa_result.json": {
+      "bytes": 10873,
+      "sha256": "fc53b3eda4408cd70d8a816895a482384a3f505fedfef395d50802d9839fbcec"
+    },
+    "development/bench/cloud/numeracy/raw/numeracy-onvrg6o_/annotation_num/score.txt": {
+      "bytes": 44,
+      "sha256": "f142a699e5bb3a8751698e8acfa966caef81d423018c947c9bad3d10251eab53"
+    },
+    "development/bench/cloud/shape/summary.json": {
+      "bytes": 2175,
+      "sha256": "e6d234a6035578676f570411df80329d013bd6023725133ed0ba6a58f7746f88"
+    },
+    "development/bench/cloud/shape/per_image.jsonl": {
+      "bytes": 396941,
+      "sha256": "0faa27b3fae563094394abba179b5b0911a5864b0ddf9350e24fee2fe7feb602"
+    },
+    "development/bench/cloud/shape/mapping.jsonl": {
+      "bytes": 369642,
+      "sha256": "275bd929000ecc18def82cbf8bbc6c765ab9b9cbcf7429ffb9c485972623725e"
+    },
+    "development/bench/cloud/shape/raw/attribute-hrxi5u86/annotation_blip/vqa_result.json": {
+      "bytes": 11650,
+      "sha256": "2527a37a678a1be69ce2b0480f702d32ddd612919d820917d910f6464e482284"
+    },
+    "development/bench/cloud/shape/raw/attribute-hrxi5u86/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "226a0893603aaca6035578d87f44dac2bfd9b15f2a995f821daa7a91f3bd846b"
+    },
+    "development/bench/cloud/spatial/summary.json": {
+      "bytes": 2292,
+      "sha256": "90e56baf938997a5488075add1cf7c75e15a0597de120653ae3fe91ec16bfac7"
+    },
+    "development/bench/cloud/spatial/per_image.jsonl": {
+      "bytes": 386308,
+      "sha256": "1abe766a293a39ea8cce3608547f4c5e9fdc195d4df9fea876b0d2d1dd6bce2b"
+    },
+    "development/bench/cloud/spatial/mapping.jsonl": {
+      "bytes": 357682,
+      "sha256": "f411b71a21782669bd382386550d050a43278293174a66c1effa20adf9678f80"
+    },
+    "development/bench/cloud/spatial/raw/spatial-5c8utlxy/labels/annotation_obj_detection_2d/vqa_result.json": {
+      "bytes": 11894,
+      "sha256": "bb6b0f2ed594ee7e15993c474f31ba30103e918f78f74e6374bd4d5d82b8964a"
+    },
+    "development/bench/cloud/spatial/raw/spatial-5c8utlxy/labels/annotation_obj_detection_2d/avg_score.txt": {
+      "bytes": 29,
+      "sha256": "9bd0312a52550bfbf8262545de8f87e332e7671b7abdfe3ce537b545c9325cff"
+    },
+    "development/bench/cloud/texture/summary.json": {
+      "bytes": 2151,
+      "sha256": "b7075460076bd6a6a03ba82990e1bdbb923ac815af4a5b4e5d77c5ab0ed2ac94"
+    },
+    "development/bench/cloud/texture/per_image.jsonl": {
+      "bytes": 392273,
+      "sha256": "64c9c16390a562898ac12b582f6f11a92620db241e25b773f63f7c97a66c7454"
+    },
+    "development/bench/cloud/texture/mapping.jsonl": {
+      "bytes": 364973,
+      "sha256": "ca4d84fcf82a03ac94da8c03d46fdde49033e3ac271dfedd3e3d75ac20368784"
+    },
+    "development/bench/cloud/texture/raw/attribute-gn8kgv6v/annotation_blip/vqa_result.json": {
+      "bytes": 11650,
+      "sha256": "6120e93061b51ee1e74086a8671e0eb82b74c515f63c84e54303c0b91dea0abf"
+    },
+    "development/bench/cloud/texture/raw/attribute-gn8kgv6v/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "494314ace359d926ea27652fa381b2dc73c34fa8f338c0f96033a48e1dbd238c"
+    },
+    "development/labels/manifest.json": {
+      "bytes": 1030,
+      "sha256": "0ba0e26b6a2d346b72d1420cc941b396389900ac40d35147c74cda660af5d22c"
+    },
+    "development/labels/requests.jsonl": {
+      "bytes": 824800,
+      "sha256": "311536f659acd4aae63f4450170f62e9cc3a92a96aa99427ff50f70e473d52b8"
+    },
+    "test/generation_edge.json": {
+      "bytes": 264,
+      "sha256": "7d56eedd2875778df7b7d13950918706dc174b8be90210585aacc9a8bda6fecf"
+    },
+    "test/audit_edge.json": {
+      "bytes": 983,
+      "sha256": "106cf078df07a3b12f7dd7d5e5cc807abf948f0d2df7e11bc9f219d894db2217"
+    },
+    "test/pairs/edge/shard-00000-of-00002/index.jsonl": {
+      "bytes": 4230050,
+      "sha256": "20ee059cc205bb002d795fc12b40f723593771611d7e3a90fa9caa33989e4b34"
+    },
+    "test/pairs/edge/shard-00001-of-00002/index.jsonl": {
+      "bytes": 4231332,
+      "sha256": "78128072fed75140f55eeec7cdf74cb8d0c2beedcdb85f03c9736604f3d25a69"
+    },
+    "test/aux/edge/per_image.jsonl": {
+      "bytes": 5009577,
+      "sha256": "1fcf41f09e53780f2b55b32f60c719ca3a86f37603b5ef0bb8cf0ba87fc75d53"
+    },
+    "test/bench/edge/3d_spatial/summary.json": {
+      "bytes": 2433,
+      "sha256": "545dbea48b9c649da8a032d081a6648a60568701ed4f403c546e3e553f50c1ea"
+    },
+    "test/bench/edge/3d_spatial/per_image.jsonl": {
+      "bytes": 1634481,
+      "sha256": "2b1d409e101515c031bd703a1793686e4b07989d43ea564918d9f7fafc073665"
+    },
+    "test/bench/edge/3d_spatial/mapping.jsonl": {
+      "bytes": 1498375,
+      "sha256": "3c49facc104bb85b651db1993b8625c87b8cc430e3e43dcf09dc5bc3da81313b"
+    },
+    "test/bench/edge/3d_spatial/raw/3d_spatial-pqh8o5z4/labels/annotation_obj_detection_3d/vqa_result.json": {
+      "bytes": 58460,
+      "sha256": "e305cf6ac55d1a01c092cbb89970641e3474390f24742f58fa20ab149cec8366"
+    },
+    "test/bench/edge/3d_spatial/raw/3d_spatial-pqh8o5z4/labels/annotation_obj_detection_3d/avg_result.txt": {
+      "bytes": 32,
+      "sha256": "835451c451769128be7edc9b2bc624443088d4ead8c1f20ff126759ea30082c7"
+    },
+    "test/bench/edge/color/summary.json": {
+      "bytes": 2105,
+      "sha256": "bccc74035558e4bb10f060dc891208148581f666bca46ad73a15f0ac321c4ff6"
+    },
+    "test/bench/edge/color/per_image.jsonl": {
+      "bytes": 1621828,
+      "sha256": "8a3615cd946bf80f876d7038fc99aee5aeb0d237c9bb472c2a10078afa6965bc"
+    },
+    "test/bench/edge/color/mapping.jsonl": {
+      "bytes": 1504248,
+      "sha256": "3bb172ba79a1a07da47759c9dced344993e891c0d53b3044cf98b11d49e41e7b"
+    },
+    "test/bench/edge/color/raw/attribute-vs73rrny/annotation_blip/vqa_result.json": {
+      "bytes": 50490,
+      "sha256": "4309eca7031b9251e6716cf511ce2e1b5bd86443864caac625b49ff5f2eabfc3"
+    },
+    "test/bench/edge/color/raw/attribute-vs73rrny/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "9a1eb994e10e806da9424ba69b3605da300f6384bcb18189a99d46e47ddf1fb5"
+    },
+    "test/bench/edge/complex/summary.json": {
+      "bytes": 6268,
+      "sha256": "ceb5cccb1fd9d7025886fc9f9e092d52770396bbb02555effb4ec1ea0d5bd2c8"
+    },
+    "test/bench/edge/complex/per_image.jsonl": {
+      "bytes": 1981461,
+      "sha256": "2d185e215247d06b4e1f0122624ab40ca3943fb62a405982b826f7afaa194001"
+    },
+    "test/bench/edge/complex/mapping.jsonl": {
+      "bytes": 1600610,
+      "sha256": "d224244744311737cb5942ea8b81cc7bd30c60f5648113501e8f7e2fde0829de"
+    },
+    "test/bench/edge/complex/raw/attribute-_mpg0trb/annotation_blip/vqa_result.json": {
+      "bytes": 50490,
+      "sha256": "c34cf8ba6594bf3c8cdc6d9fa4cc30ab755b0ea8d0dee33f2b9516313214fff1"
+    },
+    "test/bench/edge/complex/raw/attribute-_mpg0trb/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "07d95b1bbf4211537b76f92f92d5c1e8c4df290d24e5ba64f45fe34b40f95544"
+    },
+    "test/bench/edge/complex/raw/spatial-mou1xqkg/labels/annotation_obj_detection_2d/vqa_result.json": {
+      "bytes": 42503,
+      "sha256": "c22bdf9cc2de6969811fd7e64873c2bffaddad4564fbf4e6205a193f1586134d"
+    },
+    "test/bench/edge/complex/raw/spatial-mou1xqkg/labels/annotation_obj_detection_2d/avg_score.txt": {
+      "bytes": 30,
+      "sha256": "ee63c42d6d17b234b2192e565b09ab3f3e1384ebe797d06b02dccc61156f72e0"
+    },
+    "test/bench/edge/complex/raw/action-sjr65n8a/annotation_clip/vqa_result.json": {
+      "bytes": 56490,
+      "sha256": "48e66e390759f80c3b75bf6706bab8661245507ee948699d5a5aa43eebb8c7d3"
+    },
+    "test/bench/edge/complex/raw/action-sjr65n8a/annotation_clip/score_avg.txt": {
+      "bytes": 29,
+      "sha256": "f81f6d26b5d6e3a6503ebefcef636a148673240808ceefd985b57f11c47dda2e"
+    },
+    "test/bench/edge/complex/raw/complex-1qrqhn4f/annotation_3_in_1/vqa_result.json": {
+      "bytes": 56993,
+      "sha256": "2e67bb123e26a173b01b154d93b8937871f0988be13f05f5337f99cbbcc34b42"
+    },
+    "test/bench/edge/complex/raw/complex-1qrqhn4f/annotation_3_in_1/vqa_score.txt": {
+      "bytes": 29,
+      "sha256": "3e3559b0896fc9b68cba43a9bcf2987d27c51bd51d9aa3c286ed69befc9493f9"
+    },
+    "test/bench/edge/non_spatial/summary.json": {
+      "bytes": 1833,
+      "sha256": "d4b75bb702823210f09d126e71a3b89cd49f810906fa516762aac2b79c0a22ed"
+    },
+    "test/bench/edge/non_spatial/per_image.jsonl": {
+      "bytes": 1712058,
+      "sha256": "03c266867abbfab38c5b9dcb62f1bd85ab1d0135e12dbd78517c6b26cc72baa3"
+    },
+    "test/bench/edge/non_spatial/mapping.jsonl": {
+      "bytes": 1580028,
+      "sha256": "3bfd208d8735bd06c754ec2474e45eabfa28661a967998d5fd0c4d309c69e359"
+    },
+    "test/bench/edge/non_spatial/raw/action-x6sep4y8/annotation_clip/vqa_result.json": {
+      "bytes": 56460,
+      "sha256": "42802330488028d83f29de68de29d572fa2a61c88f941fce7e0709f1085a1835"
+    },
+    "test/bench/edge/non_spatial/raw/action-x6sep4y8/annotation_clip/score_avg.txt": {
+      "bytes": 28,
+      "sha256": "f1fb71d7e507195d2dc9d675b08dcbafc5998b4e4a2f0ade294c0f591e530546"
+    },
+    "test/bench/edge/numeracy/summary.json": {
+      "bytes": 2317,
+      "sha256": "9a631192fa17c44c9cdc6c99ddb7ed4306a2d5185c5410df552714cade24e51e"
+    },
+    "test/bench/edge/numeracy/per_image.jsonl": {
+      "bytes": 1627120,
+      "sha256": "ec1e49033ae4763a8f83c261d60e836798b694fcf2dcc81578c78d45875be903"
+    },
+    "test/bench/edge/numeracy/mapping.jsonl": {
+      "bytes": 1512946,
+      "sha256": "1e5b854459fa7d31ecedf316d031c60ab4820637878f893ca46782690cad147b"
+    },
+    "test/bench/edge/numeracy/raw/numeracy-w6uh16uo/annotation_num/vqa_result.json": {
+      "bytes": 47492,
+      "sha256": "1b4d8457b802b5bfac4cae9ee6e7790e91c74575a0a7a44bd87833b5e9f15ca2"
+    },
+    "test/bench/edge/numeracy/raw/numeracy-w6uh16uo/annotation_num/score.txt": {
+      "bytes": 55,
+      "sha256": "f41915dc46e7aaf26cae1c858aaa5a9eec0aa091ab7b5e6e252b9249539d86da"
+    },
+    "test/bench/edge/shape/summary.json": {
+      "bytes": 2138,
+      "sha256": "f5fb02769fda455f0128f8943693809e5d4e5df8489b5fbee508822e7cc088d6"
+    },
+    "test/bench/edge/shape/per_image.jsonl": {
+      "bytes": 1654233,
+      "sha256": "53aec2f19fc81a3b75411eb5716721c86c87b5a61a4d78e2b71b8400b5866185"
+    },
+    "test/bench/edge/shape/mapping.jsonl": {
+      "bytes": 1536676,
+      "sha256": "42e0140a889add8245efc98ce19f92b8eb25409e6861ef504b23ad131235fbb5"
+    },
+    "test/bench/edge/shape/raw/attribute-y57n_67q/annotation_blip/vqa_result.json": {
+      "bytes": 50490,
+      "sha256": "294c19a8c6dfaae2a7011c538dce1bb1a8eddc8e097d1a1c28b6ce4d24506185"
+    },
+    "test/bench/edge/shape/raw/attribute-y57n_67q/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 34,
+      "sha256": "8d4fa238ba7505f3c459e09daf7e5cec0edf714f63dc8345376cc826912d6ddb"
+    },
+    "test/bench/edge/spatial/summary.json": {
+      "bytes": 2251,
+      "sha256": "922c92bdcb86c1d8273107480abc5507a7846ecfe073bdaeb2d68d2c70e1e38d"
+    },
+    "test/bench/edge/spatial/per_image.jsonl": {
+      "bytes": 1608362,
+      "sha256": "3b2bf20e6f05a533df3a5368f8af34dcdbd9baf639d5c335e0d4f3b540f193fa"
+    },
+    "test/bench/edge/spatial/mapping.jsonl": {
+      "bytes": 1492542,
+      "sha256": "2a4c4235ca6a6b895a26d145f5ba417fa90f9c3b164d30f6b69ee2601d9a7376"
+    },
+    "test/bench/edge/spatial/raw/spatial-y46_vlka/labels/annotation_obj_detection_2d/vqa_result.json": {
+      "bytes": 47539,
+      "sha256": "1e8f1887ea90318add3ea13f4ec708aa0df4c4bffa63148af5cc7bc5bedbe0fa"
+    },
+    "test/bench/edge/spatial/raw/spatial-y46_vlka/labels/annotation_obj_detection_2d/avg_score.txt": {
+      "bytes": 28,
+      "sha256": "453822464022e2c08f4e0c30f51980678415371b8c390ab6c94ccbeb38218a6a"
+    },
+    "test/bench/edge/texture/summary.json": {
+      "bytes": 2143,
+      "sha256": "4300a34d1fd4fd5390df104b00076abbad923bea734c715defea0ffc7b06f66a"
+    },
+    "test/bench/edge/texture/per_image.jsonl": {
+      "bytes": 1650020,
+      "sha256": "c0ff837f0f2c125ecaa9cd96fa47343b80c633ec2390f022fb8ed28b4cb3fff2"
+    },
+    "test/bench/edge/texture/mapping.jsonl": {
+      "bytes": 1532469,
+      "sha256": "7411f7a4f4ce7196e27368290b5bfa1a8424613b52824622ee2f12a56c52fd8e"
+    },
+    "test/bench/edge/texture/raw/attribute-3wzofb3o/annotation_blip/vqa_result.json": {
+      "bytes": 50490,
+      "sha256": "ae61a2714fe8de8657957380dce76069789d826adb164a0a84b9d41da391621e"
+    },
+    "test/bench/edge/texture/raw/attribute-3wzofb3o/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "d27805424edc547c6e24a09dd0f8aaf210607ebe25e7b8c4377a33fc9ef6a987"
+    },
+    "test/generation_cloud.json": {
+      "bytes": 264,
+      "sha256": "f6385f39a8b5943ce65ab22791dc89ccc10b69b65367c15bc082c54ab4270c72"
+    },
+    "test/audit_cloud.json": {
+      "bytes": 1242,
+      "sha256": "752e794713af92be0556d8e5f4888ac578c656e2558acaaf21c77ebe976b0d95"
+    },
+    "test/pairs/cloud/shard-00000-of-00004/index.jsonl": {
+      "bytes": 2118690,
+      "sha256": "4d946bfc4f405afd9c8e9bdd6af3e3336f7ba8b32b46b8604b3d468c3908b69d"
+    },
+    "test/pairs/cloud/shard-00001-of-00004/index.jsonl": {
+      "bytes": 2118658,
+      "sha256": "0c834973a89ebb1d802e77a997bd72bc1136626a8efd25ee740804d3ae6c22bb"
+    },
+    "test/pairs/cloud/shard-00002-of-00004/index.jsonl": {
+      "bytes": 2118717,
+      "sha256": "8ac80d8f2ed6a9c9e8f65cd807c8f9ce96557f674b56290587e28263f018477a"
+    },
+    "test/pairs/cloud/shard-00003-of-00004/index.jsonl": {
+      "bytes": 2118657,
+      "sha256": "109253c37968d4afec1527b02575b2307616bd66e6dd8db97c5f554580a4b961"
+    },
+    "test/aux/cloud/per_image.jsonl": {
+      "bytes": 5027582,
+      "sha256": "85c2abdf8f6ce5aa3a30078516ad8a3e3d4fea2b85ce0dd486a4d9fad0bd5cfb"
+    },
+    "test/bench/cloud/3d_spatial/summary.json": {
+      "bytes": 2451,
+      "sha256": "9dbf17be7bb2e5d7a2e64da64f3a3c8b12aedbe1e422d6d432c2270dd255d65f"
+    },
+    "test/bench/cloud/3d_spatial/per_image.jsonl": {
+      "bytes": 1639999,
+      "sha256": "40639f1647ef3a086f386e65a3adb03c2adfe2f6d9920b6dfa7ecc51fb9d3e3b"
+    },
+    "test/bench/cloud/3d_spatial/mapping.jsonl": {
+      "bytes": 1502481,
+      "sha256": "2e06c74efc84035a0563e2039dc7e5fc873e5980fa520ac932c59c36fcf1be6a"
+    },
+    "test/bench/cloud/3d_spatial/raw/3d_spatial-kmpk2duu/labels/annotation_obj_detection_3d/vqa_result.json": {
+      "bytes": 59193,
+      "sha256": "94ae60bcdea4f69c0b377c076cdd6443ab4e05b7e765a1092e0751ee5380c825"
+    },
+    "test/bench/cloud/3d_spatial/raw/3d_spatial-kmpk2duu/labels/annotation_obj_detection_3d/avg_result.txt": {
+      "bytes": 32,
+      "sha256": "c362d8f243eb2f33f2733b39a17bdabdccc6b72cfb4cbe0991f6f1ee7dd9405b"
+    },
+    "test/bench/cloud/color/summary.json": {
+      "bytes": 2137,
+      "sha256": "c6c0157eef2954fe523d2deb630956dc299a7e72d84127cc90031578aa3dad32"
+    },
+    "test/bench/cloud/color/per_image.jsonl": {
+      "bytes": 1625861,
+      "sha256": "c21f9fdd180f9df75c786ae516afd1b59c2e940194e40dc3eb1e848b216afcb1"
+    },
+    "test/bench/cloud/color/mapping.jsonl": {
+      "bytes": 1508283,
+      "sha256": "baec79ace8350ce14c04eccdf284cbb8b58a8eee16e3d8c69d60eb9e03dfcb7a"
+    },
+    "test/bench/cloud/color/raw/attribute-birc3tde/annotation_blip/vqa_result.json": {
+      "bytes": 50490,
+      "sha256": "3f81ec88655af40a418198fb51211bcc100e915b1a0d756dd46f9684e9faca1d"
+    },
+    "test/bench/cloud/color/raw/attribute-birc3tde/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "97b7c2c07036485b33844a54b25e6e2a1f766654bc693c767ae898a4ccd33f7d"
+    },
+    "test/bench/cloud/complex/summary.json": {
+      "bytes": 6273,
+      "sha256": "b1ebe0c1fe9a66de670974078353ddb9add0c0f5e9d4423768aff0ddfe582e37"
+    },
+    "test/bench/cloud/complex/per_image.jsonl": {
+      "bytes": 1985584,
+      "sha256": "8b81bfb1b50605dd39cdbc3baa865a8890c762f6ec29e464dea114108b71fc81"
+    },
+    "test/bench/cloud/complex/mapping.jsonl": {
+      "bytes": 1604675,
+      "sha256": "32c85154b9feb871f7e1970859bcd69d6439de1033eef9c6c833ddd0c360d716"
+    },
+    "test/bench/cloud/complex/raw/attribute-ktgts9s9/annotation_blip/vqa_result.json": {
+      "bytes": 50490,
+      "sha256": "91366ba7ff8d3b91cd03c22baf39a9aee4dc2110146df456cb416e2e464d928f"
+    },
+    "test/bench/cloud/complex/raw/attribute-ktgts9s9/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "b6d8ea4b24662f774be19fe925d6a1675c8f178976bde2d496680258892c2ce9"
+    },
+    "test/bench/cloud/complex/raw/spatial-3g1avjha/labels/annotation_obj_detection_2d/vqa_result.json": {
+      "bytes": 42622,
+      "sha256": "10aa999302a0e24640c02ffa3cc217e1268ba0d8fb9b70ea7dc9720a7a2c489d"
+    },
+    "test/bench/cloud/complex/raw/spatial-3g1avjha/labels/annotation_obj_detection_2d/avg_score.txt": {
+      "bytes": 29,
+      "sha256": "a5b6081eecc8de16ff68cbdaa34b812fa34c24f18d6d59c7f085b7c6191425b1"
+    },
+    "test/bench/cloud/complex/raw/action-zx1kq4va/annotation_clip/vqa_result.json": {
+      "bytes": 56515,
+      "sha256": "0a9112c330564483d6f902ebe3daee0f5a5c138ceb8f34e01222ef49f2bd25ee"
+    },
+    "test/bench/cloud/complex/raw/action-zx1kq4va/annotation_clip/score_avg.txt": {
+      "bytes": 29,
+      "sha256": "4da74acd99fefa53a5119ae528d4ce03746fab237052d4df443fe2789758bbe4"
+    },
+    "test/bench/cloud/complex/raw/complex-kzw6j6c2/annotation_3_in_1/vqa_result.json": {
+      "bytes": 56950,
+      "sha256": "2a95c209d1e6f93c9eb8934a541b51772f419fb6701bc3c17ca2931300eb7edb"
+    },
+    "test/bench/cloud/complex/raw/complex-kzw6j6c2/annotation_3_in_1/vqa_score.txt": {
+      "bytes": 28,
+      "sha256": "5c000a61f16570fa8bbb8fe25aa34e36fdd45ef2557bc5f4c6fa752e2c1ed17f"
+    },
+    "test/bench/cloud/non_spatial/summary.json": {
+      "bytes": 1840,
+      "sha256": "b4836dadd695024803abbe27f60247263084a70444112e1151c6fcc9448750e0"
+    },
+    "test/bench/cloud/non_spatial/per_image.jsonl": {
+      "bytes": 1716227,
+      "sha256": "b8f18639b812c22de97bd4742176c73e21bb468f164716ec973cd5f0ab52bc42"
+    },
+    "test/bench/cloud/non_spatial/mapping.jsonl": {
+      "bytes": 1584089,
+      "sha256": "a241ff59b88a9a8d9a4c72675f9fb224bab3bcfbe5029e4e1a7c3e3bb4727a61"
+    },
+    "test/bench/cloud/non_spatial/raw/action-fqymk42r/annotation_clip/vqa_result.json": {
+      "bytes": 56514,
+      "sha256": "7a3af8dfabb18d76e1ca6a6443f9c9e0e3a8502088ed9abb04deb98615354bfb"
+    },
+    "test/bench/cloud/non_spatial/raw/action-fqymk42r/annotation_clip/score_avg.txt": {
+      "bytes": 29,
+      "sha256": "04486f8c7f4d10cc3bb6bea149a4e2e48d6c3e0637a4975625d33fb04f59f4ea"
+    },
+    "test/bench/cloud/numeracy/summary.json": {
+      "bytes": 2348,
+      "sha256": "81d65a5a6a150bc140f2a198b69b7c0ad42c40461794fc4e7c3be63ccee67e62"
+    },
+    "test/bench/cloud/numeracy/per_image.jsonl": {
+      "bytes": 1630965,
+      "sha256": "84537c1836c5d7f3b77e9fc00fe853b7140262251decc7bfa34afb46b924ed0e"
+    },
+    "test/bench/cloud/numeracy/mapping.jsonl": {
+      "bytes": 1516983,
+      "sha256": "85031fa707c72146eccee8158c74966afa2305dfe7ca287bc80cdd89f0fcc504"
+    },
+    "test/bench/cloud/numeracy/raw/numeracy-f0dds894/annotation_num/vqa_result.json": {
+      "bytes": 47418,
+      "sha256": "07a425b03ff730731ca74dcda5c623da325fd0d0b73201d9e0ec4eb398f520de"
+    },
+    "test/bench/cloud/numeracy/raw/numeracy-f0dds894/annotation_num/score.txt": {
+      "bytes": 55,
+      "sha256": "3dc0c6ce4a02eb749323760918d460da361aaab6508af66c7524dfec569cbfba"
+    },
+    "test/bench/cloud/shape/summary.json": {
+      "bytes": 2138,
+      "sha256": "fa12a913602277afffb13523fec619dacb488deb90aee20b5d3610457e4c25ae"
+    },
+    "test/bench/cloud/shape/per_image.jsonl": {
+      "bytes": 1658301,
+      "sha256": "4f4134e07a46d0f22730d8cfd69f93232edbcd441fe95c99d62584a41d2ff085"
+    },
+    "test/bench/cloud/shape/mapping.jsonl": {
+      "bytes": 1540747,
+      "sha256": "3f90fa6dfa7f80989e03241a15b9a50b28d3cd5cebaa639c39cf96bb7e16ffef"
+    },
+    "test/bench/cloud/shape/raw/attribute-x3rk6wgm/annotation_blip/vqa_result.json": {
+      "bytes": 50490,
+      "sha256": "38d7183d4d74d050cfc1de70c3d6af11ecdb5b0a5164d4e2ac7f8398557f7b1a"
+    },
+    "test/bench/cloud/shape/raw/attribute-x3rk6wgm/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "f9c037eec7401d1f4d85b8fe1715e0cea6a54e13d452ffa1a40f477774fb6d6a"
+    },
+    "test/bench/cloud/spatial/summary.json": {
+      "bytes": 2250,
+      "sha256": "a9e4c8df4ce02f5681e921aaf2aae61df3539feeb0641d555cb789e7a12f8e5d"
+    },
+    "test/bench/cloud/spatial/per_image.jsonl": {
+      "bytes": 1615879,
+      "sha256": "f06d4b2d143c68dd09397ee86374cca85bcae05518902b89d61d272718c4f8bb"
+    },
+    "test/bench/cloud/spatial/mapping.jsonl": {
+      "bytes": 1496601,
+      "sha256": "887cf8e9c43fdec0e01150f4b43d25f0c6917e5ccc1fe683a6c6da62a1ac22d7"
+    },
+    "test/bench/cloud/spatial/raw/spatial-0vxgukfg/labels/annotation_obj_detection_2d/vqa_result.json": {
+      "bytes": 49399,
+      "sha256": "f084670b1c3ade0b07cb6e912021d69cf16e9ebf3303b0f1276063c1f79f7b35"
+    },
+    "test/bench/cloud/spatial/raw/spatial-0vxgukfg/labels/annotation_obj_detection_2d/avg_score.txt": {
+      "bytes": 28,
+      "sha256": "bf150c68471bd95e638e8352512632c642f5a5331107581e636b0e55ae4ae459"
+    },
+    "test/bench/cloud/texture/summary.json": {
+      "bytes": 2121,
+      "sha256": "ca30ba93c453f84310c871d2f0fb2d6072ec174e6a5c9936ecda56aeaa35c8cc"
+    },
+    "test/bench/cloud/texture/per_image.jsonl": {
+      "bytes": 1654131,
+      "sha256": "1ba2d7ca254e02f6712005914cf22815419da8ae026244b417834348c8f3f7e1"
+    },
+    "test/bench/cloud/texture/mapping.jsonl": {
+      "bytes": 1536575,
+      "sha256": "e3eb3e8d39103d48cfd8720ce44bdd44ff915a1e5e0d84f4add12fc09f4cbc83"
+    },
+    "test/bench/cloud/texture/raw/attribute-nez5y73j/annotation_blip/vqa_result.json": {
+      "bytes": 50490,
+      "sha256": "852665bff3ddff20322b91f806047443c379463048ec7d160af6e027a73b82e9"
+    },
+    "test/bench/cloud/texture/raw/attribute-nez5y73j/annotation_blip/blip_vqa_score.txt": {
+      "bytes": 33,
+      "sha256": "435adff2c3b7e37d6116da74a0c44c2844a2c42fa880242143fb9d9fa5411478"
+    },
+    "test/labels/manifest.json": {
+      "bytes": 985,
+      "sha256": "0d5062cb802d4e755f9c825dd15837c8a4b01091b88881393551fc33393c63fb"
+    },
+    "test/labels/labels.jsonl": {
+      "bytes": 406355,
+      "sha256": "7f0b0045b1c7475fc60471acc3761b59f4f4227e0374e2f354bdf9e345e8a1f0"
+    },
+    "test/labels/requests.jsonl": {
+      "bytes": 3507017,
+      "sha256": "dfc3cf1a107b42b59091d57d10a437454b59850aa1ce6d422363ac036ca7a564"
+    },
+    "live/routes.jsonl": {
+      "bytes": 2000983,
+      "sha256": "62977eb79dc5619e012dd9bec5ed1bd775ab4afe6ed5480ea20b3edf25931354"
+    },
+    "live/summary.json": {
+      "bytes": 12885,
+      "sha256": "7de4ce255bd0c359bd988545908e15c33682d7d47c54418b2bc03da866c979b3"
+    },
+    "classification/metrics.json": {
+      "bytes": 14156,
+      "sha256": "9e25069852756d0305eb9c66803da30f4f8f81e709043ea39816cd96c31f9bbd"
+    },
+    "replay/routes.jsonl.gz": {
+      "bytes": 36865442,
+      "sha256": "adc2ed2e7442ac9d48a5eba68b401fc2e83f26a283893daa2eb66527e65d77cf"
+    },
+    "replay/policies.jsonl": {
+      "bytes": 661310,
+      "sha256": "57ce89b6d1ae1e0b73a94da1cdba449ca17d3a2f4323620db5b3df0a801e2195"
+    },
+    "replay/random_masks.jsonl": {
+      "bytes": 19066075,
+      "sha256": "f1abb63307014a8182b8a1a2e777ffc7212942a335283919b7dd8295b3967f48"
+    },
+    "results/summary.json": {
+      "bytes": 2289436,
+      "sha256": "12244015bf0ce7b824b4070eeebcdfbf2329320fef6ba2a56dc1eae182e53294"
+    },
+    "results/summary.md": {
+      "bytes": 1442,
+      "sha256": "6507cc1ae50a03bdd96313667b9d2ece0e655bb738cbc95b0b3e68088d8097f3"
+    },
+    "results/methods.csv": {
+      "bytes": 39906,
+      "sha256": "25dad11ace36612588e864830ca89e6d6b786c29739a2e316e5e414f14584c0f"
+    },
+    "results/by_category.csv": {
+      "bytes": 273362,
+      "sha256": "8d3630f811beaacdb948fe452555f5e2689c88d6d928b29db5d039b3802e8f7b"
+    },
+    "results/comparisons.csv": {
+      "bytes": 110233,
+      "sha256": "98e3abef50117976d0c3aa26b3009cc927c25bfff3d37912aa2e3e4eb54f8db8"
+    },
+    "results/random_runs.csv": {
+      "bytes": 202858,
+      "sha256": "6bd391076b44aa8357673dccad22b22373872141a872bb3f20c1ef7f3179f8b0"
+    },
+    "classification/metrics.csv": {
+      "bytes": 3161,
+      "sha256": "fd8fc72b111b345a0ede3be6eb2c49882b6f874258dd7171910e0b862b3ba50d"
+    },
+    "classification/seed_summary.csv": {
+      "bytes": 2220,
+      "sha256": "57e0738af548119793927bfecfa0aa29a28c4f4b6049dbb9582540101e93651e"
+    },
+    "results/oracle.csv": {
+      "bytes": 2267,
+      "sha256": "8be6d03ae1f4b044b55cba9cd3a0a5cd329e7daff27b90b8658bb5805b1f9c88"
+    },
+    "results/oracle.json": {
+      "bytes": 5749,
+      "sha256": "2796931eeecfcae24109bbf279bcfe3c4408eaa14af834ebe3c9dcabf2ccb16e"
+    },
+    "results/oracle.md": {
+      "bytes": 1714,
+      "sha256": "d65a43ade342da27c53afa0f2a4ecc75a2e76524d79e93ce370b4c080f2e8ace"
+    },
+    "results/paired_deltas.png": {
+      "bytes": 54724,
+      "sha256": "a6fdea32af2b9264a3b8c7166d7195cdf7be53e6da2b8e4371e1d4008f0fd6d8"
+    },
+    "results/quality_vs_cloud.png": {
+      "bytes": 81816,
+      "sha256": "de1a7477c7f959a18dd520b23fd7bdb9cd38c405c7f4e01c5133f8488a7ff4f6"
+    },
+    "results/random_check.csv": {
+      "bytes": 25031,
+      "sha256": "b000c28a8a59712cc3b9f4ce9cf153757690d71816c47fc5a4fa691c733fda9b"
+    },
+    "results/random_check.json": {
+      "bytes": 101879,
+      "sha256": "6cc7b9eb92dafb06c01b9568052f45026e93acbb81055ce1d5baf11616c6220c"
+    },
+    "live_audit/differences.json": {
+      "bytes": 11633,
+      "sha256": "c9a0447b417bfebf33b2594121cb0bb20c07cb3d00aeaff03a9a117e5d775e8b"
+    },
+    "live_audit/latency.csv": {
+      "bytes": 4782,
+      "sha256": "be3bf6498679141105f1fa73627b69bf4eef5f7653367e37d87ef3b817ae9fb2"
+    },
+    "live_audit/latency.md": {
+      "bytes": 4194,
+      "sha256": "10b2f3a7a6365558441d94479b21d6b08ce500bb2c71d3bb926c6884c36d7907"
+    },
+    "examples/development.csv": {
+      "bytes": 5832,
+      "sha256": "19b2c881b8cf8ec74fc6cfc57c98fbc66b72040d763412fbfdd13892c2167ebf"
+    },
+    "examples/development.png": {
+      "bytes": 5336761,
+      "sha256": "b60efc3ee0650c0114d6ec2005df0de8b9e5cb6b0d07bf09eda02550b4a97967"
+    },
+    "examples/test.csv": {
+      "bytes": 5594,
+      "sha256": "b8a81f84e850dbee852dc86ed0513227bf05e75954e45fc6378f43c708fed980"
+    },
+    "examples/test.png": {
+      "bytes": 4604616,
+      "sha256": "c7028400ecd1401c1f5d621978ef79fef99554d5f37dfd553c0f002a4802c107"
+    }
+  },
+  "hardware": {
+    "sampled_gpus": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "live_devices": {
+      "edge": {
+        "device": "cuda:0",
+        "gpu": "NVIDIA A800-SXM4-80GB",
+        "pipeline": "./weights/FLUX.2-klein-base-4B",
+        "transformer": "./weights/hf_models/ecflux/stage5_main_long",
+        "fingerprint": "ff3fa0eec8683cf82512d3dc0786e6222f7e3e183eb95edc5bf61823c6088b2b"
+      },
+      "cloud": {
+        "device": "cuda:1",
+        "gpu": "NVIDIA A800-SXM4-80GB",
+        "pipeline": "./weights/FLUX.2-klein-base-9B",
+        "transformer": null,
+        "fingerprint": "c9dce7c3fd96837155e585a4fedeb306bc0f7a264868ef9a953a7a7afc7edf1a"
+      }
+    },
+    "torch_version": "2.14.1+cu126",
+    "report_host": "redacted-host",
+    "machine": "x86_64"
+  },
+  "generation": {
+    "config": {
+      "width": 512,
+      "height": 512,
+      "steps": 20,
+      "guidance_scale": 4.0,
+      "device": "cuda",
+      "dtype": "bf16",
+      "max_sequence_length": 512
+    },
+    "seeds": [
+      701,
+      702,
+      703,
+      704
+    ],
+    "model_fingerprints": {
+      "edge": "eaf6d26b48cc3c61f2bbb00a49e257233cb893259452312741c7e36bf8886c1d",
+      "cloud": "a11b3a27b70f24d45753c4b9b1140fea48ef61f208b7767da204e188fd1f2e78"
+    },
+    "labels": {
+      "weights": {
+        "clip": 0.0,
+        "hps": 0.0,
+        "geneval": 0.0,
+        "t2icompbench": 1.0
+      },
+      "norm": "none",
+      "threshold_mode": "value",
+      "threshold": 0.0
+    },
+    "budgets": [
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "bootstrap": {
+      "seed": 20261225,
+      "draws": 10000
+    },
+    "train_seeds": [
+      42,
+      43,
+      44
+    ],
+    "edge_transformer": "outputs/stage5_apra/main_long/final",
+    "batch_size": 1
+  },
+  "data_v3": {
+    "benchmark_commit": "4aa404212eb5d06e5adbcd9cee696c750d0d25a5",
+    "source_sha256": {
+      "examples/dataset/color_train.txt": "db5d3287027d453f8c977f0c7315f8a01a770f02f61fa54ae19406762982393f",
+      "examples/dataset/shape_train.txt": "451bdfccd330d4cf979d45664817be7959e89250b93d5c591cc562b858175a87",
+      "examples/dataset/texture_train.txt": "4846315c5972f9e9cc82e4833099e8ec2c28b999ca77269512715f3f56bde54f",
+      "examples/dataset/spatial_train.txt": "af14cdf2320057d98f94077e6211c2ddfaabfbb9e3842873657baabb17e00de6",
+      "examples/dataset/non_spatial_train.txt": "dbac5a9ec83204dcd0c3538a12d3212e2ce66db6f7ba45b49a1d869b2d3f2430",
+      "examples/dataset/complex_train.txt": "d214ac45cb3c5307dd14a144c8c69aa5ffdcc7be74ff71b5dac989f8ca9f924b",
+      "examples/dataset/numeracy_train.txt": "f66bb8708cb0be23c0406e14d892b25661b2b71e3e72abddc79c38466ab629c6",
+      "examples/dataset/3d_spatial_train.txt": "0bba7e9ad31b0ce7908f6cbf2426a4b7ef6e8b841c1b737d0ad2d5b8e688dd93",
+      "examples/dataset/color_val.txt": "1634259756dbc77d13093d907d414480080ec9790a8c97ad09efaea7b2534f2d",
+      "examples/dataset/shape_val.txt": "37e1a276906c7ea9516cbd7ac8501be896006c0c17ca7344f260562834455bae",
+      "examples/dataset/texture_val.txt": "fbb5363515b4a28009e360afaaaf389d2dd2289e50dbb0c6ef4ea0c7fe4f3d4f",
+      "examples/dataset/spatial_val.txt": "8707a1d7e42ce3002d95363cf55f74bd043c843ae27108f5125aaaa7840ca988",
+      "examples/dataset/non_spatial_val.txt": "04c56cc9ac441dc9ea6c5157652058bd1635b5308526dd31bb29a1caab9a758d",
+      "examples/dataset/complex_val.txt": "1b808018b8d9916db3d47d5aa2ef18377a3549a56901a474156f799824cdf3b4",
+      "examples/dataset/numeracy_val.txt": "dad8df141604b70ba7554bec724e3db0a80023680769b5c514854ea2d2527bbe",
+      "examples/dataset/3d_spatial_val.txt": "c9953597315f36a5fcb41291bb19bdc6ab5f64a0fa760d691b4854a73f5d1fe9"
+    },
+    "source_map_sha256": "47ea3b436cee0a9c77315b359121f83c528616dc807d9b9f4fe81687d33382a7",
+    "original_inventory_sha256": "69da871d8d12d3fe73ceacb807b9f478fe25e1db00f2aca84c3a919b7bedfa36",
+    "v1_inventory_sha256": "52b11759f2f62e439f210ed4eb84dadb8215063c507442bbc3235526e04a16c6",
+    "version": 3,
+    "inventory_sha256": "5865599fc2ce88d9456c5f38f35716c5df1192c09745b8d1f8209bd25f305732",
+    "dataset_seed": 42,
+    "generation_seeds": [
+      701,
+      702,
+      703,
+      704
+    ],
+    "categories": [
+      "color",
+      "shape",
+      "texture",
+      "spatial",
+      "non_spatial",
+      "complex",
+      "numeracy",
+      "3d_spatial"
+    ],
+    "per_category": 70,
+    "pilot_per_category": 10,
+    "split_counts": {
+      "train": 392,
+      "dev": 84,
+      "calib": 84,
+      "test": 2400
+    },
+    "test_excluded": 340,
+    "official_idx": "Zero-based line in category_train.txt or, for test, category_val.txt.",
+    "group_rule": [
+      "NFKC, casefold, punctuation/whitespace to spaces, remove a/an/the.",
+      "Same token multiset, or unordered arguments for the same spatial family (horizontal, vertical, adjacent, depth).",
+      "One token insertion/deletion with >=5 tokens remaining, or one substitution at length >=8.",
+      "Transitive closure over all train and val lines. V1 IDs hash the smallest prompt_id in each component (SHA256, first 20 hex digits).",
+      "V2 also equates 'on top of' and 'on', retaining the matching val group ID.",
+      "V3 lowers the one-substitution minimum to 6 tokens for complex pairs only. Repair affected V1 slots in the original shuffle order."
+    ],
+    "latency_seed": 20261225,
+    "latency_per_category": 12,
+    "latency_sha256": "b0c66d9e884b65334b4c40aaaba3cc27494233f951a8603e1d04a6d98c9ac2d2",
+    "latency_rule": "Independent Python Random.sample per category in listed order, sorted by official_idx.",
+    "sampling_table_sha256": "fc1163c4aebb63e8718598cc12a73b780fd26d77dcfbc898c9655cd6de0d8578",
+    "isolation_audit_sha256": "9b2008e5515c8874747093c7ffe63d58dde88276b6f50438d4156b61300d6329"
+  },
+  "weights": {
+    "receipt": {
+      "4b": {
+        "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "files": {
+          "FLUX.2-klein-base-4B/model_index.json": {
+            "size": 422,
+            "sha256": "de1fef01845f0af3e1e2f2581cd5e86f2dfa4a4776f7f0b26b4c77feac4ee70f"
+          },
+          "FLUX.2-klein-base-4B/scheduler/scheduler_config.json": {
+            "size": 486,
+            "sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e"
+          },
+          "FLUX.2-klein-base-4B/text_encoder/config.json": {
+            "size": 1536,
+            "sha256": "214b4c29a0d975e9fddf9994a5673f22cb2c4c5750352f9227c2c3251ebeab40"
+          },
+          "FLUX.2-klein-base-4B/text_encoder/generation_config.json": {
+            "size": 214,
+            "sha256": "4347b1aeed2b2b78bc059920a0b7f5fec71482e1344952b76d7665d638d71f13"
+          },
+          "FLUX.2-klein-base-4B/text_encoder/model-00001-of-00002.safetensors": {
+            "size": 4967215360,
+            "sha256": "8c0506e7f4936fa7e26183a4fd8da4e2bdbc5990ba64ae441f965d51228f36ea"
+          },
+          "FLUX.2-klein-base-4B/text_encoder/model-00002-of-00002.safetensors": {
+            "size": 3077766632,
+            "sha256": "82f2bd839378541b0557bfabaf37c7d3d637071fdcb73302dedd7cf61162ce07"
+          },
+          "FLUX.2-klein-base-4B/text_encoder/model.safetensors.index.json": {
+            "size": 32855,
+            "sha256": "06b3d5319b6d76d1a4a2433419180016cfd54ed62d086a5e6567a809f8c82634"
+          },
+          "FLUX.2-klein-base-4B/tokenizer/added_tokens.json": {
+            "size": 707,
+            "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+          },
+          "FLUX.2-klein-base-4B/tokenizer/chat_template.jinja": {
+            "size": 4168,
+            "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+          },
+          "FLUX.2-klein-base-4B/tokenizer/merges.txt": {
+            "size": 1671853,
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+          },
+          "FLUX.2-klein-base-4B/tokenizer/special_tokens_map.json": {
+            "size": 613,
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+          },
+          "FLUX.2-klein-base-4B/tokenizer/tokenizer.json": {
+            "size": 11422654,
+            "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+          },
+          "FLUX.2-klein-base-4B/tokenizer/tokenizer_config.json": {
+            "size": 5404,
+            "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+          },
+          "FLUX.2-klein-base-4B/tokenizer/vocab.json": {
+            "size": 2776833,
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          },
+          "FLUX.2-klein-base-4B/vae/config.json": {
+            "size": 821,
+            "sha256": "0d6dfb69ae95a5e2ac9836284bbb63d8b38ce67b25ba2dff380752b2a10ab948"
+          },
+          "FLUX.2-klein-base-4B/vae/diffusion_pytorch_model.safetensors": {
+            "size": 168120878,
+            "sha256": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+          }
+        }
+      },
+      "9b": {
+        "repo": "black-forest-labs/FLUX.2-klein-base-9B",
+        "revision": "8e4154e4c94c6eb08644d0761d404e1c28d325c2",
+        "files": {
+          "FLUX.2-klein-base-9B/model_index.json": {
+            "size": 422,
+            "sha256": "de1fef01845f0af3e1e2f2581cd5e86f2dfa4a4776f7f0b26b4c77feac4ee70f"
+          },
+          "FLUX.2-klein-base-9B/scheduler/scheduler_config.json": {
+            "size": 486,
+            "sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e"
+          },
+          "FLUX.2-klein-base-9B/text_encoder/config.json": {
+            "size": 1538,
+            "sha256": "57866e90a1d6328a7ed53eca732bce106f86c76ab99d7629e01f0a319fa57998"
+          },
+          "FLUX.2-klein-base-9B/text_encoder/generation_config.json": {
+            "size": 214,
+            "sha256": "4347b1aeed2b2b78bc059920a0b7f5fec71482e1344952b76d7665d638d71f13"
+          },
+          "FLUX.2-klein-base-9B/text_encoder/model-00001-of-00004.safetensors": {
+            "size": 4902257696,
+            "sha256": "c0dc64934ae0f730ddc80d99af44968d01a89e8454df07d762096ea1356446bc"
+          },
+          "FLUX.2-klein-base-9B/text_encoder/model-00002-of-00004.safetensors": {
+            "size": 4915960368,
+            "sha256": "d58533b468c31caa0222540a8aefddea1d74dc6e1fee928da8556d3d85729d6e"
+          },
+          "FLUX.2-klein-base-9B/text_encoder/model-00003-of-00004.safetensors": {
+            "size": 4983068496,
+            "sha256": "74927fec432e050365bf757bb30348f560a44394efac89f492680b7c910b64fd"
+          },
+          "FLUX.2-klein-base-9B/text_encoder/model-00004-of-00004.safetensors": {
+            "size": 1580230264,
+            "sha256": "cb73f466fade5716702bda38d4e3b321c9358c39889e46fb9d613fb038bfcb2f"
+          },
+          "FLUX.2-klein-base-9B/text_encoder/model.safetensors.index.json": {
+            "size": 32914,
+            "sha256": "e7e4bdc58d3302c97357f27979b270987dd620cf0cd9b1c130e3a51c9d64df95"
+          },
+          "FLUX.2-klein-base-9B/tokenizer/added_tokens.json": {
+            "size": 707,
+            "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+          },
+          "FLUX.2-klein-base-9B/tokenizer/chat_template.jinja": {
+            "size": 4168,
+            "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+          },
+          "FLUX.2-klein-base-9B/tokenizer/merges.txt": {
+            "size": 1671853,
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+          },
+          "FLUX.2-klein-base-9B/tokenizer/special_tokens_map.json": {
+            "size": 613,
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+          },
+          "FLUX.2-klein-base-9B/tokenizer/tokenizer.json": {
+            "size": 11422654,
+            "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+          },
+          "FLUX.2-klein-base-9B/tokenizer/tokenizer_config.json": {
+            "size": 5404,
+            "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+          },
+          "FLUX.2-klein-base-9B/tokenizer/vocab.json": {
+            "size": 2776833,
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          },
+          "FLUX.2-klein-base-9B/transformer/config.json": {
+            "size": 532,
+            "sha256": "e32797b28b9e4ab31712e7b341f81c31e059be5db39f3d74fbbeaa168eb36edd"
+          },
+          "FLUX.2-klein-base-9B/transformer/diffusion_pytorch_model-00001-of-00002.safetensors": {
+            "size": 9801069272,
+            "sha256": "1f63382abfccc0a8cbd034555010ebe9f94c5a33ffcc55ac08900ef2893e57b8"
+          },
+          "FLUX.2-klein-base-9B/transformer/diffusion_pytorch_model-00002-of-00002.safetensors": {
+            "size": 8356121608,
+            "sha256": "d891d8c65a14816e84148cb81d9455acd666f66ef703df497659ff0b1c1516ca"
+          },
+          "FLUX.2-klein-base-9B/transformer/diffusion_pytorch_model.safetensors.index.json": {
+            "size": 24875,
+            "sha256": "96fe598b12bdfa266f54c2a6027dedc6e87016cce7e19cb2821a8b7deaf9deb9"
+          },
+          "FLUX.2-klein-base-9B/vae/config.json": {
+            "size": 821,
+            "sha256": "0d6dfb69ae95a5e2ac9836284bbb63d8b38ce67b25ba2dff380752b2a10ab948"
+          },
+          "FLUX.2-klein-base-9B/vae/diffusion_pytorch_model.safetensors": {
+            "size": 168120878,
+            "sha256": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+          }
+        }
+      },
+      "stage5": {
+        "repo": "TDSXn9hai/ecflux",
+        "revision": "83a04438c4f907810f8e7c41f4fd451a93d7d5ac",
+        "files": {
+          "hf_models/ecflux/stage5_main_long/model.safetensors": {
+            "size": 5782715512,
+            "sha256": "a6e1d9557f682e7fa0a2378035ec352be2c4374689c8c6f66fa8a29b5aff93a9"
+          }
+        }
+      }
+    },
+    "files": 189,
+    "bytes": 70234736042,
+    "verification": "Receipt and SHA256 inventory cross-checked against sizes. No weight binaries rehashed.",
+    "hps_sha256": "c57a38fb4a2f7e7c15bf00da2ea377cdf165448b4dd1052a484c215a998c9837",
+    "clip_sha256": "a2bf730a0c7debf160f7a6b50b3aaf3703e7e88ac73de7a314903141db026dcb"
+  },
+  "router": {
+    "primary": {
+      "objective": "bce",
+      "features": "emb+struct",
+      "train_seed": 42,
+      "budget": 0.3
+    },
+    "checkpoint": "models/bce/emb+struct/seed_42/router.pt",
+    "frozen": {
+      "data_v3/prompts.jsonl": "5865599fc2ce88d9456c5f38f35716c5df1192c09745b8d1f8209bd25f305732",
+      "models/predictions.jsonl": "719bfe3fcfab54c9af4e6a2f66ba6c16b3b601df8d572d6abe9ea29e20a1981f",
+      "models/manifest.json": "445eb54fce44326f722727992ee06d4489080c6f5c21ae4761e3360b6ce023bd",
+      "models/bce/emb+struct/seed_42/router.pt": "31cbc9f16e95556a41d336a2831db7ad3a8c5b06514df1cff66519725e8a74da",
+      "replay/thresholds.json": "17cb5b06313b6951591b04cbccac23296b061b5ec15cc0e08386b156b903a3ae"
+    },
+    "thresholds": {
+      "direct": {
+        "policy_id": "direct-bce-emb+struct-42-0.3",
+        "strategy": "direct",
+        "objective": "bce",
+        "features": "emb+struct",
+        "train_seed": 42,
+        "budget": 0.3,
+        "tau": 0.5318577289581299,
+        "band": 0.0,
+        "hps_gate": null,
+        "calib_cloud_limit": 100,
+        "calib_macro_score": 0.5218267362938716,
+        "calib_n": 336,
+        "calib_cloud_calls": 100,
+        "calib_cloud_rate": 0.2976190476190476,
+        "calib_edge_calls": 236,
+        "calib_cascade_calls": 0,
+        "calib_direct_cloud_calls": 100,
+        "calib_cascade_cloud_calls": 0
+      },
+      "cascade": {
+        "policy_id": "cascade-bce-emb+struct-42-0.3",
+        "strategy": "cascade",
+        "objective": "bce",
+        "features": "emb+struct",
+        "train_seed": 42,
+        "budget": 0.3,
+        "tau": 0.49922966957092285,
+        "band": 0.2,
+        "hps_gate": 0.23523105680942535,
+        "calib_cloud_limit": 100,
+        "calib_macro_score": 0.5383424357461023,
+        "calib_n": 336,
+        "calib_cloud_calls": 100,
+        "calib_cloud_rate": 0.2976190476190476,
+        "calib_edge_calls": 328,
+        "calib_cascade_calls": 316,
+        "calib_direct_cloud_calls": 8,
+        "calib_cascade_cloud_calls": 92
+      }
+    },
+    "models": [
+      {
+        "objective": "bce",
+        "features": "emb+struct",
+        "train_seed": 42,
+        "checkpoint": "bce/emb+struct/seed_42/router.pt",
+        "sha256": "31cbc9f16e95556a41d336a2831db7ad3a8c5b06514df1cff66519725e8a74da",
+        "selection": {
+          "split": "dev",
+          "metric": "auroc",
+          "mode": "max",
+          "epoch": 12,
+          "value": 0.5439907993099482
+        },
+        "dev": {
+          "auroc": 0.5439907993099482,
+          "accuracy": 0.5238095238095238,
+          "precision": 0.5945945945945946,
+          "recall": 0.46808510638297873,
+          "f1": 0.5238095238095238,
+          "specificity": 0.5945945945945946
+        }
+      },
+      {
+        "objective": "bce",
+        "features": "emb+struct",
+        "train_seed": 43,
+        "checkpoint": "bce/emb+struct/seed_43/router.pt",
+        "sha256": "eb4ad4fbeef0d78cd64b340e629e7061307a5c8381b9c6a1f8f3775a5506b2a8",
+        "selection": {
+          "split": "dev",
+          "metric": "auroc",
+          "mode": "max",
+          "epoch": 21,
+          "value": 0.5457159286946521
+        },
+        "dev": {
+          "auroc": 0.5457159286946521,
+          "accuracy": 0.5952380952380952,
+          "precision": 0.6065573770491803,
+          "recall": 0.7872340425531915,
+          "f1": 0.6851851851851852,
+          "specificity": 0.35135135135135137
+        }
+      },
+      {
+        "objective": "bce",
+        "features": "emb+struct",
+        "train_seed": 44,
+        "checkpoint": "bce/emb+struct/seed_44/router.pt",
+        "sha256": "91bf1b3860795119f6e0dccc8dbef5fbf76cf4ec9d9f34922936c9b41fcc6d0c",
+        "selection": {
+          "split": "dev",
+          "metric": "auroc",
+          "mode": "max",
+          "epoch": 18,
+          "value": 0.5451408855664175
+        },
+        "dev": {
+          "auroc": 0.5451408855664175,
+          "accuracy": 0.5,
+          "precision": 0.6190476190476191,
+          "recall": 0.2765957446808511,
+          "f1": 0.38235294117647056,
+          "specificity": 0.7837837837837838
+        }
+      },
+      {
+        "objective": "bce",
+        "features": "emb",
+        "train_seed": 42,
+        "checkpoint": "bce/emb/seed_42/router.pt",
+        "sha256": "bf5d167edaa1f0f9f36f5ff53bb894b2501f2ab9f4d7f848fc462ddeee8cff6c",
+        "selection": {
+          "split": "dev",
+          "metric": "auroc",
+          "mode": "max",
+          "epoch": 12,
+          "value": 0.5457159286946521
+        },
+        "dev": {
+          "auroc": 0.5457159286946521,
+          "accuracy": 0.5,
+          "precision": 0.5757575757575758,
+          "recall": 0.40425531914893614,
+          "f1": 0.47500000000000003,
+          "specificity": 0.6216216216216216
+        }
+      },
+      {
+        "objective": "bce",
+        "features": "emb",
+        "train_seed": 43,
+        "checkpoint": "bce/emb/seed_43/router.pt",
+        "sha256": "1229f6eb4f74ed9f813a4477e7312b5644b538f3f5ed09bb6871a8369aacce34",
+        "selection": {
+          "split": "dev",
+          "metric": "auroc",
+          "mode": "max",
+          "epoch": 21,
+          "value": 0.5439907993099482
+        },
+        "dev": {
+          "auroc": 0.5439907993099482,
+          "accuracy": 0.5833333333333334,
+          "precision": 0.603448275862069,
+          "recall": 0.7446808510638298,
+          "f1": 0.6666666666666665,
+          "specificity": 0.3783783783783784
+        }
+      },
+      {
+        "objective": "bce",
+        "features": "emb",
+        "train_seed": 44,
+        "checkpoint": "bce/emb/seed_44/router.pt",
+        "sha256": "a223b33133e5dea344a5035fd4248950cd29dfe3664605ce22b3542cab76483c",
+        "selection": {
+          "split": "dev",
+          "metric": "auroc",
+          "mode": "max",
+          "epoch": 19,
+          "value": 0.5439907993099482
+        },
+        "dev": {
+          "auroc": 0.5439907993099482,
+          "accuracy": 0.5714285714285714,
+          "precision": 0.5733333333333334,
+          "recall": 0.9148936170212766,
+          "f1": 0.7049180327868853,
+          "specificity": 0.13513513513513514
+        }
+      },
+      {
+        "objective": "bce",
+        "features": "struct",
+        "train_seed": 42,
+        "checkpoint": "bce/struct/seed_42/router.pt",
+        "sha256": "719d16f75cbbc8dcaeabf420dbc9280f9ef7bae329460ecadd9cf41d0fcda07f",
+        "selection": {
+          "split": "dev",
+          "metric": "auroc",
+          "mode": "max",
+          "epoch": 30,
+          "value": 0.5431282346175963
+        },
+        "dev": {
+          "auroc": 0.5431282346175963,
+          "accuracy": 0.5,
+          "precision": 0.6,
+          "recall": 0.3191489361702128,
+          "f1": 0.4166666666666667,
+          "specificity": 0.7297297297297297
+        }
+      },
+      {
+        "objective": "bce",
+        "features": "struct",
+        "train_seed": 43,
+        "checkpoint": "bce/struct/seed_43/router.pt",
+        "sha256": "21c9852abd317cb4efbb8f4096eba3c06f072db8798e8efebe2a0af428f72d93",
+        "selection": {
+          "split": "dev",
+          "metric": "auroc",
+          "mode": "max",
+          "epoch": 50,
+          "value": 0.5517538815411156
+        },
+        "dev": {
+          "auroc": 0.5517538815411156,
+          "accuracy": 0.5595238095238095,
+          "precision": 0.6470588235294118,
+          "recall": 0.46808510638297873,
+          "f1": 0.54320987654321,
+          "specificity": 0.6756756756756757
+        }
+      },
+      {
+        "objective": "bce",
+        "features": "struct",
+        "train_seed": 44,
+        "checkpoint": "bce/struct/seed_44/router.pt",
+        "sha256": "7e2646088123d48478703891493991128341d10d92ff2858384530e2e94280ed",
+        "selection": {
+          "split": "dev",
+          "metric": "auroc",
+          "mode": "max",
+          "epoch": 1,
+          "value": 0.6207590569292697
+        },
+        "dev": {
+          "auroc": 0.6207590569292697,
+          "accuracy": 0.6309523809523809,
+          "precision": 0.6428571428571429,
+          "recall": 0.7659574468085106,
+          "f1": 0.6990291262135921,
+          "specificity": 0.4594594594594595
+        }
+      },
+      {
+        "objective": "regression",
+        "features": "emb+struct",
+        "train_seed": 42,
+        "checkpoint": "regression/emb+struct/seed_42/router.pt",
+        "sha256": "89cc8b471b2200d35cccd811e0f542a0ca31bcdd0b37b33c3508bf279564af72",
+        "selection": {
+          "split": "dev",
+          "metric": "mse",
+          "mode": "min",
+          "epoch": 16,
+          "value": 0.020707855001091957
+        },
+        "dev": {
+          "mse": 0.02070784939243607,
+          "mae": 0.09693385702918195,
+          "spearman": 0.3804726425554063
+        }
+      },
+      {
+        "objective": "regression",
+        "features": "emb+struct",
+        "train_seed": 43,
+        "checkpoint": "regression/emb+struct/seed_43/router.pt",
+        "sha256": "fddd57feae460d745f14cc0074fedc38c93a8142191b864592f59aad816124d5",
+        "selection": {
+          "split": "dev",
+          "metric": "mse",
+          "mode": "min",
+          "epoch": 33,
+          "value": 0.020406797528266907
+        },
+        "dev": {
+          "mse": 0.02040680138139306,
+          "mae": 0.097254652032418,
+          "spearman": 0.3130594149392077
+        }
+      },
+      {
+        "objective": "regression",
+        "features": "emb+struct",
+        "train_seed": 44,
+        "checkpoint": "regression/emb+struct/seed_44/router.pt",
+        "sha256": "6ec4d565501db77c12f5dfec4533ad73320e584cff69b7bd25f79e0ccdc4d062",
+        "selection": {
+          "split": "dev",
+          "metric": "mse",
+          "mode": "min",
+          "epoch": 36,
+          "value": 0.020706642419099808
+        },
+        "dev": {
+          "mse": 0.020706642417197565,
+          "mae": 0.09734868138634954,
+          "spearman": 0.3730104093392545
+        }
+      },
+      {
+        "objective": "regression",
+        "features": "emb",
+        "train_seed": 42,
+        "checkpoint": "regression/emb/seed_42/router.pt",
+        "sha256": "6de3190ecc791b5a01ed4e54bc1ede519e914d424e7c939c897e2c243494823a",
+        "selection": {
+          "split": "dev",
+          "metric": "mse",
+          "mode": "min",
+          "epoch": 33,
+          "value": 0.02072073519229889
+        },
+        "dev": {
+          "mse": 0.020720729906886996,
+          "mae": 0.09863407872312348,
+          "spearman": 0.30211413121239616
+        }
+      },
+      {
+        "objective": "regression",
+        "features": "emb",
+        "train_seed": 43,
+        "checkpoint": "regression/emb/seed_43/router.pt",
+        "sha256": "38c29d23fba1ecd6b194af85583cc2ce33f1a4c96008d2d27dcd087d7d895bc9",
+        "selection": {
+          "split": "dev",
+          "metric": "mse",
+          "mode": "min",
+          "epoch": 13,
+          "value": 0.0205849576741457
+        },
+        "dev": {
+          "mse": 0.020584956834278353,
+          "mae": 0.09556200666979532,
+          "spearman": 0.3429893489784812
+        }
+      },
+      {
+        "objective": "regression",
+        "features": "emb",
+        "train_seed": 44,
+        "checkpoint": "regression/emb/seed_44/router.pt",
+        "sha256": "1c5b57d7c32d44c81e836431ea9fba240b5964ad3540855b8a26428620d72629",
+        "selection": {
+          "split": "dev",
+          "metric": "mse",
+          "mode": "min",
+          "epoch": 44,
+          "value": 0.020694678649306297
+        },
+        "dev": {
+          "mse": 0.020694673212078445,
+          "mae": 0.09790612419185761,
+          "spearman": 0.3552914023809566
+        }
+      },
+      {
+        "objective": "regression",
+        "features": "struct",
+        "train_seed": 42,
+        "checkpoint": "regression/struct/seed_42/router.pt",
+        "sha256": "2b8f70ba36d0f89d8f691817b871fba759f457a94ea3db88d4023e7aad645b82",
+        "selection": {
+          "split": "dev",
+          "metric": "mse",
+          "mode": "min",
+          "epoch": 28,
+          "value": 0.02115008607506752
+        },
+        "dev": {
+          "mse": 0.021150084990996368,
+          "mae": 0.0995944605494428,
+          "spearman": 0.2229579532126817
+        }
+      },
+      {
+        "objective": "regression",
+        "features": "struct",
+        "train_seed": 43,
+        "checkpoint": "regression/struct/seed_43/router.pt",
+        "sha256": "621dd1da89ba8ad5f37bd1bd01f20e2f9483a4cdb8916e9edee763721555b1f1",
+        "selection": {
+          "split": "dev",
+          "metric": "mse",
+          "mode": "min",
+          "epoch": 48,
+          "value": 0.02111860178411007
+        },
+        "dev": {
+          "mse": 0.021118597139076187,
+          "mae": 0.09933166709379293,
+          "spearman": 0.21581495000825826
+        }
+      },
+      {
+        "objective": "regression",
+        "features": "struct",
+        "train_seed": 44,
+        "checkpoint": "regression/struct/seed_44/router.pt",
+        "sha256": "536f0f8301591e0409554a762d68165d72c39434b57a253290d48b67147d2069",
+        "selection": {
+          "split": "dev",
+          "metric": "mse",
+          "mode": "min",
+          "epoch": 9,
+          "value": 0.020973630249500275
+        },
+        "dev": {
+          "mse": 0.02097362907564865,
+          "mae": 0.10572357917442873,
+          "spearman": 0.23260354051851312
+        }
+      }
+    ],
+    "rule": {
+      "objective": "rule",
+      "features": "struct",
+      "train_seed": 0,
+      "capped_mean_features": [
+        "n_words",
+        "n_and",
+        "n_numbers",
+        "n_colors",
+        "n_attrs",
+        "n_spatial",
+        "has_quote",
+        "n_negation"
+      ]
+    }
+  },
+  "scorers": {
+    "hps": "HPSv2.1",
+    "clip": "openai/clip-vit-large-patch14",
+    "benchmark": "T2I-CompBench",
+    "reports": {
+      "development/edge": {
+        "3d_spatial": {
+          "n_images": 280,
+          "components": [
+            "3d_spatial"
+          ],
+          "official_mean": 0.28627912722563065,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/3D_spatial_eval.py": "c5f060265ce5c922d544fc43f7a21db574639aea54ccdc399e8f08b7d9f80277",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank_3d.py": "616395d667e43b45a43b5058e39ce0221e1314df6d5e34e34edb884c8be7a99d",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset_3d.py": "2a52cb9c4f74b41d0da2aa002ee8deaf74efb81de8cf7c4f3d515e8c04b0ce7f",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_R50_6x+2x.pth": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/dpt_hybrid-midas-501f0c75.pt": "501f0c75b3bca7daec6b3682c5054c09b366765aef6fa3a09d03a5cb4b230853"
+          }
+        },
+        "color": {
+          "n_images": 280,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.7697167857142857,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        },
+        "complex": {
+          "n_images": 280,
+          "components": [
+            "attribute",
+            "spatial",
+            "action",
+            "complex"
+          ],
+          "official_mean": 0.3529336136300225,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/2D_spatial_eval.py": "1585ca6043f67de99b561e9e5f356e50d6ddb251c16288f552b32c842c70afee",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/CLIP_similarity.py": "57b27677ed52731239f0bca5ea44917c9cd91281e941585f699c2b76bd632169",
+            "data/benchmarks/T2I-CompBench/3_in_1_eval/3_in_1.py": "dcde069d77d774c3c59c4d8c14765f82d8f5de45239d5913902f7cd9566f64c5",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/clip/clip.py": "2e5ca5da63dbd1b674c01cea051b7d7d9fccd0cabe78ea5c36b448665edf51cf",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_train_spatial.txt": "a7ccfa228a825497db4e6e688332a90f3b53da66a76da324390b597be92a0da0",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_train_action.txt": "2bf41d7d857883a7344aed46c45343f5089a71cc394d81c00f4aab5348a81dc8",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_train_spatialaction.txt": "933cdc3e6eeaa6564f762736dd32f5e74c4809381fc2c2787bec434bc6b0c7ea",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae",
+            "weights/clip_cache/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_RS200_6x+2x.pth": "b19a836811c0d0d7aebf04f83ff4ea1da77ccf57b85cd65819746c1fccbff258"
+          }
+        },
+        "non_spatial": {
+          "n_images": 280,
+          "components": [
+            "action"
+          ],
+          "official_mean": 0.30303955078125,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/CLIP_similarity.py": "57b27677ed52731239f0bca5ea44917c9cd91281e941585f699c2b76bd632169",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/clip/clip.py": "2e5ca5da63dbd1b674c01cea051b7d7d9fccd0cabe78ea5c36b448665edf51cf",
+            "weights/clip_cache/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+          }
+        },
+        "numeracy": {
+          "n_images": 280,
+          "components": [
+            "numeracy"
+          ],
+          "official_mean": 0.5557738095238096,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/numeracy_eval.py": "feb262c25216e87f2cf20c96cb8869b34638cb4c054540472d3f1071ef5924d1",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/examples/dataset/new_objects.txt": "f39a3d2ff6067d7738673cbf465dc659ccc750776162989a5d9916f1d5f3e231",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_R50_6x+2x.pth": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21"
+          }
+        },
+        "shape": {
+          "n_images": 280,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.5129482142857148,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        },
+        "spatial": {
+          "n_images": 280,
+          "components": [
+            "spatial"
+          ],
+          "official_mean": 0.3700630262934429,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/2D_spatial_eval.py": "1585ca6043f67de99b561e9e5f356e50d6ddb251c16288f552b32c842c70afee",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_RS200_6x+2x.pth": "b19a836811c0d0d7aebf04f83ff4ea1da77ccf57b85cd65819746c1fccbff258"
+          }
+        },
+        "texture": {
+          "n_images": 280,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.709939642857142,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        }
+      },
+      "development/cloud": {
+        "3d_spatial": {
+          "n_images": 280,
+          "components": [
+            "3d_spatial"
+          ],
+          "official_mean": 0.36748967924041015,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/3D_spatial_eval.py": "c5f060265ce5c922d544fc43f7a21db574639aea54ccdc399e8f08b7d9f80277",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank_3d.py": "616395d667e43b45a43b5058e39ce0221e1314df6d5e34e34edb884c8be7a99d",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset_3d.py": "2a52cb9c4f74b41d0da2aa002ee8deaf74efb81de8cf7c4f3d515e8c04b0ce7f",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_R50_6x+2x.pth": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/dpt_hybrid-midas-501f0c75.pt": "501f0c75b3bca7daec6b3682c5054c09b366765aef6fa3a09d03a5cb4b230853"
+          }
+        },
+        "color": {
+          "n_images": 280,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.821181428571429,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        },
+        "complex": {
+          "n_images": 280,
+          "components": [
+            "attribute",
+            "spatial",
+            "action",
+            "complex"
+          ],
+          "official_mean": 0.3791286644781203,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/2D_spatial_eval.py": "1585ca6043f67de99b561e9e5f356e50d6ddb251c16288f552b32c842c70afee",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/CLIP_similarity.py": "57b27677ed52731239f0bca5ea44917c9cd91281e941585f699c2b76bd632169",
+            "data/benchmarks/T2I-CompBench/3_in_1_eval/3_in_1.py": "dcde069d77d774c3c59c4d8c14765f82d8f5de45239d5913902f7cd9566f64c5",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/clip/clip.py": "2e5ca5da63dbd1b674c01cea051b7d7d9fccd0cabe78ea5c36b448665edf51cf",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_train_spatial.txt": "a7ccfa228a825497db4e6e688332a90f3b53da66a76da324390b597be92a0da0",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_train_action.txt": "2bf41d7d857883a7344aed46c45343f5089a71cc394d81c00f4aab5348a81dc8",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_train_spatialaction.txt": "933cdc3e6eeaa6564f762736dd32f5e74c4809381fc2c2787bec434bc6b0c7ea",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae",
+            "weights/clip_cache/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_RS200_6x+2x.pth": "b19a836811c0d0d7aebf04f83ff4ea1da77ccf57b85cd65819746c1fccbff258"
+          }
+        },
+        "non_spatial": {
+          "n_images": 280,
+          "components": [
+            "action"
+          ],
+          "official_mean": 0.3100943429129464,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/CLIP_similarity.py": "57b27677ed52731239f0bca5ea44917c9cd91281e941585f699c2b76bd632169",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/clip/clip.py": "2e5ca5da63dbd1b674c01cea051b7d7d9fccd0cabe78ea5c36b448665edf51cf",
+            "weights/clip_cache/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+          }
+        },
+        "numeracy": {
+          "n_images": 280,
+          "components": [
+            "numeracy"
+          ],
+          "official_mean": 0.6290178571428572,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/numeracy_eval.py": "feb262c25216e87f2cf20c96cb8869b34638cb4c054540472d3f1071ef5924d1",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/examples/dataset/new_objects.txt": "f39a3d2ff6067d7738673cbf465dc659ccc750776162989a5d9916f1d5f3e231",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_R50_6x+2x.pth": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21"
+          }
+        },
+        "shape": {
+          "n_images": 280,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.6357842857142859,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        },
+        "spatial": {
+          "n_images": 280,
+          "components": [
+            "spatial"
+          ],
+          "official_mean": 0.49836076458439565,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/2D_spatial_eval.py": "1585ca6043f67de99b561e9e5f356e50d6ddb251c16288f552b32c842c70afee",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_RS200_6x+2x.pth": "b19a836811c0d0d7aebf04f83ff4ea1da77ccf57b85cd65819746c1fccbff258"
+          }
+        },
+        "texture": {
+          "n_images": 280,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.7916200000000003,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        }
+      },
+      "test/edge": {
+        "3d_spatial": {
+          "n_images": 1200,
+          "components": [
+            "3d_spatial"
+          ],
+          "official_mean": 0.32113869791999483,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/3D_spatial_eval.py": "c5f060265ce5c922d544fc43f7a21db574639aea54ccdc399e8f08b7d9f80277",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank_3d.py": "616395d667e43b45a43b5058e39ce0221e1314df6d5e34e34edb884c8be7a99d",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset_3d.py": "2a52cb9c4f74b41d0da2aa002ee8deaf74efb81de8cf7c4f3d515e8c04b0ce7f",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_R50_6x+2x.pth": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/dpt_hybrid-midas-501f0c75.pt": "501f0c75b3bca7daec6b3682c5054c09b366765aef6fa3a09d03a5cb4b230853"
+          }
+        },
+        "color": {
+          "n_images": 1200,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.7630539999999999,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        },
+        "complex": {
+          "n_images": 1200,
+          "components": [
+            "attribute",
+            "spatial",
+            "action",
+            "complex"
+          ],
+          "official_mean": 0.36878434327359866,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/2D_spatial_eval.py": "1585ca6043f67de99b561e9e5f356e50d6ddb251c16288f552b32c842c70afee",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/CLIP_similarity.py": "57b27677ed52731239f0bca5ea44917c9cd91281e941585f699c2b76bd632169",
+            "data/benchmarks/T2I-CompBench/3_in_1_eval/3_in_1.py": "dcde069d77d774c3c59c4d8c14765f82d8f5de45239d5913902f7cd9566f64c5",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/clip/clip.py": "2e5ca5da63dbd1b674c01cea051b7d7d9fccd0cabe78ea5c36b448665edf51cf",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_val_spatial.txt": "6c7ac0ab75c7c9080cfc7b421fb059b9b0febb98471707aeedf58771088abc02",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_val_action.txt": "d49ee4c7f99e3f3379fb8704a54ff5288b83bb412971edf616a4721c2473308e",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_val_spatialaction.txt": "e02ddc7fed812e6577e7386ec2137ce0a994a5ce19771661f68df7ac349a6ca9",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae",
+            "weights/clip_cache/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_RS200_6x+2x.pth": "b19a836811c0d0d7aebf04f83ff4ea1da77ccf57b85cd65819746c1fccbff258"
+          }
+        },
+        "non_spatial": {
+          "n_images": 1200,
+          "components": [
+            "action"
+          ],
+          "official_mean": 0.3078465779622396,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/CLIP_similarity.py": "57b27677ed52731239f0bca5ea44917c9cd91281e941585f699c2b76bd632169",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/clip/clip.py": "2e5ca5da63dbd1b674c01cea051b7d7d9fccd0cabe78ea5c36b448665edf51cf",
+            "weights/clip_cache/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+          }
+        },
+        "numeracy": {
+          "n_images": 1200,
+          "components": [
+            "numeracy"
+          ],
+          "official_mean": 0.5450624999999996,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/numeracy_eval.py": "feb262c25216e87f2cf20c96cb8869b34638cb4c054540472d3f1071ef5924d1",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/examples/dataset/new_objects.txt": "f39a3d2ff6067d7738673cbf465dc659ccc750776162989a5d9916f1d5f3e231",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_R50_6x+2x.pth": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21"
+          }
+        },
+        "shape": {
+          "n_images": 1200,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.49647608333333343,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        },
+        "spatial": {
+          "n_images": 1200,
+          "components": [
+            "spatial"
+          ],
+          "official_mean": 0.2824648019963087,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/2D_spatial_eval.py": "1585ca6043f67de99b561e9e5f356e50d6ddb251c16288f552b32c842c70afee",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_RS200_6x+2x.pth": "b19a836811c0d0d7aebf04f83ff4ea1da77ccf57b85cd65819746c1fccbff258"
+          }
+        },
+        "texture": {
+          "n_images": 1200,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.7014656666666659,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        }
+      },
+      "test/cloud": {
+        "3d_spatial": {
+          "n_images": 1200,
+          "components": [
+            "3d_spatial"
+          ],
+          "official_mean": 0.38996149198501856,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/3D_spatial_eval.py": "c5f060265ce5c922d544fc43f7a21db574639aea54ccdc399e8f08b7d9f80277",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank_3d.py": "616395d667e43b45a43b5058e39ce0221e1314df6d5e34e34edb884c8be7a99d",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset_3d.py": "2a52cb9c4f74b41d0da2aa002ee8deaf74efb81de8cf7c4f3d515e8c04b0ce7f",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_R50_6x+2x.pth": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/dpt_hybrid-midas-501f0c75.pt": "501f0c75b3bca7daec6b3682c5054c09b366765aef6fa3a09d03a5cb4b230853"
+          }
+        },
+        "color": {
+          "n_images": 1200,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.8632881666666659,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        },
+        "complex": {
+          "n_images": 1200,
+          "components": [
+            "attribute",
+            "spatial",
+            "action",
+            "complex"
+          ],
+          "official_mean": 0.3962702845232457,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/2D_spatial_eval.py": "1585ca6043f67de99b561e9e5f356e50d6ddb251c16288f552b32c842c70afee",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/CLIP_similarity.py": "57b27677ed52731239f0bca5ea44917c9cd91281e941585f699c2b76bd632169",
+            "data/benchmarks/T2I-CompBench/3_in_1_eval/3_in_1.py": "dcde069d77d774c3c59c4d8c14765f82d8f5de45239d5913902f7cd9566f64c5",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/clip/clip.py": "2e5ca5da63dbd1b674c01cea051b7d7d9fccd0cabe78ea5c36b448665edf51cf",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_val_spatial.txt": "6c7ac0ab75c7c9080cfc7b421fb059b9b0febb98471707aeedf58771088abc02",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_val_action.txt": "d49ee4c7f99e3f3379fb8704a54ff5288b83bb412971edf616a4721c2473308e",
+            "data/benchmarks/T2I-CompBench/examples/dataset/complex_val_spatialaction.txt": "e02ddc7fed812e6577e7386ec2137ce0a994a5ce19771661f68df7ac349a6ca9",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae",
+            "weights/clip_cache/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_RS200_6x+2x.pth": "b19a836811c0d0d7aebf04f83ff4ea1da77ccf57b85cd65819746c1fccbff258"
+          }
+        },
+        "non_spatial": {
+          "n_images": 1200,
+          "components": [
+            "action"
+          ],
+          "official_mean": 0.31373453776041665,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/CLIP_similarity.py": "57b27677ed52731239f0bca5ea44917c9cd91281e941585f699c2b76bd632169",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/CLIPScore_eval/clip/clip.py": "2e5ca5da63dbd1b674c01cea051b7d7d9fccd0cabe78ea5c36b448665edf51cf",
+            "weights/clip_cache/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+          }
+        },
+        "numeracy": {
+          "n_images": 1200,
+          "components": [
+            "numeracy"
+          ],
+          "official_mean": 0.6591319444444448,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/numeracy_eval.py": "feb262c25216e87f2cf20c96cb8869b34638cb4c054540472d3f1071ef5924d1",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/examples/dataset/new_objects.txt": "f39a3d2ff6067d7738673cbf465dc659ccc750776162989a5d9916f1d5f3e231",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_R50_6x+2x.pth": "630dbe1eb012a8985016b7b8ca96aa7f9db588ac8921604cf9eea81d6c9f6e21"
+          }
+        },
+        "shape": {
+          "n_images": 1200,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.6227711666666661,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        },
+        "spatial": {
+          "n_images": 1200,
+          "components": [
+            "spatial"
+          ],
+          "official_mean": 0.3824610117297252,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/UniDet_eval/2D_spatial_eval.py": "1585ca6043f67de99b561e9e5f356e50d6ddb251c16288f552b32c842c70afee",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76",
+            "data/benchmarks/T2I-CompBench/UniDet_eval/experts/expert_weights/Unified_learned_OCIM_RS200_6x+2x.pth": "b19a836811c0d0d7aebf04f83ff4ea1da77ccf57b85cd65819746c1fccbff258"
+          }
+        },
+        "texture": {
+          "n_images": 1200,
+          "components": [
+            "attribute"
+          ],
+          "official_mean": 0.7660657500000005,
+          "evaluator_sha256": {
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4",
+            "requirements.eval.lock.txt": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b",
+            "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f",
+            "weights/benchmark_eval/model_base_vqa_capfilt_large.pth": "7a7d546209f1ccfa8b3cd3a0138c53e0d1e95e4a4bc280bef8f67e20fe4925ae"
+          }
+        }
+      }
+    }
+  },
+  "code_root": ".",
+  "code": {
+    "configs/router_20261225.yaml": {
+      "bytes": 558,
+      "sha256": "1b5fd42bb24fe9a28d1c1ad0ff20934c55d6ac093d29f2eaf1fa1aefffb4ad7a"
+    },
+    "configs/base.yaml": {
+      "bytes": 1499,
+      "sha256": "3ad107ab2d20c4687ffe81cbd3538a3f7c094cbb0833ad100283f24d7139cd92"
+    },
+    "scripts/_router_bench_eval.py": {
+      "bytes": 11710,
+      "sha256": "91adaad074a2a914ff1a95bfd4261ccc5d1254d11cac1f41e94ac9bb765a4faa"
+    },
+    "scripts/aggregate_router_complex_pilot.py": {
+      "bytes": 9550,
+      "sha256": "84af9329b8379e47bab4e7d9649eb9f26cdb2eb17d235e64942bc3c1d80051ee"
+    },
+    "scripts/audit_router_generation.py": {
+      "bytes": 3940,
+      "sha256": "98f1a71f878ffbe8847b8d838626af07bdb410eee13de182b11d5922f5827ec2"
+    },
+    "scripts/audit_router_live.py": {
+      "bytes": 24306,
+      "sha256": "10377d52d63311179fca0d91985d1988a2699282e7f79f56401262ee6eeb6ba2"
+    },
+    "scripts/benchmark_router_live.py": {
+      "bytes": 9024,
+      "sha256": "c92a52e0a0db7e921f28a70136c92f07360b2d3af24bb6bbf3ce0b264c8d06dc"
+    },
+    "scripts/build_router_labels.py": {
+      "bytes": 14035,
+      "sha256": "35f63f68bc360fe2cf9e4ff01e12d1cd4c3ea3e5d0bf1897f7ee6b06a1fb8b85"
+    },
+    "scripts/check_router_random.py": {
+      "bytes": 6638,
+      "sha256": "91f7ebb2ebc57aa4c3c8f6567d1771b3306d37080612e3975228a2c0c4025de0"
+    },
+    "scripts/evaluate_router_predictions.py": {
+      "bytes": 7006,
+      "sha256": "72e0f611f2beb41cfff56dcbc70e92d2f3b2040a82a9feb8c2efecbfd9469227"
+    },
+    "scripts/generate_router_pairs.py": {
+      "bytes": 10236,
+      "sha256": "571f35533f1f0587fb1d1816e692acdedd9a6e0067baf3c411a981693f242691"
+    },
+    "scripts/merge_router_scores.py": {
+      "bytes": 4361,
+      "sha256": "73f457864656c962d1a6296106ea584c62bbd2dcce2a78d21124c7b88e0a3834"
+    },
+    "scripts/prepare_router_data.py": {
+      "bytes": 19868,
+      "sha256": "4d2cc3529c5daf27f8b346c22fd18fbb5a31238ea6467b6bf6054b108fdf5f73"
+    },
+    "scripts/replay_router.py": {
+      "bytes": 17936,
+      "sha256": "d33e93b1099c17b98a5953e306dbaccfcdca4cf590d9333db840fdac76aa5e0e"
+    },
+    "scripts/router_examples.py": {
+      "bytes": 10017,
+      "sha256": "ebb7fe3386fa13a028f7069b0f8733e4014dc9c2e245a9c8419a3c090a1aa2c1"
+    },
+    "scripts/router_generate_batch.py": {
+      "bytes": 4488,
+      "sha256": "b212ed88de5f9f2f82dbf0624630acf394445ef832b436a247f1d43eff24d48b"
+    },
+    "scripts/router_oracle.py": {
+      "bytes": 9335,
+      "sha256": "09a95661059678aa9e0ab4962463db56146f133fd3d09a73bf7ab6a2a02a6bdf"
+    },
+    "scripts/router_progress.py": {
+      "bytes": 5082,
+      "sha256": "1f65e84c9dc75f52f9a93c6bd1de21b179de1c6bb7e437e04e4069c74a12200c"
+    },
+    "scripts/router_run_manifest.py": {
+      "bytes": 29207,
+      "sha256": "c98d6762d7f2f4490e08a03c8df7f815e8644699cb1df44453514f267e954323"
+    },
+    "scripts/run_router_bench.py": {
+      "bytes": 12002,
+      "sha256": "a198bd5a1a02a9ffb3c41ed412460fc3a1cf61bfbdfaac0053867d012583d652"
+    },
+    "scripts/run_router_experiment.py": {
+      "bytes": 14424,
+      "sha256": "a870dc47f6e91333a063631eb719606284ae45a4a170551381ffb9581675d111"
+    },
+    "scripts/score_router_aux.py": {
+      "bytes": 4802,
+      "sha256": "148dcf1513c74d69d4d599a67d227056ef79e6dbfc8f5edec404ad5a4611c351"
+    },
+    "scripts/score_router_pairs.py": {
+      "bytes": 16792,
+      "sha256": "ff4ea3b6a058e8623203648ec740d55c8f644e4908e336209500a7a9212942e8"
+    },
+    "scripts/summarize_router.py": {
+      "bytes": 21473,
+      "sha256": "1e273ac07be3fc64094ea9c3493a4daa663d49473af78baf065708ecb43f6290"
+    },
+    "scripts/train_router.py": {
+      "bytes": 12479,
+      "sha256": "42cf4220474fc49f6542e837f9945e020e7abd51702d08830ecd8f4e97d58b0e"
+    },
+    "ecflux/router/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ecflux/router/collab.py": {
+      "bytes": 9776,
+      "sha256": "08626121712043268f2c75f93739dbe740f979649f83ce6958b483e32b83e2ef"
+    },
+    "ecflux/router/features.py": {
+      "bytes": 3000,
+      "sha256": "4076a720462fa378bab8218965acfa4b8d84b07c7119c2b49468f04dd601b4db"
+    },
+    "ecflux/router/labels.py": {
+      "bytes": 4332,
+      "sha256": "0564a1af1f210fbf4ede7908a3557639110cc25ce01c84d398be31a8f49a8f69"
+    },
+    "ecflux/router/model.py": {
+      "bytes": 2168,
+      "sha256": "69ec4134e8c6a3f33028b1d77622c3b4d96280df520ddc2aa9cc6600d3e5fb37"
+    },
+    "ecflux/router/pairs.py": {
+      "bytes": 9383,
+      "sha256": "d8b6b97b72f3126364bbfee638f436d2243dbe2c005e40477fdec11ebd8825a5"
+    },
+    "ecflux/router/policies.py": {
+      "bytes": 4630,
+      "sha256": "5c02e2d598dd9c5150de13467d80e36e54d6ef5178cd7bff5c4e7bc206f6fd04"
+    },
+    "ecflux/router/train.py": {
+      "bytes": 6734,
+      "sha256": "c7ba87802a6dffe7cda52d9be7786707a0edf00c84605e1bc82444fe2911f901"
+    },
+    "ecflux/metrics.py": {
+      "bytes": 6585,
+      "sha256": "e820a075587e2211026a5939c645873f786610710d566ac0d360a57a1041e7a4"
+    },
+    "ecflux/generation.py": {
+      "bytes": 2156,
+      "sha256": "00ce98aa0681578fee03a7e3a61f302acc5b1ef60f56fc8a40097e4dec27c31c"
+    },
+    "ecflux/flux_utils.py": {
+      "bytes": 13505,
+      "sha256": "cae9edd69f626df924a3c268548eec0e571fc572d73c1304a57039ed7a30969a"
+    },
+    "configs/router.yaml": {
+      "bytes": 852,
+      "sha256": "a3ed2436417cad8d43523816a1d804b8f6aea072624fee5998608233193a7a1f"
+    },
+    "requirements.eval.lock.txt": {
+      "bytes": 2917,
+      "sha256": "06c943253900d0a2d290e542a9f65111eea4eb311b0467465f00454d75e14fb5"
+    },
+    "requirements.hpsv3.lock.txt": {
+      "bytes": 1844,
+      "sha256": "ced71d741eafcaa7476f404489dda37baecf5823d5ac5c6c6d42c2fb50a5656c"
+    },
+    "requirements.txt": {
+      "bytes": 1397,
+      "sha256": "1bfd4e37cc0ae92645842db51571b293585be3bfaab4216c25c4839f837f01d1"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/color_train.txt": {
+      "bytes": 26254,
+      "sha256": "db5d3287027d453f8c977f0c7315f8a01a770f02f61fa54ae19406762982393f"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/shape_train.txt": {
+      "bytes": 40793,
+      "sha256": "451bdfccd330d4cf979d45664817be7959e89250b93d5c591cc562b858175a87"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/texture_train.txt": {
+      "bytes": 31787,
+      "sha256": "4846315c5972f9e9cc82e4833099e8ec2c28b999ca77269512715f3f56bde54f"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/spatial_train.txt": {
+      "bytes": 21562,
+      "sha256": "af14cdf2320057d98f94077e6211c2ddfaabfbb9e3842873657baabb17e00de6"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/non_spatial_train.txt": {
+      "bytes": 41719,
+      "sha256": "dbac5a9ec83204dcd0c3538a12d3212e2ce66db6f7ba45b49a1d869b2d3f2430"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/complex_train.txt": {
+      "bytes": 53038,
+      "sha256": "d214ac45cb3c5307dd14a144c8c69aa5ffdcc7be74ff71b5dac989f8ca9f924b"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/numeracy_train.txt": {
+      "bytes": 25854,
+      "sha256": "f66bb8708cb0be23c0406e14d892b25661b2b71e3e72abddc79c38466ab629c6"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/3d_spatial_train.txt": {
+      "bytes": 18486,
+      "sha256": "0bba7e9ad31b0ce7908f6cbf2426a4b7ef6e8b841c1b737d0ad2d5b8e688dd93"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/color_val.txt": {
+      "bytes": 11871,
+      "sha256": "1634259756dbc77d13093d907d414480080ec9790a8c97ad09efaea7b2534f2d"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/shape_val.txt": {
+      "bytes": 15935,
+      "sha256": "37e1a276906c7ea9516cbd7ac8501be896006c0c17ca7344f260562834455bae"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/texture_val.txt": {
+      "bytes": 14211,
+      "sha256": "fbb5363515b4a28009e360afaaaf389d2dd2289e50dbb0c6ef4ea0c7fe4f3d4f"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/spatial_val.txt": {
+      "bytes": 9213,
+      "sha256": "8707a1d7e42ce3002d95363cf55f74bd043c843ae27108f5125aaaa7840ca988"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/non_spatial_val.txt": {
+      "bytes": 17750,
+      "sha256": "04c56cc9ac441dc9ea6c5157652058bd1635b5308526dd31bb29a1caab9a758d"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/complex_val.txt": {
+      "bytes": 22724,
+      "sha256": "1b808018b8d9916db3d47d5aa2ef18377a3549a56901a474156f799824cdf3b4"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/numeracy_val.txt": {
+      "bytes": 10863,
+      "sha256": "dad8df141604b70ba7554bec724e3db0a80023680769b5c514854ea2d2527bbe"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/3d_spatial_val.txt": {
+      "bytes": 7851,
+      "sha256": "c9953597315f36a5fcb41291bb19bdc6ab5f64a0fa760d691b4854a73f5d1fe9"
+    },
+    "weights/router-models-receipt.json": {
+      "bytes": 7592,
+      "sha256": "74e4d46cb37666c623ce36a2a1bf202c524b1ad5246112efc67fb78425557a85"
+    },
+    "weights/MODEL_SHA256SUMS": {
+      "bytes": 26157,
+      "sha256": "952310d171dfbf1ac0a097de4d99f0ee201fa096712f514965ce17b1fd5e1561"
+    },
+    "weights/MODEL_MANIFEST.tsv": {
+      "bytes": 14519,
+      "sha256": "da8123f0a7592fe2947784e6cbafbe57dc25185b0494c97d5a25fd699c82a8ec"
+    },
+    "data/benchmarks/T2I-CompBench/UniDet_eval/3D_spatial_eval.py": {
+      "bytes": 14140,
+      "sha256": "c5f060265ce5c922d544fc43f7a21db574639aea54ccdc399e8f08b7d9f80277"
+    },
+    "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank_3d.py": {
+      "bytes": 6036,
+      "sha256": "616395d667e43b45a43b5058e39ce0221e1314df6d5e34e34edb884c8be7a99d"
+    },
+    "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset_3d.py": {
+      "bytes": 2315,
+      "sha256": "2a52cb9c4f74b41d0da2aa002ee8deaf74efb81de8cf7c4f3d515e8c04b0ce7f"
+    },
+    "data/benchmarks/T2I-CompBench/UniDet_eval/dataset/detection_features.pt": {
+      "bytes": 198443,
+      "sha256": "c38ba9352b2a9f832b14fdc19ac407527ffeaa2903958a73f6eb649f78119c76"
+    },
+    "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP_vqa.py": {
+      "bytes": 4185,
+      "sha256": "ae9685431d20542cf7b3bf0883736c91fdf2bd648b23b8d38c3a4dbc8696a8a4"
+    },
+    "data/benchmarks/T2I-CompBench/BLIPvqa_eval/configs/vqa.yaml": {
+      "bytes": 613,
+      "sha256": "d5f6c7fc3dc1ef83b363089f0df220ac45d1b3cea78c5425f6d8907cc7ca103d"
+    },
+    "data/benchmarks/T2I-CompBench/BLIPvqa_eval/BLIP/train_vqa_func.py": {
+      "bytes": 7730,
+      "sha256": "6c908a4bbb296dcf7535a39822f79ad04751e5360bad31f82a7fff89511c904b"
+    },
+    "data/benchmarks/T2I-CompBench/BLIPvqa_eval/models/blip_vqa.py": {
+      "bytes": 9851,
+      "sha256": "4e1ecea6b1adde183193b0a27b74c9d12827c6e0b0ef066bfd70a68e243a604f"
+    },
+    "data/benchmarks/T2I-CompBench/UniDet_eval/2D_spatial_eval.py": {
+      "bytes": 12081,
+      "sha256": "1585ca6043f67de99b561e9e5f356e50d6ddb251c16288f552b32c842c70afee"
+    },
+    "data/benchmarks/T2I-CompBench/CLIPScore_eval/CLIP_similarity.py": {
+      "bytes": 2985,
+      "sha256": "57b27677ed52731239f0bca5ea44917c9cd91281e941585f699c2b76bd632169"
+    },
+    "data/benchmarks/T2I-CompBench/3_in_1_eval/3_in_1.py": {
+      "bytes": 3233,
+      "sha256": "dcde069d77d774c3c59c4d8c14765f82d8f5de45239d5913902f7cd9566f64c5"
+    },
+    "data/benchmarks/T2I-CompBench/CLIPScore_eval/clip/clip.py": {
+      "bytes": 9633,
+      "sha256": "2e5ca5da63dbd1b674c01cea051b7d7d9fccd0cabe78ea5c36b448665edf51cf"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/complex_train_spatial.txt": {
+      "bytes": 6604,
+      "sha256": "a7ccfa228a825497db4e6e688332a90f3b53da66a76da324390b597be92a0da0"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/complex_train_action.txt": {
+      "bytes": 42015,
+      "sha256": "2bf41d7d857883a7344aed46c45343f5089a71cc394d81c00f4aab5348a81dc8"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/complex_train_spatialaction.txt": {
+      "bytes": 4419,
+      "sha256": "933cdc3e6eeaa6564f762736dd32f5e74c4809381fc2c2787bec434bc6b0c7ea"
+    },
+    "data/benchmarks/T2I-CompBench/UniDet_eval/experts/model_bank.py": {
+      "bytes": 6391,
+      "sha256": "c26d5c28ab844a51cfde86735e971eb3f4d295b8d25a6f60b7149de539ab3abc"
+    },
+    "data/benchmarks/T2I-CompBench/UniDet_eval/experts/obj_detection/generate_dataset.py": {
+      "bytes": 1776,
+      "sha256": "eeb57a73b76434290e55d1b2b4756742587222ff38a74cbb7445aef803548606"
+    },
+    "data/benchmarks/T2I-CompBench/UniDet_eval/numeracy_eval.py": {
+      "bytes": 8086,
+      "sha256": "feb262c25216e87f2cf20c96cb8869b34638cb4c054540472d3f1071ef5924d1"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/new_objects.txt": {
+      "bytes": 1568,
+      "sha256": "f39a3d2ff6067d7738673cbf465dc659ccc750776162989a5d9916f1d5f3e231"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/complex_val_spatial.txt": {
+      "bytes": 2898,
+      "sha256": "6c7ac0ab75c7c9080cfc7b421fb059b9b0febb98471707aeedf58771088abc02"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/complex_val_action.txt": {
+      "bytes": 17698,
+      "sha256": "d49ee4c7f99e3f3379fb8704a54ff5288b83bb412971edf616a4721c2473308e"
+    },
+    "data/benchmarks/T2I-CompBench/examples/dataset/complex_val_spatialaction.txt": {
+      "bytes": 2128,
+      "sha256": "e02ddc7fed812e6577e7386ec2137ce0a994a5ce19771661f68df7ac349a6ca9"
+    }
+  },
+  "command_source_sha256": {
+    "scripts/train_router.py": "42cf4220474fc49f6542e837f9945e020e7abd51702d08830ecd8f4e97d58b0e",
+    "scripts/audit_router_generation.py": "98f1a71f878ffbe8847b8d838626af07bdb410eee13de182b11d5922f5827ec2",
+    "scripts/run_router_bench.py": "a198bd5a1a02a9ffb3c41ed412460fc3a1cf61bfbdfaac0053867d012583d652",
+    "scripts/score_router_aux.py": "148dcf1513c74d69d4d599a67d227056ef79e6dbfc8f5edec404ad5a4611c351",
+    "scripts/build_router_labels.py": "35f63f68bc360fe2cf9e4ff01e12d1cd4c3ea3e5d0bf1897f7ee6b06a1fb8b85",
+    "scripts/replay_router.py": "d33e93b1099c17b98a5953e306dbaccfcdca4cf590d9333db840fdac76aa5e0e",
+    "scripts/benchmark_router_live.py": "c92a52e0a0db7e921f28a70136c92f07360b2d3af24bb6bbf3ce0b264c8d06dc",
+    "scripts/router_generate_batch.py": "b212ed88de5f9f2f82dbf0624630acf394445ef832b436a247f1d43eff24d48b",
+    "scripts/summarize_router.py": "1e273ac07be3fc64094ea9c3493a4daa663d49473af78baf065708ecb43f6290",
+    "scripts/evaluate_router_predictions.py": "72e0f611f2beb41cfff56dcbc70e92d2f3b2040a82a9feb8c2efecbfd9469227"
+  },
+  "live": {
+    "scope": "local two-GPU simulation, serial, no network or queue",
+    "concurrency": 1,
+    "timing": "synchronized wall seconds excluding load, warmup and I/O. cloud_gpu_s uses CUDA events",
+    "prompts": "outputs/router_20261225/data_v3/latency_prompts.jsonl",
+    "prompts_sha256": "b0c66d9e884b65334b4c40aaaba3cc27494233f951a8603e1d04a6d98c9ac2d2",
+    "generation_seeds": [
+      701,
+      702,
+      703,
+      704
+    ],
+    "random_seeds": [
+      0
+    ],
+    "warmup": 3,
+    "generation_config": {
+      "height": 512,
+      "width": 512,
+      "steps": 20,
+      "guidance_scale": 4.0,
+      "dtype": "bf16",
+      "max_sequence_length": 512
+    },
+    "models": {
+      "edge": {
+        "device": "cuda:0",
+        "gpu": "NVIDIA A800-SXM4-80GB",
+        "pipeline": "./weights/FLUX.2-klein-base-4B",
+        "transformer": "./weights/hf_models/ecflux/stage5_main_long",
+        "fingerprint": "ff3fa0eec8683cf82512d3dc0786e6222f7e3e183eb95edc5bf61823c6088b2b"
+      },
+      "cloud": {
+        "device": "cuda:1",
+        "gpu": "NVIDIA A800-SXM4-80GB",
+        "pipeline": "./weights/FLUX.2-klein-base-9B",
+        "transformer": null,
+        "fingerprint": "c9dce7c3fd96837155e585a4fedeb306bc0f7a264868ef9a953a7a7afc7edf1a"
+      }
+    },
+    "torch_version": "2.14.1+cu126",
+    "hps_version": "v2.1",
+    "hps_sha256": "c57a38fb4a2f7e7c15bf00da2ea377cdf165448b4dd1052a484c215a998c9837",
+    "router": "outputs/router_20261225/models/bce/emb+struct/seed_42/router.pt",
+    "router_sha256": "31cbc9f16e95556a41d336a2831db7ad3a8c5b06514df1cff66519725e8a74da",
+    "objective": "bce",
+    "tau": 0.5318577289581299,
+    "cascade_tau": 0.49922966957092285,
+    "band": 0.2,
+    "hps_gate": 0.23523105680942535,
+    "save_images": false
+  },
+  "results": {
+    "replay/routes.jsonl.gz": "adc2ed2e7442ac9d48a5eba68b401fc2e83f26a283893daa2eb66527e65d77cf",
+    "replay/policies.jsonl": "57ce89b6d1ae1e0b73a94da1cdba449ca17d3a2f4323620db5b3df0a801e2195",
+    "replay/random_masks.jsonl": "f1abb63307014a8182b8a1a2e777ffc7212942a335283919b7dd8295b3967f48",
+    "results/summary.json": "12244015bf0ce7b824b4070eeebcdfbf2329320fef6ba2a56dc1eae182e53294",
+    "results/summary.md": "6507cc1ae50a03bdd96313667b9d2ece0e655bb738cbc95b0b3e68088d8097f3",
+    "results/methods.csv": "25dad11ace36612588e864830ca89e6d6b786c29739a2e316e5e414f14584c0f",
+    "results/by_category.csv": "8d3630f811beaacdb948fe452555f5e2689c88d6d928b29db5d039b3802e8f7b",
+    "results/comparisons.csv": "98e3abef50117976d0c3aa26b3009cc927c25bfff3d37912aa2e3e4eb54f8db8",
+    "results/random_runs.csv": "6bd391076b44aa8357673dccad22b22373872141a872bb3f20c1ef7f3179f8b0",
+    "classification/metrics.json": "9e25069852756d0305eb9c66803da30f4f8f81e709043ea39816cd96c31f9bbd",
+    "classification/metrics.csv": "fd8fc72b111b345a0ede3be6eb2c49882b6f874258dd7171910e0b862b3ba50d",
+    "classification/seed_summary.csv": "57e0738af548119793927bfecfa0aa29a28c4f4b6049dbb9582540101e93651e",
+    "live/summary.json": "7de4ce255bd0c359bd988545908e15c33682d7d47c54418b2bc03da866c979b3",
+    "results/oracle.csv": "8be6d03ae1f4b044b55cba9cd3a0a5cd329e7daff27b90b8658bb5805b1f9c88",
+    "results/oracle.json": "2796931eeecfcae24109bbf279bcfe3c4408eaa14af834ebe3c9dcabf2ccb16e",
+    "results/oracle.md": "d65a43ade342da27c53afa0f2a4ecc75a2e76524d79e93ce370b4c080f2e8ace",
+    "results/paired_deltas.png": "a6fdea32af2b9264a3b8c7166d7195cdf7be53e6da2b8e4371e1d4008f0fd6d8",
+    "results/quality_vs_cloud.png": "de1a7477c7f959a18dd520b23fd7bdb9cd38c405c7f4e01c5133f8488a7ff4f6",
+    "results/random_check.csv": "b000c28a8a59712cc3b9f4ce9cf153757690d71816c47fc5a4fa691c733fda9b",
+    "results/random_check.json": "6cc7b9eb92dafb06c01b9568052f45026e93acbb81055ce1d5baf11616c6220c",
+    "live_audit/differences.json": "c9a0447b417bfebf33b2594121cb0bb20c07cb3d00aeaff03a9a117e5d775e8b",
+    "live_audit/latency.csv": "be3bf6498679141105f1fa73627b69bf4eef5f7653367e37d87ef3b817ae9fb2",
+    "live_audit/latency.md": "10b2f3a7a6365558441d94479b21d6b08ce500bb2c71d3bb926c6884c36d7907",
+    "examples/development.csv": "19b2c881b8cf8ec74fc6cfc57c98fbc66b72040d763412fbfdd13892c2167ebf",
+    "examples/development.png": "b60efc3ee0650c0114d6ec2005df0de8b9e5cb6b0d07bf09eda02550b4a97967",
+    "examples/test.csv": "b8a81f84e850dbee852dc86ed0513227bf05e75954e45fc6378f43c708fed980",
+    "examples/test.png": "c7028400ecd1401c1f5d621978ef79fef99554d5f37dfd553c0f002a4802c107"
+  },
+  "resource_scopes": {
+    "sampling": "All node processes. Node utilization averages simultaneous complete samples.",
+    "generation": "Sum of per-image wall seconds on each GPU. Load listed separately. Reuse excluded.",
+    "command": "Completed attempts only. Union of intervals for wall time, union per assigned GPU for GPU seconds.",
+    "live": "Serial request latencies, including nested CUDA events. No loading, warmup or I/O.",
+    "overlap": "Do not add scopes together. All and scoring rows include their component stages."
+  },
+  "resources": [
+    {
+      "scope": "sampling",
+      "gpu": "0",
+      "samples": 3336,
+      "start": "2026-12-25T16:26:03+08:00",
+      "end": "2026-12-25T21:04:00+08:00",
+      "mean_util_percent": 94.12949640287769,
+      "peak_used_mib": 39223,
+      "mean_power_w": 374.36450539568347
+    },
+    {
+      "scope": "sampling",
+      "gpu": "1",
+      "samples": 3336,
+      "start": "2026-12-25T16:26:03+08:00",
+      "end": "2026-12-25T21:04:00+08:00",
+      "mean_util_percent": 93.66276978417267,
+      "peak_used_mib": 39407,
+      "mean_power_w": 374.6955485611511
+    },
+    {
+      "scope": "sampling",
+      "gpu": "2",
+      "samples": 3336,
+      "start": "2026-12-25T16:26:03+08:00",
+      "end": "2026-12-25T21:04:00+08:00",
+      "mean_util_percent": 98.03057553956835,
+      "peak_used_mib": 59081,
+      "mean_power_w": 390.64353117505993
+    },
+    {
+      "scope": "sampling",
+      "gpu": "3",
+      "samples": 3336,
+      "start": "2026-12-25T16:26:03+08:00",
+      "end": "2026-12-25T21:04:00+08:00",
+      "mean_util_percent": 98.06594724220624,
+      "peak_used_mib": 59213,
+      "mean_power_w": 392.03534472422064
+    },
+    {
+      "scope": "sampling",
+      "gpu": "4",
+      "samples": 3336,
+      "start": "2026-12-25T16:26:03+08:00",
+      "end": "2026-12-25T21:04:00+08:00",
+      "mean_util_percent": 97.68615107913669,
+      "peak_used_mib": 59213,
+      "mean_power_w": 391.0128057553957
+    },
+    {
+      "scope": "sampling",
+      "gpu": "5",
+      "samples": 3336,
+      "start": "2026-12-25T16:26:03+08:00",
+      "end": "2026-12-25T21:04:00+08:00",
+      "mean_util_percent": 97.85611510791367,
+      "peak_used_mib": 59213,
+      "mean_power_w": 389.2487200239808
+    },
+    {
+      "scope": "sampling",
+      "gpu": "6",
+      "samples": 3336,
+      "start": "2026-12-25T16:26:03+08:00",
+      "end": "2026-12-25T21:04:00+08:00",
+      "mean_util_percent": 77.8917865707434,
+      "peak_used_mib": 59213,
+      "mean_power_w": 317.7990407673861
+    },
+    {
+      "scope": "sampling",
+      "gpu": "7",
+      "samples": 3336,
+      "start": "2026-12-25T16:26:03+08:00",
+      "end": "2026-12-25T21:04:00+08:00",
+      "mean_util_percent": 82.69034772182255,
+      "peak_used_mib": 60639,
+      "mean_power_w": 336.23672961630695
+    },
+    {
+      "scope": "sampling",
+      "gpu": "all",
+      "samples": 3336,
+      "start": "2026-12-25T16:26:03+08:00",
+      "end": "2026-12-25T21:04:00+08:00",
+      "mean_util_percent": 92.50164868105516,
+      "peak_used_mib": 60639,
+      "mean_power_w": 2966.0362260191846,
+      "incomplete_samples": 0
+    },
+    {
+      "scope": "generation",
+      "split": "development",
+      "side": "edge",
+      "gpu": "0,1",
+      "count": 2240,
+      "new": 2090,
+      "reused": 150,
+      "gpu_s": 4189.1722462316975,
+      "load_gpu_s": 37.939840951003134,
+      "peak_allocated_bytes": 15291582464,
+      "peak_reserved_bytes": 16236150784
+    },
+    {
+      "scope": "generation",
+      "split": "development",
+      "side": "cloud",
+      "gpu": "2,3,4,5,6",
+      "count": 2240,
+      "new": 2090,
+      "reused": 150,
+      "gpu_s": 11044.294951290824,
+      "load_gpu_s": 134.25209160335362,
+      "peak_allocated_bytes": 35923471360,
+      "peak_reserved_bytes": 36960206848
+    },
+    {
+      "scope": "generation",
+      "split": "test",
+      "side": "edge",
+      "gpu": "0,1",
+      "count": 9600,
+      "new": 9600,
+      "reused": 0,
+      "gpu_s": 19251.2512142919,
+      "load_gpu_s": 18.053839799016714,
+      "peak_allocated_bytes": 15291582464,
+      "peak_reserved_bytes": 16236150784
+    },
+    {
+      "scope": "generation",
+      "split": "test",
+      "side": "cloud",
+      "gpu": "2,3,4,5",
+      "count": 9600,
+      "new": 9600,
+      "reused": 0,
+      "gpu_s": 50701.33209696319,
+      "load_gpu_s": 50.57553366944194,
+      "peak_allocated_bytes": 35923471360,
+      "peak_reserved_bytes": 36960206848
+    },
+    {
+      "scope": "command",
+      "stage": "all",
+      "count": 65,
+      "failures": 0,
+      "start": "2026-12-25T08:36:37.791760+00:00",
+      "end": "2026-12-25T12:59:53.804291+00:00",
+      "gpu": "0,1,2,3,4,5,6,7",
+      "wall_s": 13970.776714086533,
+      "gpu_s": 100169.687022686
+    },
+    {
+      "scope": "command",
+      "stage": "aux",
+      "count": 4,
+      "failures": 0,
+      "start": "2026-12-25T09:12:41.473846+00:00",
+      "end": "2026-12-25T12:59:18.220714+00:00",
+      "gpu": "0,1,6,7",
+      "wall_s": 857.435818195343,
+      "gpu_s": 1598.2184410095215
+    },
+    {
+      "scope": "command",
+      "stage": "bench",
+      "count": 47,
+      "failures": 0,
+      "start": "2026-12-25T09:09:31.930718+00:00",
+      "end": "2026-12-25T12:58:50.413466+00:00",
+      "gpu": "0,1,6,7",
+      "wall_s": 2460.4892745018005,
+      "gpu_s": 4095.7810542583466
+    },
+    {
+      "scope": "command",
+      "stage": "cache",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T08:36:37.791760+00:00",
+      "end": "2026-12-25T08:39:02.039415+00:00",
+      "gpu": "7",
+      "wall_s": 144.24765467643738,
+      "gpu_s": 144.24765467643738
+    },
+    {
+      "scope": "command",
+      "stage": "calibrate",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T09:23:34.789198+00:00",
+      "end": "2026-12-25T09:23:35.754774+00:00",
+      "gpu": "",
+      "wall_s": 0.9655759334564209,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "classification",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T12:59:51.987442+00:00",
+      "end": "2026-12-25T12:59:53.804291+00:00",
+      "gpu": "",
+      "wall_s": 1.8168489933013916,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "development-audit-cloud",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T09:09:29.461801+00:00",
+      "end": "2026-12-25T09:09:31.929763+00:00",
+      "gpu": "",
+      "wall_s": 2.4679620265960693,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "development-audit-edge",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T09:09:27.242765+00:00",
+      "end": "2026-12-25T09:09:29.461221+00:00",
+      "gpu": "",
+      "wall_s": 2.218456506729126,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "development-labels",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T09:22:35.175654+00:00",
+      "end": "2026-12-25T09:22:35.490420+00:00",
+      "gpu": "",
+      "wall_s": 0.31476569175720215,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "generate-test",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T09:09:27.242127+00:00",
+      "end": "2026-12-25T12:47:21.317760+00:00",
+      "gpu": "0,1,2,3,4,5",
+      "wall_s": 13074.07563328743,
+      "gpu_s": 78444.45379972458
+    },
+    {
+      "scope": "command",
+      "stage": "live",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T09:23:35.832414+00:00",
+      "end": "2026-12-25T11:35:59.325450+00:00",
+      "gpu": "6,7",
+      "wall_s": 7943.49303650856,
+      "gpu_s": 15886.98607301712
+    },
+    {
+      "scope": "command",
+      "stage": "replay",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T12:59:19.164520+00:00",
+      "end": "2026-12-25T12:59:37.852952+00:00",
+      "gpu": "",
+      "wall_s": 18.688432216644287,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "scoring",
+      "count": 51,
+      "failures": 0,
+      "start": "2026-12-25T09:09:31.930718+00:00",
+      "end": "2026-12-25T12:59:18.220714+00:00",
+      "gpu": "0,1,6,7",
+      "wall_s": 3229.0878138542175,
+      "gpu_s": 5693.999495267868
+    },
+    {
+      "scope": "command",
+      "stage": "summary",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T12:59:37.853562+00:00",
+      "end": "2026-12-25T12:59:51.986862+00:00",
+      "gpu": "",
+      "wall_s": 14.133299827575684,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "test-audit-cloud",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T12:47:29.744182+00:00",
+      "end": "2026-12-25T12:47:39.471532+00:00",
+      "gpu": "",
+      "wall_s": 9.727349758148193,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "test-audit-edge",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T12:47:21.318938+00:00",
+      "end": "2026-12-25T12:47:29.743641+00:00",
+      "gpu": "",
+      "wall_s": 8.424703121185303,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "test-labels",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T12:59:18.221524+00:00",
+      "end": "2026-12-25T12:59:19.137043+00:00",
+      "gpu": "",
+      "wall_s": 0.9155185222625732,
+      "gpu_s": 0
+    },
+    {
+      "scope": "command",
+      "stage": "train",
+      "count": 1,
+      "failures": 0,
+      "start": "2026-12-25T09:22:35.491121+00:00",
+      "end": "2026-12-25T09:23:34.788604+00:00",
+      "gpu": "",
+      "wall_s": 59.29748344421387,
+      "gpu_s": 0
+    },
+    {
+      "scope": "live",
+      "stage": "edge",
+      "count": 384,
+      "failures": 0,
+      "wall_s": 769.197747698985
+    },
+    {
+      "scope": "live",
+      "stage": "cloud",
+      "count": 384,
+      "failures": 0,
+      "wall_s": 2049.451046113856
+    },
+    {
+      "scope": "live",
+      "stage": "direct",
+      "count": 384,
+      "failures": 0,
+      "wall_s": 1201.1627274183556
+    },
+    {
+      "scope": "live",
+      "stage": "cascade",
+      "count": 384,
+      "failures": 0,
+      "wall_s": 1433.2890573227778
+    },
+    {
+      "scope": "live",
+      "stage": "random-124-0",
+      "count": 384,
+      "failures": 0,
+      "wall_s": 1194.684320570901
+    },
+    {
+      "scope": "live",
+      "stage": "random-125-0",
+      "count": 384,
+      "failures": 0,
+      "wall_s": 1193.5901155285537
+    },
+    {
+      "scope": "live",
+      "stage": "all",
+      "count": 2304,
+      "failures": 0,
+      "wall_s": 7841.375014653429
+    }
+  ],
+  "resource_sha256": {
+    "resources.md": "922ba20130b70461f69a9a9dfc8ef907464aeefc201b578f4cc98224a172c86b",
+    "resources.csv": "6299e0717d4e2a8a437f06e145415aefa1c160aaee2798961fd1f8311e8cf0a8"
+  }
+}

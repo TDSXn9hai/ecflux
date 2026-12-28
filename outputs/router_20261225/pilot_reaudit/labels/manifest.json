@@ -1,0 +1,30 @@
+{
+  "mode": "paired",
+  "prompts_sha256": "af1de72ded8f0b399c7b0f521758b33d80d0e39393428cf0ceff89432847e296",
+  "inputs": {
+    "prompts": "outputs/router_20261225/pilot_reaudit/prompts.jsonl",
+    "pairs": "./outputs/router_pairs_20261221",
+    "bench": "outputs/router_20261225/pilot_reaudit/bench",
+    "aux": "outputs/router_20261225/aux_pilot"
+  },
+  "model_fingerprints": {
+    "edge": "eaf6d26b48cc3c61f2bbb00a49e257233cb893259452312741c7e36bf8886c1d",
+    "cloud": "a11b3a27b70f24d45753c4b9b1140fea48ef61f208b7767da204e188fd1f2e78"
+  },
+  "splits": [
+    "train"
+  ],
+  "seeds": [
+    701,
+    702
+  ],
+  "output_rows": 80,
+  "request_rows": 160,
+  "labels": {
+    "metric": "t2icompbench",
+    "gap": "mean(score_cloud - score_edge)",
+    "norm": "none",
+    "threshold": 0.0,
+    "rule": "gap > 0"
+  }
+}

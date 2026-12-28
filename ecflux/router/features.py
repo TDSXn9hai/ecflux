@@ -20,6 +20,8 @@ STYLE = {"photorealistic", "realistic", "oil painting", "watercolor", "anime", "
 FEATURE_NAMES = ["n_words", "n_commas", "n_and", "n_numbers", "max_count", "n_colors", "n_attrs", "n_spatial",
                  "has_quote", "quote_len", "n_style", "n_negation"]
 
+RULE_FEATURES = ("n_words", "n_and", "n_numbers", "n_colors", "n_attrs", "n_spatial", "has_quote", "n_negation")
+
 
 def struct_features(prompt: str) -> list[float]:
     p = prompt.lower()
@@ -44,3 +46,9 @@ def struct_features(prompt: str) -> list[float]:
 
 def struct_feature_tensor(prompts: list[str]) -> torch.Tensor:
     return torch.tensor([struct_features(p) for p in prompts], dtype=torch.float32)
+
+
+def rule_score(prompt: str) -> float:
+    """固定结构基线。八项已归一化的复杂度线索各截断到 1 后等权平均，越高越倾向云端。"""
+    features = dict(zip(FEATURE_NAMES, struct_features(prompt)))
+    return sum(min(features[name], 1.0) for name in RULE_FEATURES) / len(RULE_FEATURES)

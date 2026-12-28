@@ -1,0 +1,619 @@
+{
+  "source_train_raw_overlap": [
+    "spatial-train-0368",
+    "spatial-train-0396"
+  ],
+  "source_train_normalized_overlap": [
+    "shape-train-0164",
+    "shape-train-0190",
+    "shape-train-0216",
+    "shape-train-0482",
+    "spatial-train-0368",
+    "spatial-train-0396"
+  ],
+  "source_train_excluded_including_near": 340,
+  "original_cross_split_groups": {
+    "14c40666a44c234e09cc": {
+      "color-train-0311": "train",
+      "color-train-0310": "calib"
+    },
+    "da41dbd89f1d478ede77": {
+      "color-train-0100": "train",
+      "color-train-0101": "calib"
+    },
+    "aa002af8a55d44682f05": {
+      "shape-train-0380": "train",
+      "shape-val-0004": "test"
+    },
+    "07faeff4ebb3c8e900ae": {
+      "shape-train-0559": "train",
+      "shape-train-0327": "calib",
+      "shape-val-0119": "test"
+    },
+    "51379ab0d54601a4b556": {
+      "texture-train-0507": "train",
+      "texture-val-0184": "test"
+    },
+    "828df98b94b3f7dfc954": {
+      "spatial-train-0224": "train",
+      "spatial-val-0274": "test"
+    },
+    "94a045d4993389af8acc": {
+      "spatial-train-0327": "train",
+      "spatial-train-0515": "calib"
+    },
+    "a89062cd0833b9d9ccef": {
+      "spatial-train-0059": "train",
+      "spatial-val-0109": "test"
+    },
+    "bd8331948f1b3edeb280": {
+      "spatial-train-0338": "train",
+      "spatial-val-0202": "test"
+    },
+    "27e110cb5c4d96cf8e0d": {
+      "spatial-train-0047": "train",
+      "spatial-val-0028": "test"
+    },
+    "813cf84b57148202609a": {
+      "spatial-train-0043": "train",
+      "spatial-val-0130": "test"
+    },
+    "2192096b46fefe7fd0d6": {
+      "spatial-train-0696": "train",
+      "spatial-val-0009": "test"
+    },
+    "862e16d5c1edaa5d3388": {
+      "spatial-train-0010": "train",
+      "spatial-val-0187": "test"
+    },
+    "0a95ae0f109b7d7d06be": {
+      "spatial-train-0628": "train",
+      "spatial-val-0116": "test"
+    },
+    "81eafb7fef421e17de23": {
+      "spatial-train-0604": "train",
+      "spatial-train-0651": "calib"
+    },
+    "e7eefa5e12a67688859c": {
+      "spatial-train-0336": "dev",
+      "spatial-val-0216": "test"
+    },
+    "ff52cc37697dffc6269a": {
+      "spatial-train-0185": "dev",
+      "spatial-val-0233": "test"
+    },
+    "19c7a8c0fa54750ad48b": {
+      "spatial-train-0187": "dev",
+      "spatial-val-0083": "test"
+    },
+    "6451b96377e8d673e0ad": {
+      "non_spatial-train-0019": "train",
+      "non_spatial-val-0148": "test"
+    },
+    "dcc18ecdfdf0949865fc": {
+      "complex-train-0039": "train",
+      "complex-val-0006": "test",
+      "complex-val-0073": "test"
+    },
+    "1e66f2bbed091f03373a": {
+      "complex-train-0467": "train",
+      "complex-val-0214": "test",
+      "complex-val-0219": "test"
+    },
+    "014bfc060b86e07d3b35": {
+      "complex-train-0199": "train",
+      "complex-val-0149": "test"
+    },
+    "08427ab0c326f4d3e8c7": {
+      "complex-train-0185": "train",
+      "complex-val-0136": "test"
+    },
+    "7b4a68bf3e8b6a9a15c5": {
+      "complex-train-0152": "train",
+      "complex-val-0010": "test",
+      "complex-val-0015": "test",
+      "complex-val-0025": "test",
+      "complex-val-0049": "test",
+      "complex-val-0051": "test"
+    },
+    "46ec386135ea40bf6e3e": {
+      "complex-train-0001": "train",
+      "complex-train-0097": "calib",
+      "complex-val-0043": "test"
+    },
+    "2f80c1b6c62b11e6e611": {
+      "complex-train-0347": "train",
+      "complex-val-0120": "test"
+    },
+    "1967905a509526cc93cb": {
+      "complex-train-0189": "train",
+      "complex-val-0126": "test"
+    },
+    "7914a83e4252a1d4dff1": {
+      "complex-train-0473": "train",
+      "complex-val-0184": "test"
+    },
+    "48a8eb1824ab6f956290": {
+      "complex-train-0243": "dev",
+      "complex-val-0083": "test"
+    },
+    "2c2d7e9b35ffeb48dcde": {
+      "complex-train-0247": "calib",
+      "complex-val-0125": "test"
+    },
+    "3802c5f51f7b12edd150": {
+      "complex-train-0010": "calib",
+      "complex-val-0046": "test"
+    },
+    "a1247e0f01b4d1679295": {
+      "3d_spatial-train-0638": "train",
+      "3d_spatial-val-0081": "test"
+    },
+    "6ca618ff87bccfb1d1f0": {
+      "3d_spatial-train-0255": "train",
+      "3d_spatial-val-0136": "test"
+    },
+    "30fe7311e1cfe7aecb92": {
+      "3d_spatial-train-0062": "train",
+      "3d_spatial-val-0035": "test"
+    },
+    "21927d7a230dff3f39da": {
+      "3d_spatial-train-0258": "train",
+      "3d_spatial-val-0225": "test"
+    },
+    "bd55e35ca470a6875f21": {
+      "3d_spatial-train-0127": "train",
+      "3d_spatial-val-0069": "test"
+    },
+    "681e9b7e1a658dcbc86c": {
+      "3d_spatial-train-0641": "train",
+      "3d_spatial-val-0000": "test"
+    },
+    "cf9e4ed36d6efc7ed1e7": {
+      "3d_spatial-train-0344": "train",
+      "3d_spatial-val-0183": "test"
+    },
+    "f90c9d32de2c627cc9b8": {
+      "3d_spatial-train-0174": "train",
+      "3d_spatial-val-0043": "test"
+    },
+    "2c6faf6fd15b43db93ad": {
+      "3d_spatial-train-0399": "dev",
+      "3d_spatial-val-0140": "test"
+    },
+    "e0f859d9661f7c742967": {
+      "3d_spatial-train-0327": "dev",
+      "3d_spatial-val-0132": "test"
+    },
+    "c9a509d3957b4cf568ea": {
+      "3d_spatial-train-0079": "dev",
+      "3d_spatial-val-0263": "test"
+    },
+    "85a95480de2a09f10eae": {
+      "3d_spatial-train-0214": "calib",
+      "3d_spatial-val-0261": "test"
+    }
+  },
+  "original_groups_touching_test": 39,
+  "slot_changes": [
+    {
+      "old": "color-train-0138",
+      "new": "color-train-0310",
+      "split": "train",
+      "pilot": false,
+      "reason": "swap"
+    },
+    {
+      "old": "color-train-0378",
+      "new": "color-train-0101",
+      "split": "train",
+      "pilot": false,
+      "reason": "swap"
+    },
+    {
+      "old": "color-train-0101",
+      "new": "color-train-0378",
+      "split": "calib",
+      "pilot": false,
+      "reason": "swap"
+    },
+    {
+      "old": "color-train-0310",
+      "new": "color-train-0138",
+      "split": "calib",
+      "pilot": false,
+      "reason": "swap"
+    },
+    {
+      "old": "shape-train-0380",
+      "new": "shape-train-0536",
+      "split": "train",
+      "pilot": true,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "shape-train-0559",
+      "new": "shape-train-0477",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "shape-train-0327",
+      "new": "shape-train-0114",
+      "split": "calib",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "texture-train-0507",
+      "new": "texture-train-0253",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0224",
+      "new": "spatial-train-0566",
+      "split": "train",
+      "pilot": true,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0059",
+      "new": "spatial-train-0158",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0338",
+      "new": "spatial-train-0473",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0047",
+      "new": "spatial-train-0452",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0043",
+      "new": "spatial-train-0511",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0696",
+      "new": "spatial-train-0266",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0010",
+      "new": "spatial-train-0159",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0628",
+      "new": "spatial-train-0093",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0289",
+      "new": "spatial-train-0651",
+      "split": "train",
+      "pilot": false,
+      "reason": "swap"
+    },
+    {
+      "old": "spatial-train-0459",
+      "new": "spatial-train-0515",
+      "split": "train",
+      "pilot": false,
+      "reason": "swap"
+    },
+    {
+      "old": "spatial-train-0336",
+      "new": "spatial-train-0037",
+      "split": "dev",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0185",
+      "new": "spatial-train-0064",
+      "split": "dev",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0187",
+      "new": "spatial-train-0294",
+      "split": "dev",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "spatial-train-0515",
+      "new": "spatial-train-0459",
+      "split": "calib",
+      "pilot": false,
+      "reason": "swap"
+    },
+    {
+      "old": "spatial-train-0651",
+      "new": "spatial-train-0289",
+      "split": "calib",
+      "pilot": false,
+      "reason": "swap"
+    },
+    {
+      "old": "non_spatial-train-0019",
+      "new": "non_spatial-train-0698",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0039",
+      "new": "complex-train-0200",
+      "split": "train",
+      "pilot": true,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0467",
+      "new": "complex-train-0580",
+      "split": "train",
+      "pilot": true,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0199",
+      "new": "complex-train-0050",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0185",
+      "new": "complex-train-0588",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0152",
+      "new": "complex-train-0459",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0001",
+      "new": "complex-train-0613",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0347",
+      "new": "complex-train-0273",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0189",
+      "new": "complex-train-0496",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0473",
+      "new": "complex-train-0173",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0243",
+      "new": "complex-train-0099",
+      "split": "dev",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0247",
+      "new": "complex-train-0094",
+      "split": "calib",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0010",
+      "new": "complex-train-0451",
+      "split": "calib",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "complex-train-0097",
+      "new": "complex-train-0116",
+      "split": "calib",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0638",
+      "new": "3d_spatial-train-0028",
+      "split": "train",
+      "pilot": true,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0255",
+      "new": "3d_spatial-train-0532",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0062",
+      "new": "3d_spatial-train-0083",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0258",
+      "new": "3d_spatial-train-0231",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0127",
+      "new": "3d_spatial-train-0267",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0641",
+      "new": "3d_spatial-train-0356",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0344",
+      "new": "3d_spatial-train-0172",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0174",
+      "new": "3d_spatial-train-0368",
+      "split": "train",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0399",
+      "new": "3d_spatial-train-0524",
+      "split": "dev",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0327",
+      "new": "3d_spatial-train-0221",
+      "split": "dev",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0079",
+      "new": "3d_spatial-train-0661",
+      "split": "dev",
+      "pilot": false,
+      "reason": "val_overlap"
+    },
+    {
+      "old": "3d_spatial-train-0214",
+      "new": "3d_spatial-train-0401",
+      "split": "calib",
+      "pilot": false,
+      "reason": "val_overlap"
+    }
+  ],
+  "replacements": 41,
+  "pilot_replacements": 5,
+  "official_indices_verified": 2960,
+  "official_val_order_verified": true,
+  "normalized_cross_split_groups": 0,
+  "near_cross_split_groups": {},
+  "v1_cross_split_groups": {
+    "014bfc060b86e07d3b35": {
+      "complex-train-0199": "train",
+      "complex-val-0149": "test"
+    },
+    "7b4a68bf3e8b6a9a15c5": {
+      "complex-train-0152": "train",
+      "complex-val-0010": "test",
+      "complex-val-0015": "test",
+      "complex-val-0025": "test",
+      "complex-val-0049": "test",
+      "complex-val-0051": "test"
+    },
+    "48a8eb1824ab6f956290": {
+      "complex-train-0243": "dev",
+      "complex-val-0083": "test"
+    },
+    "3802c5f51f7b12edd150": {
+      "complex-train-0010": "calib",
+      "complex-val-0046": "test"
+    }
+  },
+  "v1_changes": [
+    {
+      "line": 1862,
+      "old": "complex-train-0199",
+      "new": "complex-train-0050",
+      "split": "train"
+    },
+    {
+      "line": 1870,
+      "old": "complex-train-0152",
+      "new": "complex-train-0459",
+      "split": "train"
+    },
+    {
+      "line": 1900,
+      "old": "complex-train-0243",
+      "new": "complex-train-0099",
+      "split": "dev"
+    },
+    {
+      "line": 1916,
+      "old": "complex-train-0010",
+      "new": "complex-train-0451",
+      "split": "calib"
+    }
+  ],
+  "v1_group_id_only": [
+    "complex-train-0108",
+    "complex-train-0128",
+    "complex-train-0131",
+    "complex-train-0172",
+    "complex-train-0049",
+    "complex-val-0002",
+    "complex-val-0007",
+    "complex-val-0010",
+    "complex-val-0015",
+    "complex-val-0022",
+    "complex-val-0025",
+    "complex-val-0030",
+    "complex-val-0044",
+    "complex-val-0046",
+    "complex-val-0049",
+    "complex-val-0051",
+    "complex-val-0054",
+    "complex-val-0056",
+    "complex-val-0057",
+    "complex-val-0149"
+  ]
+}

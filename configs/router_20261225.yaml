@@ -1,0 +1,20 @@
+_base_: router.yaml
+labels:
+  weights: {clip: 0.0, hps: 0.0, geneval: 0.0, t2icompbench: 1.0}
+  norm: none
+  threshold_mode: value
+  threshold: 0.0
+collab:
+  height: 512
+  width: 512
+  steps: 20
+  guidance_scale: 4.0
+experiment:
+  seeds: [701, 702, 703, 704]
+  train_seeds: [42, 43, 44]
+  primary: {objective: bce, features: emb+struct, train_seed: 42, budget: 0.3}
+  budgets: [0.1, 0.2, 0.3, 0.5]
+  bootstrap: {seed: 20261225, draws: 10000}
+  edge_transformer: outputs/stage5_apra/main_long/final
+  latency_seed: 20261225
+  end: "2026-12-28T14:00:00+08:00"

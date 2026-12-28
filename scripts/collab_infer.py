@@ -1,75 +1,141 @@
-"""4.4.2 端云协同推理与基线对比（全端侧 / 全云端 / 随机路由 / 判别器路由 [+级联]）。
+"""Single-policy inference. Use benchmark_router_live.py for matched five-policy timing.
 
 python scripts/collab_infer.py --config configs/router.yaml --prompts data/test_prompts.txt \
     --edge_transformer outputs/distill/full/final --router outputs/router/default/router.pt --out outputs/collab/router
 python scripts/collab_infer.py ... --set collab.mode=random collab.random_ratio=0.3
-单卡 24GB 无法同时常驻 4B 学生与 9B 教师时，用 --cloud_device 指定另一张卡或 cpu（仅用于离线实验）。
 """
 
 import json
-import os
+import sys
+from contextlib import nullcontext
+from pathlib import Path
 
-from _common import base_parser, init
+import torch
 
-from ecflux.generation import T2IGenerator
-from ecflux.router.collab import EdgeCloudSystem, summarize
-from ecflux.router.model import ComplexityRouter
-from ecflux.utils import get_dtype, read_prompts, save_json
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from ecflux.router.collab import EdgeCloudSystem, summarize  # noqa: E402
+from ecflux.router.model import ComplexityRouter  # noqa: E402
+from ecflux.router.policies import random_mask  # noqa: E402
+from ecflux.utils import get_dtype, read_prompts, save_json  # noqa: E402
+from scripts._common import base_parser, init  # noqa: E402
+
+
+def T2IGenerator(*args, **kwargs):
+    """Keep the original module-level factory without importing diffusers for CLI parsing."""
+    from ecflux.generation import T2IGenerator as generator
+
+    return generator(*args, **kwargs)
+
+
+def load_system(*, edge_pipeline, edge_transformer, cloud_pipeline, edge_device, cloud_device,
+                sampling, router, tau, band, hps_gate, cascade_tau=None, rule=False,
+                mode="cascade", dtype="bf16", max_sequence_length=512):
+    """Load all needed backends before timing any requests."""
+    def load(pipeline, transformer, device):
+        with torch.cuda.device(device) if torch.device(device).type == "cuda" else nullcontext():
+            return T2IGenerator(str(pipeline), str(transformer) if transformer else None, device=device,
+                                dtype=get_dtype(dtype), max_sequence_length=max_sequence_length)
+
+    edge = load(edge_pipeline, edge_transformer, edge_device) if mode != "cloud" else None
+    cloud = load(cloud_pipeline, None, cloud_device) if mode != "edge" else None
+    hps = None
+    if mode == "cascade":
+        from ecflux.metrics import HPSv2Scorer
+
+        hps = HPSv2Scorer(version="v2.1", device=edge_device, batch_size=1)
+
+    def edge_fn(prompt, seed, emb):
+        return edge([prompt], seed=seed, prompt_embeds=emb, **sampling)[0]
+
+    def cloud_fn(prompt, seed, emb):
+        return cloud([prompt], seed=seed, **sampling)[0]
+
+    return EdgeCloudSystem(edge_fn, cloud_fn, router, edge.text_encoder if edge else None,
+                           tau=tau, band=band, cascade_tau=cascade_tau, hps_scorer=hps, hps_gate=hps_gate,
+                           mode=mode, edge_device=edge_device, cloud_device=cloud_device, rule=rule)
+
+
+def run_requests(system, requests, policy, stream, *, mask=None, images=None):
+    """Stream all attempts. Keep only successful saved images in the evaluation index."""
+    results = []
+    if images is not None:
+        images.mkdir(parents=True, exist_ok=True)
+    with (images / "index.jsonl").open("w", encoding="utf-8") if images else nullcontext() as index:
+        for i, request in enumerate(requests):
+            r = system(request["prompt"], request["seed"], strategy=policy["strategy"],
+                       random_cloud=mask[i] if mask is not None else None)
+            path = None
+            if index and r.status == "ok":
+                dest = images / f"{request['idx']:05d}_{request['k']}.png"
+                try:
+                    r.image.save(dest)
+                    path = str(dest)
+                except Exception as exc:
+                    r.fail("save", exc)
+            r.image = None
+            results.append(r)
+            row = {**request, **policy, **r.record(), "path": path}
+            line = json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n"
+            stream.write(line)
+            stream.flush()
+            if path:
+                index.write(line)
+    return {**policy, **summarize(results)}
 
 
 def main():
     p = base_parser(__doc__, "configs/router.yaml")
     p.add_argument("--prompts", required=True)
-    p.add_argument("--edge_transformer", required=True)
+    p.add_argument("--edge_transformer", "--edge-transformer", default="outputs/stage5_apra/main_long/final")
     p.add_argument("--router", default=None)
+    p.add_argument("--rule", action="store_true")
     p.add_argument("--tau", type=float, default=None, help="覆盖 router.pt 中校准得到的阈值")
-    p.add_argument("--edge_device", default="cuda")
-    p.add_argument("--cloud_device", default="cuda")
+    p.add_argument("--band", type=float)
+    p.add_argument("--hps-gate", "--hps_gate", type=float)
+    p.add_argument("--edge_device", "--edge-device", default="cuda")
+    p.add_argument("--cloud_device", "--cloud-device", default="cuda")
+    p.add_argument("--cloud-count", type=int, help="Exact number of random cloud requests")
     args = p.parse_args()
     cfg = init(args)
-    out = args.out or "outputs/collab/default"
-    c, dtype = cfg["collab"], get_dtype(cfg.get("dtype", "bf16"))
+    out = Path(args.out or "outputs/collab/default")
+    out.mkdir(parents=True, exist_ok=True)
+    c = dict(cfg["collab"])
+    for name in ("band", "hps_gate"):
+        if vars(args).get(name) is not None:
+            c[name] = vars(args)[name]
+    rule = getattr(args, "rule", False)
     prompts = read_prompts(args.prompts)
-
-    edge = T2IGenerator(cfg["paths"]["student_pipeline"], args.edge_transformer, args.edge_device, dtype,
-                        cfg["data"]["max_sequence_length"]) if c["mode"] != "cloud" else None
-    cloud_holder = {}
-
-    def cloud_gen():  # 懒加载：只有真正需要云端时才加载教师
-        if "g" not in cloud_holder:
-            cloud_holder["g"] = T2IGenerator(cfg["paths"]["teacher_pipeline"], None, args.cloud_device, dtype,
-                                             cfg["data"]["max_sequence_length"])
-        return cloud_holder["g"]
-
-    kw = dict(height=c["height"], width=c["width"], steps=c["steps"], guidance_scale=c["guidance_scale"])
-    edge_fn = lambda pr, seed, emb: edge([pr], seed=seed, prompt_embeds=emb, **kw)[0]  # noqa: E731
-    cloud_fn = lambda pr, seed, emb: cloud_gen()([pr], seed=seed, **kw)[0]  # noqa: E731
-
-    router, tau, hps = None, args.tau, None
-    if c["mode"] == "router":
+    mode = c["mode"]
+    if mode == "router":
+        mode = "cascade" if c.get("cascade") else "direct"
+    router = None
+    tau = args.tau
+    if mode in ("direct", "cascade") and not rule:
+        if not args.router:
+            p.error("--router or --rule required for direct/cascade")
         router = ComplexityRouter.load(args.router)
-        tau = tau if tau is not None else router.extra.get("tau", 0.5)
-    if c.get("cascade") and c["mode"] == "router":
-        from ecflux.metrics import HPSv2Scorer
-
-        hps = HPSv2Scorer()
-    system = EdgeCloudSystem(edge_fn, cloud_fn, router, edge.text_encoder if edge else None, tau or 0.5,
-                             c.get("band", 0.0), bool(c.get("cascade")) and c["mode"] == "router", hps,
-                             c.get("hps_gate", 0.25), c["mode"], c.get("random_ratio", 0.3), cfg["seed"])
-    os.makedirs(os.path.join(out, "images"), exist_ok=True)
-    results = []
-    with open(os.path.join(out, "routes.jsonl"), "w", encoding="utf-8") as f:
-        for i, pr in enumerate(prompts):
-            r = system(pr, seed=cfg["seed"])
-            path = os.path.join(out, "images", f"{i:05d}_0.png")
-            r.image.save(path)
-            results.append(r)
-            f.write(json.dumps({"idx": i, "k": 0, "prompt": pr, "path": path, "route": r.route, "prob": r.prob,
-                                "latency_s": r.latency_s, "hps_edge": r.hps_edge}, ensure_ascii=False) + "\n")
-    # 与 generate.py 相同的 index.jsonl，便于直接用 evaluate.py 评估系统级质量
-    os.replace(os.path.join(out, "routes.jsonl"), os.path.join(out, "images", "index.jsonl"))
-    s = summarize(results)
-    save_json(s, os.path.join(out, "summary.json"))
+        if tau is None:
+            tau = router.extra.get("tau")
+    mask = None
+    if mode == "random":
+        count = getattr(args, "cloud_count", None)
+        if count is None:
+            count = round(len(prompts) * c["random_ratio"])
+        mask = random_mask(len(prompts), count, cfg["seed"])
+    system = load_system(
+        edge_pipeline=cfg["paths"]["student_pipeline"], edge_transformer=args.edge_transformer,
+        cloud_pipeline=cfg["paths"]["teacher_pipeline"], edge_device=args.edge_device, cloud_device=args.cloud_device,
+        sampling={k: c[k] for k in ("height", "width", "steps", "guidance_scale")}, router=router,
+        tau=tau if tau is not None else 0.5, band=c.get("band", 0.0), hps_gate=c.get("hps_gate", 0.25),
+        rule=rule, mode=mode, dtype=cfg.get("dtype", "bf16"), max_sequence_length=cfg["data"]["max_sequence_length"],
+    )
+    requests = [dict(idx=i, k=0, prompt=pr, seed=cfg["seed"]) for i, pr in enumerate(prompts)]
+    with (out / "routes.jsonl").open("w", encoding="utf-8") as stream:
+        s = run_requests(system, requests, {"strategy": mode}, stream, mask=mask, images=out / "images")
+    save_json(s, out / "summary.json")
     print(json.dumps(s, indent=2, ensure_ascii=False))
 
 

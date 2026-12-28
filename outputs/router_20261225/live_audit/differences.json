@@ -1,0 +1,458 @@
+{
+  "status": "ok",
+  "partial": false,
+  "primary": {
+    "objective": "bce",
+    "features": "emb+struct",
+    "train_seed": 42,
+    "budget": 0.3
+  },
+  "requests_per_policy": 384,
+  "compared": {
+    "direct": 384,
+    "hps_edge": 364,
+    "cascade": 384
+  },
+  "policies": {
+    "edge": {
+      "n": 384,
+      "successes": 384,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "failed_stages": {},
+      "edge_calls": 384,
+      "cloud_calls": 0,
+      "hps_calls": 0,
+      "direct_cloud_calls": 0,
+      "cascade_cloud_calls": 0,
+      "cloud_call_rate": 0.0,
+      "cloud_gpu_s": 0,
+      "avg_latency_s": 2.0031191346327737,
+      "p50_latency_s": 2.0030614640563726,
+      "p95_latency_s": 2.0049725524149835,
+      "routes": {
+        "edge": 384
+      },
+      "by_route": {
+        "edge": {
+          "n": 384,
+          "mean_s": 2.0031191346327737,
+          "p50_s": 2.0030614640563726,
+          "p95_s": 2.0049725524149835
+        }
+      },
+      "by_stage": {
+        "edge_encode_s": {
+          "n": 384,
+          "mean_s": 0.041801984368551835,
+          "p50_s": 0.04162856889888644,
+          "p95_s": 0.042401424469426276
+        },
+        "router_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "edge_generate_s": {
+          "n": 384,
+          "mean_s": 1.9612539227358259,
+          "p50_s": 1.9612804264761508,
+          "p95_s": 1.963137709023431
+        },
+        "hps_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "cloud_generate_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "cloud_gpu_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        }
+      }
+    },
+    "cloud": {
+      "n": 384,
+      "successes": 384,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "failed_stages": {},
+      "edge_calls": 0,
+      "cloud_calls": 384,
+      "hps_calls": 0,
+      "direct_cloud_calls": 384,
+      "cascade_cloud_calls": 0,
+      "cloud_call_rate": 1.0,
+      "cloud_gpu_s": 2049.392899902343,
+      "avg_latency_s": 5.337112099254834,
+      "p50_latency_s": 5.336253130808473,
+      "p95_latency_s": 5.340893844794482,
+      "routes": {
+        "cloud": 384
+      },
+      "by_route": {
+        "cloud": {
+          "n": 384,
+          "mean_s": 5.337112099254834,
+          "p50_s": 5.336253130808473,
+          "p95_s": 5.340893844794482
+        }
+      },
+      "by_stage": {
+        "edge_encode_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "router_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "edge_generate_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "hps_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "cloud_generate_s": {
+          "n": 384,
+          "mean_s": 5.337021080221651,
+          "p50_s": 5.336166738066822,
+          "p95_s": 5.3408031979110095
+        },
+        "cloud_gpu_s": {
+          "n": 384,
+          "mean_s": 5.336960676829018,
+          "p50_s": 5.3361103515625,
+          "p95_s": 5.340742163085937
+        }
+      }
+    },
+    "direct": {
+      "n": 384,
+      "successes": 384,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "failed_stages": {},
+      "edge_calls": 260,
+      "cloud_calls": 124,
+      "hps_calls": 0,
+      "direct_cloud_calls": 124,
+      "cascade_cloud_calls": 0,
+      "cloud_call_rate": 0.3229166666666667,
+      "cloud_gpu_s": 664.6671499023438,
+      "avg_latency_s": 3.128027935985301,
+      "p50_latency_s": 2.005388092715293,
+      "p95_latency_s": 5.414460205333308,
+      "routes": {
+        "edge": 260,
+        "cloud": 124
+      },
+      "by_route": {
+        "edge": {
+          "n": 260,
+          "mean_s": 2.028305030750254,
+          "p50_s": 2.0044706244952977,
+          "p95_s": 2.0083274735603482
+        },
+        "cloud": {
+          "n": 124,
+          "mean_s": 5.433898543736206,
+          "p50_s": 5.3984642485156655,
+          "p95_s": 5.707235342636703
+        }
+      },
+      "by_stage": {
+        "edge_encode_s": {
+          "n": 384,
+          "mean_s": 0.052333134110085666,
+          "p50_s": 0.04188122693449259,
+          "p95_s": 0.09520278908312321
+        },
+        "router_s": {
+          "n": 384,
+          "mean_s": 0.001352868266015624,
+          "p50_s": 0.0008902084082365036,
+          "p95_s": 0.0032914462499320503
+        },
+        "edge_generate_s": {
+          "n": 260,
+          "mean_s": 1.9838937866823891,
+          "p50_s": 1.961704277433455,
+          "p95_s": 1.9638990394771099
+        },
+        "hps_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "cloud_generate_s": {
+          "n": 124,
+          "mean_s": 5.360276618108694,
+          "p50_s": 5.306684880051762,
+          "p95_s": 5.657726916251702
+        },
+        "cloud_gpu_s": {
+          "n": 124,
+          "mean_s": 5.360218950825353,
+          "p50_s": 5.306625732421875,
+          "p95_s": 5.657666186523435
+        }
+      }
+    },
+    "cascade": {
+      "n": 384,
+      "successes": 384,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "failed_stages": {},
+      "edge_calls": 372,
+      "cloud_calls": 125,
+      "hps_calls": 364,
+      "direct_cloud_calls": 12,
+      "cascade_cloud_calls": 113,
+      "cloud_call_rate": 0.3255208333333333,
+      "cloud_gpu_s": 675.1219311523439,
+      "avg_latency_s": 3.732523586778067,
+      "p50_latency_s": 2.0364345153793693,
+      "p95_latency_s": 7.386394065432251,
+      "routes": {
+        "cascade_edge": 251,
+        "cascade_cloud": 113,
+        "edge": 8,
+        "cloud": 12
+      },
+      "by_route": {
+        "cascade_edge": {
+          "n": 251,
+          "mean_s": 2.034717861577809,
+          "p50_s": 2.0317386612296104,
+          "p95_s": 2.0616212133318186
+        },
+        "cascade_cloud": {
+          "n": 113,
+          "mean_s": 7.451867173829701,
+          "p50_s": 7.3629084369167686,
+          "p95_s": 7.970108864642679
+        },
+        "edge": {
+          "n": 8,
+          "mean_s": 2.0011776202591136,
+          "p50_s": 1.9995131455361843,
+          "p95_s": 2.0108708320651205
+        },
+        "cloud": {
+          "n": 12,
+          "mean_s": 5.375371871826549,
+          "p50_s": 5.382610719650984,
+          "p95_s": 5.402501985477284
+        }
+      },
+      "by_stage": {
+        "edge_encode_s": {
+          "n": 384,
+          "mean_s": 0.045072143259555254,
+          "p50_s": 0.041584487073123455,
+          "p95_s": 0.050581380864605306
+        },
+        "router_s": {
+          "n": 384,
+          "mean_s": 0.000985211646669389,
+          "p50_s": 0.0008414559997618198,
+          "p95_s": 0.0017001018393784752
+        },
+        "edge_generate_s": {
+          "n": 372,
+          "mean_s": 1.9571437986382354,
+          "p50_s": 1.955614557955414,
+          "p95_s": 1.9783022492658346
+        },
+        "hps_s": {
+          "n": 364,
+          "mean_s": 0.033897151410641084,
+          "p50_s": 0.03362677851691842,
+          "p95_s": 0.03550511142238974
+        },
+        "cloud_generate_s": {
+          "n": 125,
+          "mean_s": 5.401026205554604,
+          "p50_s": 5.316785676404834,
+          "p95_s": 5.915802422910929
+        },
+        "cloud_gpu_s": {
+          "n": 125,
+          "mean_s": 5.400975449218751,
+          "p50_s": 5.3167275390625,
+          "p95_s": 5.9157493164062505
+        }
+      }
+    },
+    "random-124-0": {
+      "n": 384,
+      "successes": 384,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "failed_stages": {},
+      "edge_calls": 260,
+      "cloud_calls": 124,
+      "hps_calls": 0,
+      "direct_cloud_calls": 124,
+      "cascade_cloud_calls": 0,
+      "cloud_call_rate": 0.3229166666666667,
+      "cloud_gpu_s": 666.0410981445312,
+      "avg_latency_s": 3.111157084820055,
+      "p50_latency_s": 2.0046178833581507,
+      "p95_latency_s": 5.323455272940919,
+      "routes": {
+        "cloud": 124,
+        "edge": 260
+      },
+      "by_route": {
+        "cloud": {
+          "n": 124,
+          "mean_s": 5.371468569933167,
+          "p50_s": 5.302821423392743,
+          "p95_s": 5.799584813695399
+        },
+        "edge": {
+          "n": 260,
+          "mean_s": 2.03316237653534,
+          "p50_s": 1.996041317936033,
+          "p95_s": 2.040934630157425
+        }
+      },
+      "by_stage": {
+        "edge_encode_s": {
+          "n": 260,
+          "mean_s": 0.046304655988485766,
+          "p50_s": 0.041644756216555834,
+          "p95_s": 0.052964604599400604
+        },
+        "router_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "edge_generate_s": {
+          "n": 260,
+          "mean_s": 1.9867899611305733,
+          "p50_s": 1.9540577647276223,
+          "p95_s": 1.9884914918337016
+        },
+        "hps_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "cloud_generate_s": {
+          "n": 124,
+          "mean_s": 5.371350522400932,
+          "p50_s": 5.3026887364685535,
+          "p95_s": 5.799456572020425
+        },
+        "cloud_gpu_s": {
+          "n": 124,
+          "mean_s": 5.37129917858493,
+          "p50_s": 5.302638916015625,
+          "p95_s": 5.7994042724609365
+        }
+      }
+    },
+    "random-125-0": {
+      "n": 384,
+      "successes": 384,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "failed_stages": {},
+      "edge_calls": 259,
+      "cloud_calls": 125,
+      "hps_calls": 0,
+      "direct_cloud_calls": 125,
+      "cascade_cloud_calls": 0,
+      "cloud_call_rate": 0.3255208333333333,
+      "cloud_gpu_s": 666.5672866210937,
+      "avg_latency_s": 3.108307592522275,
+      "p50_latency_s": 2.0067877490073442,
+      "p95_latency_s": 5.3177593989763405,
+      "routes": {
+        "cloud": 125,
+        "edge": 259
+      },
+      "by_route": {
+        "cloud": {
+          "n": 125,
+          "mean_s": 5.332707489557564,
+          "p50_s": 5.298179882578552,
+          "p95_s": 5.634752637892961
+        },
+        "edge": {
+          "n": 259,
+          "mean_s": 2.034755518663545,
+          "p50_s": 1.9958054292947054,
+          "p95_s": 2.0421538476832213
+        }
+      },
+      "by_stage": {
+        "edge_encode_s": {
+          "n": 259,
+          "mean_s": 0.046248518998472155,
+          "p50_s": 0.04161336086690426,
+          "p95_s": 0.05101243117824196
+        },
+        "router_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "edge_generate_s": {
+          "n": 259,
+          "mean_s": 1.988439101830096,
+          "p50_s": 1.9529338218271732,
+          "p95_s": 1.991699372138828
+        },
+        "hps_s": {
+          "n": 0,
+          "mean_s": null,
+          "p50_s": null,
+          "p95_s": null
+        },
+        "cloud_generate_s": {
+          "n": 125,
+          "mean_s": 5.332588810957969,
+          "p50_s": 5.298021509312093,
+          "p95_s": 5.634592804685235
+        },
+        "cloud_gpu_s": {
+          "n": 125,
+          "mean_s": 5.332538292968749,
+          "p50_s": 5.29797509765625,
+          "p95_s": 5.63454521484375
+        }
+      }
+    }
+  },
+  "differences": [],
+  "pending": []
+}

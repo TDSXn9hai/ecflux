@@ -1,98 +1,228 @@
-"""4.4.2 端云协同推理。
+"""Single-request execution and timing for local edge/cloud routing."""
 
-请求 -> 判别器得到 p(复杂)
-    p <  τ - band          : 端侧学生直接生成
-    p >= τ + band          : 云端教师生成
-    |p - τ| < band 且 cascade : 端侧先生成，HPSv2 预估分 < hps_gate 时再触发云端重生成（FrugalGPT 式级联）
-对比基线：mode = edge（全端侧）/ cloud（全云端）/ random（固定比例随机路由）/ router（本方法）
-"""
-
-import logging
+import math
 import random
 import time
+from collections import Counter
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 
+import numpy as np
 import torch
 
-from ..flux_utils import masked_mean_pool
+from . import policies
 from .features import struct_feature_tensor
-
-logger = logging.getLogger("ecflux")
 
 
 @dataclass
 class RouteResult:
     prompt: str
-    image: object
-    route: str  # edge / cloud / cascade_edge / cascade_cloud
-    prob: float | None
-    latency_s: float
-    cloud_called: bool
+    image: object = None
+    route: str | None = None
+    prob: float | None = None
+    latency_s: float = 0.0
+    cloud_called: bool = False
     hps_edge: float | None = None
     extra: dict = field(default_factory=dict)
+    decision: str | None = None
+    score: float | None = None
+    edge_called: bool = False
+    hps_called: bool = False
+    edge_encode_s: float | None = None
+    router_s: float | None = None
+    edge_generate_s: float | None = None
+    hps_s: float | None = None
+    cloud_generate_s: float | None = None
+    cloud_gpu_s: float | None = None
+    status: str = "ok"
+    failed_stage: str | None = None
+    error: str | None = None
+
+    def fail(self, stage, exc):
+        self.status, self.failed_stage = "failed", stage
+        self.error = f"{type(exc).__name__}: {exc}"
+        self.image = None
+
+    def record(self):
+        data = {k: v for k, v in vars(self).items() if k != "image"}
+        data["router_score"] = data.pop("score")
+        return data
+
+
+@contextmanager
+def _timed(result, stage, device=None):
+    """Synchronize the device actually running this stage, including on failure."""
+    cuda = device is not None and device.type == "cuda"
+    result.failed_stage = stage
+    with torch.cuda.device(device) if cuda else nullcontext():
+        events = cuda and stage == "cloud_generate"
+        if cuda:
+            torch.cuda.synchronize(device)
+        if events:
+            start, end = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            start.record()
+        t0 = time.perf_counter()
+        try:
+            yield
+        finally:
+            try:
+                if events:
+                    end.record()
+                if cuda:
+                    torch.cuda.synchronize(device)
+            finally:
+                setattr(result, stage + "_s", time.perf_counter() - t0)
+            if events:
+                result.cloud_gpu_s = start.elapsed_time(end) / 1000
+    result.failed_stage = None
 
 
 class EdgeCloudSystem:
-    """edge_fn / cloud_fn: (prompt, seed, prompt_embeds|None) -> PIL.Image；cloud_fn 可以是本地教师或远端服务客户端。"""
+    """Generators take (prompt, seed, optional edge embedding) and return one image."""
 
     def __init__(self, edge_fn, cloud_fn, router=None, text_encoder=None, tau: float = 0.5, band: float = 0.0,
                  cascade: bool = False, hps_scorer=None, hps_gate: float = 0.25, mode: str = "router",
-                 random_ratio: float = 0.3, seed: int = 0):
+                 random_ratio: float = 0.3, seed: int = 0, *, edge_device="cpu", cloud_device="cpu",
+                 cascade_tau=None, rule=False):
         self.edge_fn, self.cloud_fn = edge_fn, cloud_fn
         self.router, self.text_encoder = router, text_encoder
-        self.tau, self.band, self.cascade = tau, band, cascade
+        self.edge_device, self.cloud_device = torch.device(edge_device), torch.device(cloud_device)
+        self.tau, self.band = tau, band
+        self.cascade_tau = tau if cascade_tau is None else cascade_tau
         self.hps_scorer, self.hps_gate = hps_scorer, hps_gate
-        self.mode, self.random_ratio = mode, random_ratio
-        self.rng = random.Random(seed)
-        if cascade and hps_scorer is None:
-            raise ValueError("cascade=True requires an hps_scorer")
+        self.mode = ("cascade" if cascade else "direct") if mode == "router" else mode
+        self.random_ratio, self.rng = random_ratio, random.Random(seed)
+        self.objective = "rule" if rule else getattr(router, "extra", {}).get("objective", "bce")
+        if self.objective not in ("bce", "regression") and not rule:
+            raise ValueError(f"unknown router objective {self.objective!r}")
+        if self.mode == "cascade" and hps_scorer is None:
+            raise ValueError("cascade requires an hps_scorer")
 
     @torch.no_grad()
-    def complexity(self, prompt: str):
-        """返回 (p, prompt_embeds)。prompt_embeds 可直接复用给端侧生成，判别器几乎零额外开销。"""
-        emb, mask = self.text_encoder.encode([prompt], return_mask=True)
-        x = self.router.build_input(masked_mean_pool(emb, mask).cpu(), struct_feature_tensor([prompt]))
-        return float(self.router.prob(x)[0]), emb
+    def complexity(self, prompt: str, result=None):
+        """Return the routing score and an edge embedding only if routing needed one."""
+        result = result or RouteResult(prompt)
+        emb = pooled = None
+        if self.objective == "rule":
+            from .features import rule_score
 
-    def __call__(self, prompt: str, seed: int = 0) -> RouteResult:
+            with _timed(result, "router"):
+                return float(rule_score(prompt)), None
+
+        features = self.router.features
+        if "emb" in features:
+            from ..flux_utils import masked_mean_pool
+
+            with _timed(result, "edge_encode", self.edge_device):
+                emb, mask = self.text_encoder.encode([prompt], return_mask=True)
+        with _timed(result, "router"):
+            if emb is not None:
+                pooled = masked_mean_pool(emb, mask).cpu()
+            struct = struct_feature_tensor([prompt]) if "struct" in features else None
+            x = self.router.build_input(pooled, struct)
+            return float(self.router.score(x)[0]), emb
+
+    def _edge(self, r, seed, emb):
+        if emb is None and self.text_encoder is not None:
+            with _timed(r, "edge_encode", self.edge_device):
+                emb = self.text_encoder.encode([r.prompt])
+        with _timed(r, "edge_generate", self.edge_device):
+            r.edge_called = True
+            r.image = self.edge_fn(r.prompt, seed, emb)
+            if r.image is None:
+                raise ValueError("missing edge image")
+
+    def _hps(self, r):
+        with _timed(r, "hps", self.edge_device):
+            r.hps_called = True
+            score = float(self.hps_scorer([r.image], [r.prompt])[0])
+            if not math.isfinite(score):
+                raise ValueError("non-finite HPS score")
+            r.hps_edge = score
+
+    def _cloud(self, r, seed):
+        with _timed(r, "cloud_generate", self.cloud_device):
+            r.cloud_called = True
+            r.image = self.cloud_fn(r.prompt, seed, None)
+            if r.image is None:
+                raise ValueError("missing cloud image")
+
+    @torch.no_grad()
+    def warmup(self, prompt, seed):
+        """Exercise every backend once regardless of the selected thresholds. Fail fast."""
+        r = RouteResult(prompt)
+        score, emb = self.complexity(prompt, r)
+        policies.decide(score, self.cascade_tau, self.band)
+        self._edge(r, seed, emb)
+        self._hps(r)
+        policies.resolve("cascade", r.hps_edge, self.hps_gate)
+        self._cloud(r, seed)
+
+    @torch.no_grad()
+    def __call__(self, prompt: str, seed: int = 0, *, strategy=None, random_cloud=None) -> RouteResult:
+        strategy = strategy or self.mode
+        if strategy not in ("edge", "cloud", "random", "direct", "cascade"):
+            raise ValueError(strategy)
+        r = RouteResult(prompt)
         t0 = time.perf_counter()
-        p, emb = None, None
-        if self.mode == "edge":
-            decision = "edge"
-        elif self.mode == "cloud":
-            decision = "cloud"
-        elif self.mode == "random":
-            decision = "cloud" if self.rng.random() < self.random_ratio else "edge"
-        elif self.mode == "router":
-            p, emb = self.complexity(prompt)
-            if self.cascade and abs(p - self.tau) < self.band:
-                decision = "cascade"
+        emb = None
+        try:
+            if strategy in ("direct", "cascade"):
+                score, emb = self.complexity(prompt, r)
+                cascade = strategy == "cascade"
+                r.decision = policies.decide(score, self.cascade_tau if cascade else self.tau,
+                                             self.band if cascade else 0.0)
+                r.score = score
+                if self.objective == "bce":
+                    r.prob = score
+            elif strategy == "random":
+                # Standalone legacy requests have no cohort. Both batch CLIs supply an exact mask.
+                if random_cloud is None:
+                    random_cloud = self.rng.random() < self.random_ratio
+                r.decision = "cloud" if random_cloud else "edge"
             else:
-                decision = "cloud" if p >= self.tau else "edge"
-        else:
-            raise ValueError(self.mode)
+                r.decision = strategy
 
-        hps = None
-        if decision == "edge":
-            img, route, cloud = self.edge_fn(prompt, seed, emb), "edge", False
-        elif decision == "cloud":
-            img, route, cloud = self.cloud_fn(prompt, seed, None), "cloud", True
-        else:
-            img = self.edge_fn(prompt, seed, emb)
-            hps = float(self.hps_scorer([img], [prompt])[0])
-            if hps < self.hps_gate:
-                img, route, cloud = self.cloud_fn(prompt, seed, None), "cascade_cloud", True
-            else:
-                route, cloud = "cascade_edge", False
-        return RouteResult(prompt, img, route, p, time.perf_counter() - t0, cloud, hps)
+            if r.decision == "cascade":
+                self._edge(r, seed, emb)
+                self._hps(r)
+            r.route = policies.resolve(r.decision, r.hps_edge, self.hps_gate)
+            if r.route == "edge":
+                self._edge(r, seed, emb)
+            elif r.route in ("cloud", "cascade_cloud"):
+                self._cloud(r, seed)
+        except Exception as exc:
+            r.fail(r.failed_stage or "router", exc)
+        r.latency_s = time.perf_counter() - t0
+        return r
+
+
+def _stats(values):
+    if not values:
+        return {"n": 0, "mean_s": None, "p50_s": None, "p95_s": None}
+    p50, p95 = np.percentile(values, [50, 95])
+    return {"n": len(values), "mean_s": sum(values) / len(values), "p50_s": float(p50), "p95_s": float(p95)}
 
 
 def summarize(results: list[RouteResult]) -> dict:
-    n = max(1, len(results))
-    routes = {}
-    for r in results:
-        routes[r.route] = routes.get(r.route, 0) + 1
-    lat = sorted(r.latency_s for r in results)
-    return {"n": len(results), "cloud_call_rate": sum(r.cloud_called for r in results) / n,
-            "avg_latency_s": sum(lat) / n, "p95_latency_s": lat[int(0.95 * (len(lat) - 1))] if lat else 0.0,
-            "routes": routes}
+    """Bill all attempts. Latency distributions condition on success and stage execution."""
+    n = len(results)
+    ok = [r for r in results if r.status == "ok"]
+    cloud_calls = sum(r.cloud_called for r in results)
+    latency = _stats([r.latency_s for r in ok])
+    routes = Counter(r.route for r in ok)
+    stages = ("edge_encode_s", "router_s", "edge_generate_s", "hps_s", "cloud_generate_s", "cloud_gpu_s")
+    gpu = [r.cloud_gpu_s for r in results if r.cloud_gpu_s is not None]
+    return {
+        "n": n, "successes": len(ok), "failures": n - len(ok), "failure_rate": (n - len(ok)) / max(n, 1),
+        "failed_stages": dict(Counter(r.failed_stage for r in results if r.status != "ok")),
+        "edge_calls": sum(r.edge_called for r in results), "hps_calls": sum(r.hps_called for r in results),
+        "cloud_calls": cloud_calls, "cloud_call_rate": cloud_calls / max(n, 1),
+        "direct_cloud_calls": sum(r.cloud_called and r.decision == "cloud" for r in results),
+        "cascade_cloud_calls": sum(r.cloud_called and r.decision == "cascade" for r in results),
+        "cloud_gpu_s": sum(gpu) if len(gpu) == cloud_calls else None,
+        "avg_latency_s": latency["mean_s"], "p50_latency_s": latency["p50_s"], "p95_latency_s": latency["p95_s"],
+        "routes": dict(routes),
+        "by_route": {route: _stats([r.latency_s for r in ok if r.route == route]) for route in routes},
+        "by_stage": {key: _stats([getattr(r, key) for r in ok if getattr(r, key) is not None]) for key in stages},
+    }

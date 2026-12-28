@@ -1,0 +1,67 @@
+{
+  "benchmark_commit": "4aa404212eb5d06e5adbcd9cee696c750d0d25a5",
+  "source_sha256": {
+    "examples/dataset/color_train.txt": "db5d3287027d453f8c977f0c7315f8a01a770f02f61fa54ae19406762982393f",
+    "examples/dataset/shape_train.txt": "451bdfccd330d4cf979d45664817be7959e89250b93d5c591cc562b858175a87",
+    "examples/dataset/texture_train.txt": "4846315c5972f9e9cc82e4833099e8ec2c28b999ca77269512715f3f56bde54f",
+    "examples/dataset/spatial_train.txt": "af14cdf2320057d98f94077e6211c2ddfaabfbb9e3842873657baabb17e00de6",
+    "examples/dataset/non_spatial_train.txt": "dbac5a9ec83204dcd0c3538a12d3212e2ce66db6f7ba45b49a1d869b2d3f2430",
+    "examples/dataset/complex_train.txt": "d214ac45cb3c5307dd14a144c8c69aa5ffdcc7be74ff71b5dac989f8ca9f924b",
+    "examples/dataset/numeracy_train.txt": "f66bb8708cb0be23c0406e14d892b25661b2b71e3e72abddc79c38466ab629c6",
+    "examples/dataset/3d_spatial_train.txt": "0bba7e9ad31b0ce7908f6cbf2426a4b7ef6e8b841c1b737d0ad2d5b8e688dd93",
+    "examples/dataset/color_val.txt": "1634259756dbc77d13093d907d414480080ec9790a8c97ad09efaea7b2534f2d",
+    "examples/dataset/shape_val.txt": "37e1a276906c7ea9516cbd7ac8501be896006c0c17ca7344f260562834455bae",
+    "examples/dataset/texture_val.txt": "fbb5363515b4a28009e360afaaaf389d2dd2289e50dbb0c6ef4ea0c7fe4f3d4f",
+    "examples/dataset/spatial_val.txt": "8707a1d7e42ce3002d95363cf55f74bd043c843ae27108f5125aaaa7840ca988",
+    "examples/dataset/non_spatial_val.txt": "04c56cc9ac441dc9ea6c5157652058bd1635b5308526dd31bb29a1caab9a758d",
+    "examples/dataset/complex_val.txt": "1b808018b8d9916db3d47d5aa2ef18377a3549a56901a474156f799824cdf3b4",
+    "examples/dataset/numeracy_val.txt": "dad8df141604b70ba7554bec724e3db0a80023680769b5c514854ea2d2527bbe",
+    "examples/dataset/3d_spatial_val.txt": "c9953597315f36a5fcb41291bb19bdc6ab5f64a0fa760d691b4854a73f5d1fe9"
+  },
+  "source_map_sha256": "47ea3b436cee0a9c77315b359121f83c528616dc807d9b9f4fe81687d33382a7",
+  "original_inventory_sha256": "69da871d8d12d3fe73ceacb807b9f478fe25e1db00f2aca84c3a919b7bedfa36",
+  "v1_inventory_sha256": "52b11759f2f62e439f210ed4eb84dadb8215063c507442bbc3235526e04a16c6",
+  "version": 3,
+  "inventory_sha256": "5865599fc2ce88d9456c5f38f35716c5df1192c09745b8d1f8209bd25f305732",
+  "dataset_seed": 42,
+  "generation_seeds": [
+    701,
+    702,
+    703,
+    704
+  ],
+  "categories": [
+    "color",
+    "shape",
+    "texture",
+    "spatial",
+    "non_spatial",
+    "complex",
+    "numeracy",
+    "3d_spatial"
+  ],
+  "per_category": 70,
+  "pilot_per_category": 10,
+  "split_counts": {
+    "train": 392,
+    "dev": 84,
+    "calib": 84,
+    "test": 2400
+  },
+  "test_excluded": 340,
+  "official_idx": "Zero-based line in category_train.txt or, for test, category_val.txt.",
+  "group_rule": [
+    "NFKC, casefold, punctuation/whitespace to spaces, remove a/an/the.",
+    "Same token multiset, or unordered arguments for the same spatial family (horizontal, vertical, adjacent, depth).",
+    "One token insertion/deletion with >=5 tokens remaining, or one substitution at length >=8.",
+    "Transitive closure over all train and val lines. V1 IDs hash the smallest prompt_id in each component (SHA256, first 20 hex digits).",
+    "V2 also equates 'on top of' and 'on', retaining the matching val group ID.",
+    "V3 lowers the one-substitution minimum to 6 tokens for complex pairs only. Repair affected V1 slots in the original shuffle order."
+  ],
+  "latency_seed": 20261225,
+  "latency_per_category": 12,
+  "latency_sha256": "b0c66d9e884b65334b4c40aaaba3cc27494233f951a8603e1d04a6d98c9ac2d2",
+  "latency_rule": "Independent Python Random.sample per category in listed order, sorted by official_idx.",
+  "sampling_table_sha256": "fc1163c4aebb63e8718598cc12a73b780fd26d77dcfbc898c9655cd6de0d8578",
+  "isolation_audit_sha256": "9b2008e5515c8874747093c7ffe63d58dde88276b6f50438d4156b61300d6329"
+}

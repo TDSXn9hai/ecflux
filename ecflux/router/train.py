@@ -1,4 +1,4 @@
-"""判别器训练（BCE，参考 Hybrid LLM / RouteLLM）与云端预算约束下的阈值校准。"""
+"""BCE 判别器和收益回归训练，以及旧入口使用的阈值校准。"""
 
 import logging
 
@@ -11,43 +11,96 @@ from .model import ComplexityRouter
 logger = logging.getLogger("ecflux")
 
 
-def train_router(model: ComplexityRouter, x_tr, y_tr, x_va, y_va, cfg: dict):
-    opt = torch.optim.AdamW(model.parameters(), lr=float(cfg.get("lr", 1e-3)), weight_decay=float(cfg.get("wd", 1e-2)))
-    pos = y_tr.float().mean().clamp(1e-3, 1 - 1e-3)
-    pos_weight = ((1 - pos) / pos) if cfg.get("balance", True) else torch.tensor(1.0)
+def train_router(model: ComplexityRouter, x_tr, y_tr, x_va, y_va, cfg: dict, *, objective="bce"):
+    """只用验证集选轮次，同分保留最早轮次。回归的 y 为未缩放的 gap。"""
+    if objective not in ("bce", "regression"):
+        raise ValueError(f"unknown objective {objective!r}")
     bs, epochs = int(cfg.get("batch_size", 128)), int(cfg.get("epochs", 30))
-    best, best_state = -1.0, None
+    if not len(x_tr) or not len(x_va) or bs <= 0 or epochs <= 0:
+        raise ValueError("train and dev must be nonempty, batch_size and epochs must be positive")
+    opt = torch.optim.AdamW(model.parameters(), lr=float(cfg.get("lr", 1e-3)), weight_decay=float(cfg.get("wd", 1e-2)))
+    y_tr, y_va = y_tr.float(), y_va.float()
+    if objective == "bce":
+        pos = y_tr.mean().clamp(1e-3, 1 - 1e-3)
+        pos_weight = ((1 - pos) / pos) if cfg.get("balance", True) else None
+        loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
+        dev_labels = y_va.cpu().numpy()
+        metric = "auroc" if dev_labels.min() != dev_labels.max() else "bce"
+    else:
+        loss_fn = torch.nn.MSELoss()
+        metric = "mse"
+    best, best_state = None, None
     g = torch.Generator().manual_seed(int(cfg.get("seed", 0)))
-    for ep in range(epochs):
+    for ep in range(1, epochs + 1):
         model.train()
         perm = torch.randperm(len(x_tr), generator=g)
         for i in range(0, len(perm), bs):
             idx = perm[i:i + bs]
-            loss = F.binary_cross_entropy_with_logits(model(x_tr[idx]), y_tr[idx].float(), pos_weight=pos_weight)
+            loss = loss_fn(model(x_tr[idx]), y_tr[idx])
             opt.zero_grad()
             loss.backward()
             opt.step()
         model.eval()
-        p = model.prob(x_va).numpy()
-        auc = roc_auc(y_va.numpy(), p)
-        if auc > best:
-            best, best_state = auc, {k: v.clone() for k, v in model.state_dict().items()}
-        if ep % max(1, epochs // 10) == 0 or ep == epochs - 1:
-            logger.info(f"[router] epoch {ep} loss={loss.item():.4f} val_auc={auc:.4f}")
-    if best_state is not None:
-        model.load_state_dict(best_state)
+        with torch.no_grad():
+            raw = model(x_va)
+            if not torch.isfinite(raw).all() or not torch.isfinite(loss):
+                raise ValueError(f"non-finite router output or loss at epoch {ep}")
+            if metric == "auroc":
+                value = roc_auc(dev_labels, raw.sigmoid().cpu().numpy())
+            elif metric == "bce":
+                value = F.binary_cross_entropy_with_logits(raw, y_va).item()
+            else:
+                value = F.mse_loss(raw, y_va).item()
+        if not np.isfinite(value):
+            raise ValueError(f"non-finite dev {metric} at epoch {ep}")
+        if best is None or (value > best if metric == "auroc" else value < best):
+            best, best_epoch = value, ep
+            best_state = {k: v.clone() for k, v in model.state_dict().items()}
+        if ep % max(1, epochs // 10) == 0 or ep == epochs:
+            logger.info(f"[router] epoch {ep} loss={loss.item():.4f} dev_{metric}={value:.4f}")
+    model.load_state_dict(best_state)
+    model.extra = {"objective": objective, "selection": {
+        "split": "dev", "metric": metric, "mode": "max" if metric == "auroc" else "min",
+        "epoch": best_epoch, "value": best,
+    }}
     return best
 
 
+def _ranks(values: np.ndarray) -> np.ndarray:
+    """从 1 起算，并列值取平均秩。"""
+    _, inverse, counts = np.unique(values, return_inverse=True, return_counts=True)
+    return (counts.cumsum() - (counts - 1) / 2)[inverse]
+
+
 def roc_auc(y: np.ndarray, p: np.ndarray) -> float:
-    if y.min() == y.max():
+    if not len(y) or y.min() == y.max():
         return float("nan")
-    order = np.argsort(p)
-    ranks = np.empty(len(p))
-    ranks[order] = np.arange(1, len(p) + 1)
+    ranks = _ranks(p)
     n1 = y.sum()
     n0 = len(y) - n1
     return float((ranks[y == 1].sum() - n1 * (n1 + 1) / 2) / (n0 * n1))
+
+
+def spearman(scores: np.ndarray, gap: np.ndarray) -> float | None:
+    """并列值取平均秩，常量序列的秩相关记为 JSON null。"""
+    if not len(scores) or not np.ptp(scores) or not np.ptp(gap):
+        return None
+    return float(np.corrcoef(_ranks(scores), _ranks(gap))[0, 1])
+
+
+def classification_metrics(target: np.ndarray, scores: np.ndarray, threshold: float) -> dict:
+    auc = roc_auc(target, scores)
+    report = classification_report(target, scores, threshold)
+    return {"auroc": auc if np.isfinite(auc) else None,
+            **{k: report[k] for k in ("accuracy", "precision", "recall", "f1", "specificity")}}
+
+
+def dev_metrics(objective: str, target: np.ndarray, scores: np.ndarray) -> dict:
+    if objective == "bce":
+        return classification_metrics(target, scores, 0.5)
+    diff = scores.astype(np.float64) - target
+    return {"mse": float(np.mean(diff ** 2)), "mae": float(np.mean(np.abs(diff))),
+            "spearman": spearman(scores, target)}
 
 
 def classification_report(y: np.ndarray, p: np.ndarray, tau: float) -> dict:

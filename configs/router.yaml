@@ -1,7 +1,7 @@
 _base_: base.yaml
 # 4.4 任务复杂度判别器与端云协同
 labels:
-  weights: {clip: 1.0, hps: 1.0, geneval: 1.0}
+  weights: {clip: 1.0, hps: 1.0, geneval: 1.0, t2icompbench: 1.0}
   norm: zscore
   threshold: 0.0                  # gap > threshold -> 复杂
   threshold_mode: value           # value / quantile

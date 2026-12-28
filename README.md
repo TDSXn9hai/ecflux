@@ -293,3 +293,15 @@ python tests/real_weights_check.py weights/FLUX.2-klein-base-4B   # 真实 4B Di
 另外在 CPU 上单独验证过：Qwen3-4B 文本编码（输出 `(B, L, 7680)`）、CLIP Score、HPSv2.1 打分、FID（离线加载 Inception）。
 
 没有验证的部分（需要 GPU 或 9B 权重）：9B 教师、24GB 显存下的实际占用、训练收敛效果。
+
+## 11. 路由实验（2026-12）
+
+研究内容三的正式端云路由实验已完成。实现包含冻结拆分、配对生成、逐图评分、18 个路由模型、
+固定预算回放、同调用数随机对照、级联策略和双卡时延实测，详见
+[`ROUTER_EXPERIMENT.md`](ROUTER_EXPERIMENT.md) 与
+[`outputs/router_20261225/RESULTS.md`](outputs/router_20261225/RESULTS.md)。
+
+- 30% 名义预算下，直接 BCE 路由和 HPS 级联均优于同实际云调用数的随机分配。
+- 路由模型、冻结特征、回放和归一化逐图分数存放于
+  <https://huggingface.co/TDSXn9hai/ecflux> 的 `router_20261225/`。
+- 路由相关单元测试与集成测试共 161 项，均可在 CPU 上运行。
