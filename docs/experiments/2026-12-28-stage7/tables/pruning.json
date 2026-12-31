@@ -1,0 +1,1363 @@
+{
+  "pruning_root": "pruning/full/s681_m4",
+  "seed": 681,
+  "pruning": {
+    "P": {
+      "arm": "P",
+      "attempted_steps": 12000,
+      "params_final": 2891348480,
+      "rejected_rounds": 0,
+      "retained_full_budget": true,
+      "seed": 681,
+      "smoke": false,
+      "target_met": true,
+      "target_params": 2891348480,
+      "tolerance": 0.005,
+      "trained_steps": 12000,
+      "params_delta": 0,
+      "relative_error": 0.0,
+      "retained_fraction": 1.0,
+      "removed_single_blocks": [
+        6,
+        8,
+        10,
+        13
+      ],
+      "initial": {
+        "trained_steps": 2000,
+        "score": 17.259401665069163,
+        "hps_abs": 0.2678830660134554,
+        "hps": 0.01989053837954996,
+        "drift_chunk": 1,
+        "drift_delta": {
+          "hps_drop": 0.014786450564861275,
+          "traj_vs_orig": 11.140269411262125
+        },
+        "cumulative": {
+          "traj_velocity_mse": 0.0,
+          "hps": 0.0
+        }
+      },
+      "rounds": [
+        {
+          "trained_steps": 4000,
+          "score": 25.76172393746674,
+          "hps_abs": 0.2515402743220329,
+          "hps": 0.03623333007097246,
+          "drift_chunk": 2,
+          "drift_delta": {
+            "hps_drop": 0.03249955780804159,
+            "traj_vs_orig": 18.469520380022004
+          },
+          "cumulative": {
+            "traj_velocity_mse": 8.502322272397578,
+            "hps": 0.016342791691422498
+          },
+          "round": 1,
+          "status": "high",
+          "rejected": false,
+          "params": 3065469440,
+          "delta": 8.502322272397578,
+          "rates": {
+            "G1": 0.05,
+            "G2": 0.2,
+            "G3": 0.2,
+            "G4": 0.1,
+            "G5": 0.05,
+            "G6": 0.1
+          },
+          "attempted_steps": 4000,
+          "retained_steps": 4000,
+          "retained_round": 1
+        },
+        {
+          "trained_steps": 6000,
+          "score": 25.57056685909629,
+          "hps_abs": 0.2521292183548212,
+          "hps": 0.03564438603818415,
+          "drift_chunk": 3,
+          "drift_delta": {
+            "hps_drop": 0.031152939274907088,
+            "traj_vs_orig": 17.697288127383217
+          },
+          "cumulative": {
+            "traj_velocity_mse": 8.311165194027126,
+            "hps": 0.01575384765863419
+          },
+          "round": 2,
+          "status": "low",
+          "rejected": false,
+          "params": 3028900352,
+          "delta": -0.19115707837045193,
+          "rates": {
+            "G1": 0.055801185742861505,
+            "G2": 0.22320474297144602,
+            "G3": 0.22320474297144602,
+            "G4": 0.11160237148572301,
+            "G5": 0.055801185742861505,
+            "G6": 0.11160237148572301
+          },
+          "attempted_steps": 6000,
+          "retained_steps": 6000,
+          "retained_round": 2
+        },
+        {
+          "trained_steps": 8000,
+          "score": 25.26269832625985,
+          "hps_abs": 0.25103180676698683,
+          "hps": 0.036741797626018535,
+          "drift_chunk": 4,
+          "drift_delta": {
+            "hps_drop": 0.032297397628426594,
+            "traj_vs_orig": 17.24715140881017
+          },
+          "cumulative": {
+            "traj_velocity_mse": 8.003296661190689,
+            "hps": 0.016851259246468575
+          },
+          "round": 3,
+          "status": "low",
+          "rejected": false,
+          "params": 2999261696,
+          "delta": -0.3078685328364372,
+          "rates": {
+            "G1": 0.0622754466061866,
+            "G2": 0.2491017864247464,
+            "G3": 0.2491017864247464,
+            "G4": 0.1245508932123732,
+            "G5": 0.0622754466061866,
+            "G6": 0.1245508932123732
+          },
+          "attempted_steps": 8000,
+          "retained_steps": 8000,
+          "retained_round": 3
+        },
+        {
+          "trained_steps": 10000,
+          "score": 26.285413154400885,
+          "hps_abs": 0.25074571259319783,
+          "hps": 0.03702789179980753,
+          "drift_chunk": 5,
+          "drift_delta": {
+            "hps_drop": 0.03320143282413479,
+            "traj_vs_orig": 17.615968097234145
+          },
+          "cumulative": {
+            "traj_velocity_mse": 9.026011489331722,
+            "hps": 0.017137353420257573
+          },
+          "round": 4,
+          "status": "mid",
+          "rejected": false,
+          "params": 2937723392,
+          "delta": 1.0227148281410336,
+          "rates": {
+            "G1": 0.06950087526582945,
+            "G2": 0.2780035010633178,
+            "G3": 0.2780035010633178,
+            "G4": 0.1390017505316589,
+            "G5": 0.06950087526582945,
+            "G6": 0.1390017505316589
+          },
+          "attempted_steps": 10000,
+          "retained_steps": 10000,
+          "retained_round": 4
+        },
+        {
+          "trained_steps": 12000,
+          "score": 26.91598284058273,
+          "hps_abs": 0.2538704201579094,
+          "hps": 0.03390318423509597,
+          "drift_chunk": 6,
+          "drift_delta": {
+            "hps_drop": 0.029433581903576866,
+            "traj_vs_orig": 17.820525707211345
+          },
+          "cumulative": {
+            "traj_velocity_mse": 9.656581175513566,
+            "hps": 0.014012645855546013
+          },
+          "round": 5,
+          "status": "low",
+          "rejected": false,
+          "params": 2891348480,
+          "delta": 0.6305696861818433,
+          "rates": {
+            "G1": 0.07756462499999996,
+            "G2": 0.3102584999999998,
+            "G3": 0.3102584999999998,
+            "G4": 0.1551292499999999,
+            "G5": 0.07756462499999996,
+            "G6": 0.1551292499999999
+          },
+          "attempted_steps": 12000,
+          "retained_steps": 12000,
+          "retained_round": 5
+        }
+      ],
+      "final": {
+        "trained_steps": 12000,
+        "score": 26.91598284058273,
+        "hps_abs": 0.2538704201579094,
+        "hps": 0.03390318423509597,
+        "drift_chunk": 6,
+        "drift_delta": {
+          "hps_drop": 0.029433581903576866,
+          "traj_vs_orig": 17.820525707211345
+        },
+        "cumulative": {
+          "traj_velocity_mse": 9.656581175513566,
+          "hps": 0.014012645855546013
+        }
+      },
+      "params_orig": 3875544576,
+      "gate_limits": null
+    },
+    "D": {
+      "arm": "D",
+      "attempted_steps": 12000,
+      "params_final": 2891348480,
+      "rejected_rounds": 0,
+      "retained_full_budget": true,
+      "seed": 681,
+      "smoke": false,
+      "target_met": true,
+      "target_params": 2891348480,
+      "tolerance": 0.005,
+      "trained_steps": 12000,
+      "params_delta": 0,
+      "relative_error": 0.0,
+      "retained_fraction": 1.0,
+      "removed_single_blocks": [
+        6,
+        8,
+        10,
+        13
+      ],
+      "initial": {
+        "trained_steps": 2000,
+        "score": 17.176264487206936,
+        "hps_abs": 0.26573668263852596,
+        "hps": 0.02203692175447941,
+        "drift_chunk": 1,
+        "drift_delta": {
+          "hps_drop": 0.016932833939790726,
+          "traj_vs_orig": 11.057132233399898
+        },
+        "cumulative": {
+          "traj_velocity_mse": 0.0,
+          "hps": 0.0
+        },
+        "ref_ckpt": 1,
+        "traj_ref": 14.288262254558504,
+        "hps_ref": 0.016932833939790726
+      },
+      "rounds": [
+        {
+          "trained_steps": 4000,
+          "score": 25.586236901581287,
+          "hps_abs": 0.2519296034425497,
+          "hps": 0.035844000950455646,
+          "drift_chunk": 2,
+          "drift_delta": {
+            "hps_drop": 0.03211022868752478,
+            "traj_vs_orig": 18.29403334413655
+          },
+          "cumulative": {
+            "traj_velocity_mse": 8.409972414374352,
+            "hps": 0.013807079195976235
+          },
+          "ref_ckpt": 2,
+          "traj_ref": 21.571695148013532,
+          "hps_ref": 0.03211022868752478,
+          "round": 1,
+          "status": "mid",
+          "rejected": false,
+          "params": 3065469440,
+          "delta": 8.409972414374352,
+          "rates": {
+            "G1": 0.05,
+            "G2": 0.2,
+            "G3": 0.2,
+            "G4": 0.1,
+            "G5": 0.05,
+            "G6": 0.1
+          },
+          "attempted_steps": 4000,
+          "gate_deltas": {
+            "traj_ref": 7.2834328934550285,
+            "hps_ref": 0.015177394747734052
+          },
+          "gate_cumulative": {
+            "traj_ref": 7.2834328934550285,
+            "hps_ref": 0.015177394747734052
+          },
+          "exceeded": [],
+          "retained_steps": 4000,
+          "retained_round": 1,
+          "retained_gate_cumulative": {
+            "traj_ref": 7.2834328934550285,
+            "hps_ref": 0.015177394747734052
+          }
+        },
+        {
+          "trained_steps": 6000,
+          "score": 24.496454200707376,
+          "hps_abs": 0.25589647859334946,
+          "hps": 0.0318771257996559,
+          "drift_chunk": 3,
+          "drift_delta": {
+            "hps_drop": 0.02738567903637884,
+            "traj_vs_orig": 16.623175468994305
+          },
+          "cumulative": {
+            "traj_velocity_mse": 7.32018971350044,
+            "hps": 0.009840204045176493
+          },
+          "ref_ckpt": 3,
+          "traj_ref": 20.28992115519941,
+          "hps_ref": 0.02738567903637884,
+          "round": 2,
+          "status": "low",
+          "rejected": false,
+          "params": 3060972032,
+          "delta": -1.0897827008739114,
+          "rates": {
+            "G1": 0.051000000000000004,
+            "G2": 0.20400000000000001,
+            "G3": 0.20400000000000001,
+            "G4": 0.10200000000000001,
+            "G5": 0.051000000000000004,
+            "G6": 0.10200000000000001
+          },
+          "attempted_steps": 6000,
+          "gate_deltas": {
+            "traj_ref": -1.2817739928141236,
+            "hps_ref": -0.004724549651145937
+          },
+          "gate_cumulative": {
+            "traj_ref": 6.001658900640905,
+            "hps_ref": 0.010452845096588115
+          },
+          "exceeded": [],
+          "retained_steps": 6000,
+          "retained_round": 2,
+          "retained_gate_cumulative": {
+            "traj_ref": 6.001658900640905,
+            "hps_ref": 0.010452845096588115
+          }
+        },
+        {
+          "trained_steps": 8000,
+          "score": 25.10748424101621,
+          "hps_abs": 0.252816646322608,
+          "hps": 0.03495695807039739,
+          "drift_chunk": 4,
+          "drift_delta": {
+            "hps_drop": 0.03051255807280545,
+            "traj_vs_orig": 17.091937323566526
+          },
+          "cumulative": {
+            "traj_velocity_mse": 7.931219753809273,
+            "hps": 0.012920036315917982
+          },
+          "ref_ckpt": 4,
+          "traj_ref": 20.70818216074258,
+          "hps_ref": 0.03051255807280545,
+          "round": 3,
+          "status": "low",
+          "rejected": false,
+          "params": 3015481856,
+          "delta": 0.6110300403088331,
+          "rates": {
+            "G1": 0.05865,
+            "G2": 0.2346,
+            "G3": 0.2346,
+            "G4": 0.1173,
+            "G5": 0.05865,
+            "G6": 0.1173
+          },
+          "attempted_steps": 8000,
+          "gate_deltas": {
+            "traj_ref": 0.41826100554317236,
+            "hps_ref": 0.003126879036426611
+          },
+          "gate_cumulative": {
+            "traj_ref": 6.419919906184077,
+            "hps_ref": 0.013579724133014726
+          },
+          "exceeded": [],
+          "retained_steps": 8000,
+          "retained_round": 3,
+          "retained_gate_cumulative": {
+            "traj_ref": 6.419919906184077,
+            "hps_ref": 0.013579724133014726
+          }
+        },
+        {
+          "trained_steps": 10000,
+          "score": 26.251863418146968,
+          "hps_abs": 0.25116661593317985,
+          "hps": 0.03660698845982552,
+          "drift_chunk": 5,
+          "drift_delta": {
+            "hps_drop": 0.032780529484152776,
+            "traj_vs_orig": 17.582418360980228
+          },
+          "cumulative": {
+            "traj_velocity_mse": 9.075598930940032,
+            "hps": 0.014570066705346107
+          },
+          "ref_ckpt": 5,
+          "traj_ref": 20.999577078036964,
+          "hps_ref": 0.032780529484152776,
+          "round": 4,
+          "status": "low",
+          "rejected": false,
+          "params": 2948192768,
+          "delta": 1.1443791771307588,
+          "rates": {
+            "G1": 0.0674475,
+            "G2": 0.26979,
+            "G3": 0.26979,
+            "G4": 0.134895,
+            "G5": 0.0674475,
+            "G6": 0.134895
+          },
+          "attempted_steps": 10000,
+          "gate_deltas": {
+            "traj_ref": 0.29139491729438305,
+            "hps_ref": 0.002267971411347325
+          },
+          "gate_cumulative": {
+            "traj_ref": 6.71131482347846,
+            "hps_ref": 0.01584769554436205
+          },
+          "exceeded": [],
+          "retained_steps": 10000,
+          "retained_round": 4,
+          "retained_gate_cumulative": {
+            "traj_ref": 6.71131482347846,
+            "hps_ref": 0.01584769554436205
+          }
+        },
+        {
+          "trained_steps": 12000,
+          "score": 27.011730927042663,
+          "hps_abs": 0.2532929315418005,
+          "hps": 0.034480672851204874,
+          "drift_chunk": 6,
+          "drift_delta": {
+            "hps_drop": 0.030011070519685767,
+            "traj_vs_orig": 17.91627379367128
+          },
+          "cumulative": {
+            "traj_velocity_mse": 9.835466439835727,
+            "hps": 0.012443751096725464
+          },
+          "ref_ckpt": 6,
+          "traj_ref": 21.49644843302667,
+          "hps_ref": 0.030011070519685767,
+          "round": 5,
+          "status": "low",
+          "rejected": false,
+          "params": 2891348480,
+          "delta": 0.7598675088956952,
+          "rates": {
+            "G1": 0.07756462499999998,
+            "G2": 0.31025849999999994,
+            "G3": 0.31025849999999994,
+            "G4": 0.15512924999999997,
+            "G5": 0.07756462499999998,
+            "G6": 0.15512924999999997
+          },
+          "attempted_steps": 12000,
+          "gate_deltas": {
+            "traj_ref": 0.49687135498970747,
+            "hps_ref": -0.0027694589644670087
+          },
+          "gate_cumulative": {
+            "traj_ref": 7.208186178468168,
+            "hps_ref": 0.013078236579895042
+          },
+          "exceeded": [],
+          "retained_steps": 12000,
+          "retained_round": 5,
+          "retained_gate_cumulative": {
+            "traj_ref": 7.208186178468168,
+            "hps_ref": 0.013078236579895042
+          }
+        }
+      ],
+      "final": {
+        "trained_steps": 12000,
+        "score": 27.011730927042663,
+        "hps_abs": 0.2532929315418005,
+        "hps": 0.034480672851204874,
+        "drift_chunk": 6,
+        "drift_delta": {
+          "hps_drop": 0.030011070519685767,
+          "traj_vs_orig": 17.91627379367128
+        },
+        "cumulative": {
+          "traj_velocity_mse": 9.835466439835727,
+          "hps": 0.012443751096725464
+        },
+        "ref_ckpt": 6,
+        "traj_ref": 21.49644843302667,
+        "hps_ref": 0.030011070519685767,
+        "gate_cumulative": {
+          "traj_ref": 7.208186178468168,
+          "hps_ref": 0.013078236579895042
+        }
+      },
+      "params_orig": 3875544576,
+      "gate_limits": {
+        "traj_ref": {
+          "low": 3.45,
+          "high": 15.1,
+          "cumulative": 15.1
+        },
+        "hps_ref": {
+          "low": 0.004,
+          "high": 0.0173,
+          "cumulative": 0.0173
+        }
+      }
+    },
+    "F": {
+      "arm": "F",
+      "attempted_steps": 12000,
+      "params_final": 2891348480,
+      "rejected_rounds": 0,
+      "retained_full_budget": true,
+      "seed": 681,
+      "smoke": false,
+      "target_met": true,
+      "target_params": 2891348480,
+      "tolerance": 0.005,
+      "trained_steps": 12000,
+      "params_delta": 0,
+      "relative_error": 0.0,
+      "retained_fraction": 1.0,
+      "removed_single_blocks": [
+        6,
+        8,
+        10,
+        13
+      ],
+      "initial": {
+        "trained_steps": 2000,
+        "score": 17.249849252402782,
+        "hps_abs": 0.2666871725022793,
+        "hps": 0.021086431890726065,
+        "drift_chunk": 1,
+        "drift_delta": {
+          "hps_drop": 0.01598234407603738,
+          "traj_vs_orig": 11.130716998595744
+        },
+        "cumulative": {
+          "traj_velocity_mse": 0.0,
+          "hps": 0.0
+        }
+      },
+      "rounds": [
+        {
+          "trained_steps": 4000,
+          "score": 30.387551812455058,
+          "hps_abs": 0.2384066814184189,
+          "hps": 0.049366922974586475,
+          "drift_chunk": 2,
+          "drift_delta": {
+            "hps_drop": 0.04563315071165561,
+            "traj_vs_orig": 23.09534825501032
+          },
+          "cumulative": {
+            "traj_velocity_mse": 13.137702560052276,
+            "hps": 0.02828049108386041
+          },
+          "round": 1,
+          "status": "high",
+          "rejected": false,
+          "params": 2891348480,
+          "delta": 13.137702560052276,
+          "rates": {
+            "G1": 0.077564625,
+            "G2": 0.3102585,
+            "G3": 0.3102585,
+            "G4": 0.15512925,
+            "G5": 0.077564625,
+            "G6": 0.15512925
+          },
+          "attempted_steps": 4000,
+          "retained_steps": 4000,
+          "retained_round": 1
+        },
+        {
+          "trained_steps": 6000,
+          "score": 28.220438826829195,
+          "hps_abs": 0.24547032207250596,
+          "hps": 0.0423032823204994,
+          "drift_chunk": 3,
+          "drift_delta": {
+            "hps_drop": 0.03781183555722234,
+            "traj_vs_orig": 20.347160095116124
+          },
+          "cumulative": {
+            "traj_velocity_mse": 10.970589574426413,
+            "hps": 0.021216850429773337
+          },
+          "round": 2,
+          "status": "low",
+          "rejected": false,
+          "params": 2891348480,
+          "delta": -2.167112985625863,
+          "rates": {
+            "G1": 0.077564625,
+            "G2": 0.3102585,
+            "G3": 0.3102585,
+            "G4": 0.15512925,
+            "G5": 0.077564625,
+            "G6": 0.15512925
+          },
+          "attempted_steps": 6000,
+          "retained_steps": 6000,
+          "retained_round": 2
+        },
+        {
+          "trained_steps": 8000,
+          "score": 27.1509974822402,
+          "hps_abs": 0.2478021112829447,
+          "hps": 0.03997149311006068,
+          "drift_chunk": 4,
+          "drift_delta": {
+            "hps_drop": 0.03552709311246874,
+            "traj_vs_orig": 19.135450564790517
+          },
+          "cumulative": {
+            "traj_velocity_mse": 9.901148229837418,
+            "hps": 0.018885061219334615
+          },
+          "round": 3,
+          "status": "low",
+          "rejected": false,
+          "params": 2891348480,
+          "delta": -1.069441344588995,
+          "rates": {
+            "G1": 0.077564625,
+            "G2": 0.3102585,
+            "G3": 0.3102585,
+            "G4": 0.15512925,
+            "G5": 0.077564625,
+            "G6": 0.15512925
+          },
+          "attempted_steps": 8000,
+          "retained_steps": 8000,
+          "retained_round": 3
+        },
+        {
+          "trained_steps": 10000,
+          "score": 26.406945674680173,
+          "hps_abs": 0.2495475149899721,
+          "hps": 0.038226089403033264,
+          "drift_chunk": 5,
+          "drift_delta": {
+            "hps_drop": 0.03439963042736052,
+            "traj_vs_orig": 17.737500617513433
+          },
+          "cumulative": {
+            "traj_velocity_mse": 9.157096422277391,
+            "hps": 0.0171396575123072
+          },
+          "round": 4,
+          "status": "low",
+          "rejected": false,
+          "params": 2891348480,
+          "delta": -0.7440518075600266,
+          "rates": {
+            "G1": 0.077564625,
+            "G2": 0.3102585,
+            "G3": 0.3102585,
+            "G4": 0.15512925,
+            "G5": 0.077564625,
+            "G6": 0.15512925
+          },
+          "attempted_steps": 10000,
+          "retained_steps": 10000,
+          "retained_round": 4
+        },
+        {
+          "trained_steps": 12000,
+          "score": 26.371339987963438,
+          "hps_abs": 0.25438696548342704,
+          "hps": 0.033386638909578326,
+          "drift_chunk": 6,
+          "drift_delta": {
+            "hps_drop": 0.02891703657805922,
+            "traj_vs_orig": 17.275882854592055
+          },
+          "cumulative": {
+            "traj_velocity_mse": 9.121490735560656,
+            "hps": 0.01230020701885226
+          },
+          "round": 5,
+          "status": "low",
+          "rejected": false,
+          "params": 2891348480,
+          "delta": -0.03560568671673536,
+          "rates": {
+            "G1": 0.077564625,
+            "G2": 0.3102585,
+            "G3": 0.3102585,
+            "G4": 0.15512925,
+            "G5": 0.077564625,
+            "G6": 0.15512925
+          },
+          "attempted_steps": 12000,
+          "retained_steps": 12000,
+          "retained_round": 5
+        }
+      ],
+      "final": {
+        "trained_steps": 12000,
+        "score": 26.371339987963438,
+        "hps_abs": 0.25438696548342704,
+        "hps": 0.033386638909578326,
+        "drift_chunk": 6,
+        "drift_delta": {
+          "hps_drop": 0.02891703657805922,
+          "traj_vs_orig": 17.275882854592055
+        },
+        "cumulative": {
+          "traj_velocity_mse": 9.121490735560656,
+          "hps": 0.01230020701885226
+        }
+      },
+      "params_orig": 3875544576,
+      "gate_limits": null
+    },
+    "P31": {
+      "arm": "P31",
+      "attempted_steps": 12000,
+      "params_final": 3120446464,
+      "rejected_rounds": 0,
+      "retained_full_budget": true,
+      "seed": 681,
+      "smoke": false,
+      "target_met": true,
+      "target_params": 3120446464,
+      "tolerance": 0.005,
+      "trained_steps": 12000,
+      "params_delta": 0,
+      "relative_error": 0.0,
+      "retained_fraction": 1.0,
+      "removed_single_blocks": [
+        6,
+        10
+      ],
+      "initial": {
+        "trained_steps": 2000,
+        "score": 13.89771779999137,
+        "hps_abs": 0.27644347310066225,
+        "hps": 0.011330131292343115,
+        "drift_chunk": 1,
+        "drift_delta": {
+          "hps_drop": 0.0062260434776544304,
+          "traj_vs_orig": 7.778585546184331
+        },
+        "cumulative": {
+          "traj_velocity_mse": 0.0,
+          "hps": 0.0
+        }
+      },
+      "rounds": [
+        {
+          "trained_steps": 4000,
+          "score": 22.660485259257257,
+          "hps_abs": 0.2561709187924862,
+          "hps": 0.031602685600519154,
+          "drift_chunk": 2,
+          "drift_delta": {
+            "hps_drop": 0.027868913337588286,
+            "traj_vs_orig": 15.36828170181252
+          },
+          "cumulative": {
+            "traj_velocity_mse": 8.762767459265888,
+            "hps": 0.02027255430817604
+          },
+          "round": 1,
+          "status": "high",
+          "rejected": false,
+          "params": 3299286016,
+          "delta": 8.762767459265888,
+          "rates": {
+            "G1": 0.05,
+            "G2": 0.2,
+            "G3": 0.2,
+            "G4": 0.1,
+            "G5": 0.05,
+            "G6": 0.1
+          },
+          "attempted_steps": 4000,
+          "retained_steps": 4000,
+          "retained_round": 1
+        },
+        {
+          "trained_steps": 6000,
+          "score": 22.334527354687452,
+          "hps_abs": 0.26097973354160786,
+          "hps": 0.026793870851397505,
+          "drift_chunk": 3,
+          "drift_delta": {
+            "hps_drop": 0.022302424088120443,
+            "traj_vs_orig": 14.46124862297438
+          },
+          "cumulative": {
+            "traj_velocity_mse": 8.436809554696083,
+            "hps": 0.01546373955905439
+          },
+          "round": 2,
+          "status": "low",
+          "rejected": false,
+          "params": 3261684736,
+          "delta": -0.32595790456980467,
+          "rates": {
+            "G1": 0.055801185742861505,
+            "G2": 0.22320474297144602,
+            "G3": 0.22320474297144602,
+            "G4": 0.11160237148572301,
+            "G5": 0.055801185742861505,
+            "G6": 0.11160237148572301
+          },
+          "attempted_steps": 6000,
+          "retained_steps": 6000,
+          "retained_round": 2
+        },
+        {
+          "trained_steps": 8000,
+          "score": 22.264715116471052,
+          "hps_abs": 0.25975748494267464,
+          "hps": 0.028016119450330723,
+          "drift_chunk": 4,
+          "drift_delta": {
+            "hps_drop": 0.023571719452738782,
+            "traj_vs_orig": 14.24916819902137
+          },
+          "cumulative": {
+            "traj_velocity_mse": 8.366997316479683,
+            "hps": 0.016685988157987608
+          },
+          "round": 3,
+          "status": "low",
+          "rejected": false,
+          "params": 3231013888,
+          "delta": -0.06981223821640015,
+          "rates": {
+            "G1": 0.0622754466061866,
+            "G2": 0.2491017864247464,
+            "G3": 0.2491017864247464,
+            "G4": 0.1245508932123732,
+            "G5": 0.0622754466061866,
+            "G6": 0.1245508932123732
+          },
+          "attempted_steps": 8000,
+          "retained_steps": 8000,
+          "retained_round": 3
+        },
+        {
+          "trained_steps": 10000,
+          "score": 23.588244705460966,
+          "hps_abs": 0.25868876583874223,
+          "hps": 0.029084838554263137,
+          "drift_chunk": 5,
+          "drift_delta": {
+            "hps_drop": 0.025258379578590395,
+            "traj_vs_orig": 14.918799648294225
+          },
+          "cumulative": {
+            "traj_velocity_mse": 9.690526905469596,
+            "hps": 0.017754707261920022
+          },
+          "round": 4,
+          "status": "mid",
+          "rejected": false,
+          "params": 3168148480,
+          "delta": 1.3235295889899135,
+          "rates": {
+            "G1": 0.06950087526582945,
+            "G2": 0.2780035010633178,
+            "G3": 0.2780035010633178,
+            "G4": 0.1390017505316589,
+            "G5": 0.06950087526582945,
+            "G6": 0.1390017505316589
+          },
+          "attempted_steps": 10000,
+          "retained_steps": 10000,
+          "retained_round": 4
+        },
+        {
+          "trained_steps": 12000,
+          "score": 24.281468838453293,
+          "hps_abs": 0.25986442863941195,
+          "hps": 0.027909175753593418,
+          "drift_chunk": 6,
+          "drift_delta": {
+            "hps_drop": 0.02343957342207431,
+            "traj_vs_orig": 15.18601170508191
+          },
+          "cumulative": {
+            "traj_velocity_mse": 10.383751038461924,
+            "hps": 0.016579044461250303
+          },
+          "round": 5,
+          "status": "low",
+          "rejected": false,
+          "params": 3120446464,
+          "delta": 0.6932241329923272,
+          "rates": {
+            "G1": 0.07756462499999996,
+            "G2": 0.3102584999999998,
+            "G3": 0.3102584999999998,
+            "G4": 0.1551292499999999,
+            "G5": 0.07756462499999996,
+            "G6": 0.1551292499999999
+          },
+          "attempted_steps": 12000,
+          "retained_steps": 12000,
+          "retained_round": 5
+        }
+      ],
+      "final": {
+        "trained_steps": 12000,
+        "score": 24.281468838453293,
+        "hps_abs": 0.25986442863941195,
+        "hps": 0.027909175753593418,
+        "drift_chunk": 6,
+        "drift_delta": {
+          "hps_drop": 0.02343957342207431,
+          "traj_vs_orig": 15.18601170508191
+        },
+        "cumulative": {
+          "traj_velocity_mse": 10.383751038461924,
+          "hps": 0.016579044461250303
+        }
+      },
+      "params_orig": 3875544576,
+      "gate_limits": null
+    }
+  },
+  "drift": {
+    "1": {
+      "chunk": 1,
+      "steps": 2000,
+      "hps_abs": 0.2826695165783167,
+      "traj_vs_orig": 6.119132253807038
+    },
+    "2": {
+      "chunk": 2,
+      "steps": 4000,
+      "hps_abs": 0.2840398321300745,
+      "traj_vs_orig": 7.292203557444736
+    },
+    "3": {
+      "chunk": 3,
+      "steps": 6000,
+      "hps_abs": 0.2832821576297283,
+      "traj_vs_orig": 7.8732787317130715
+    },
+    "4": {
+      "chunk": 4,
+      "steps": 8000,
+      "hps_abs": 0.2833292043954134,
+      "traj_vs_orig": 8.015546917449683
+    },
+    "5": {
+      "chunk": 5,
+      "steps": 10000,
+      "hps_abs": 0.2839471454173326,
+      "traj_vs_orig": 8.66944505716674
+    },
+    "6": {
+      "chunk": 6,
+      "steps": 12000,
+      "hps_abs": 0.28330400206148626,
+      "traj_vs_orig": 9.095457133371383
+    }
+  },
+  "comparisons": {
+    "prune_D-prune_P": {
+      "params_delta": 0,
+      "retained_steps_delta": 0,
+      "same_target_met": true
+    },
+    "prune_F-prune_P": {
+      "params_delta": 0,
+      "retained_steps_delta": 0,
+      "same_target_met": true
+    },
+    "prune_D-prune_F": {
+      "params_delta": 0,
+      "retained_steps_delta": 0,
+      "same_target_met": true
+    },
+    "prune_P31-prune_P": {
+      "params_delta": 229097984,
+      "retained_steps_delta": 0,
+      "same_target_met": false
+    }
+  },
+  "metrics": {
+    "geneval": {
+      "arms": {
+        "prune_P": {
+          "macro": 0.5810501289490652,
+          "ci95": [
+            0.55562487071513,
+            0.6055318057570385
+          ],
+          "categories": {
+            "color_attr": 0.39,
+            "colors": 0.7792553191489362,
+            "counting": 0.384375,
+            "position": 0.2625,
+            "single_object": 0.965625,
+            "two_object": 0.7045454545454546
+          }
+        },
+        "prune_D": {
+          "macro": 0.5774034225231034,
+          "ci95": [
+            0.552762490821334,
+            0.601920476932445
+          ],
+          "categories": {
+            "color_attr": 0.395,
+            "colors": 0.7712765957446809,
+            "counting": 0.375,
+            "position": 0.265,
+            "single_object": 0.96875,
+            "two_object": 0.6893939393939394
+          }
+        },
+        "prune_F": {
+          "macro": 0.5652906279103088,
+          "ci95": [
+            0.5410208518026004,
+            0.5894289302600473
+          ],
+          "categories": {
+            "color_attr": 0.3625,
+            "colors": 0.7712765957446809,
+            "counting": 0.35625,
+            "position": 0.28,
+            "single_object": 0.95,
+            "two_object": 0.6717171717171717
+          }
+        },
+        "prune_P31": {
+          "macro": 0.595349774339136,
+          "ci95": [
+            0.5695819945913032,
+            0.6206861774885378
+          ],
+          "categories": {
+            "color_attr": 0.4425,
+            "colors": 0.7925531914893617,
+            "counting": 0.403125,
+            "position": 0.2825,
+            "single_object": 0.946875,
+            "two_object": 0.7045454545454546
+          }
+        }
+      },
+      "contrasts": {
+        "prune_D-prune_P": {
+          "macro": -0.0036467064259617446,
+          "ci95": [
+            -0.020643001938713372,
+            0.013582059513575464
+          ],
+          "categories": {
+            "color_attr": 0.005,
+            "colors": -0.007978723404255319,
+            "counting": -0.009375,
+            "position": 0.0025,
+            "single_object": 0.003125,
+            "two_object": -0.015151515151515152
+          }
+        },
+        "prune_F-prune_P": {
+          "macro": -0.015759501038756358,
+          "ci95": [
+            -0.03508100788469804,
+            0.004160300925925906
+          ],
+          "categories": {
+            "color_attr": -0.0275,
+            "colors": -0.007978723404255319,
+            "counting": -0.028125,
+            "position": 0.0175,
+            "single_object": -0.015625,
+            "two_object": -0.03282828282828283
+          }
+        },
+        "prune_D-prune_F": {
+          "macro": 0.012112794612794615,
+          "ci95": [
+            -0.006645860757396663,
+            0.03120978568934021
+          ],
+          "categories": {
+            "color_attr": 0.0325,
+            "colors": 0.0,
+            "counting": 0.01875,
+            "position": -0.015,
+            "single_object": 0.01875,
+            "two_object": 0.017676767676767676
+          }
+        },
+        "prune_P31-prune_P": {
+          "macro": 0.014299645390070921,
+          "ci95": [
+            -0.004402645694533992,
+            0.03319249061985098
+          ],
+          "categories": {
+            "color_attr": 0.0525,
+            "colors": 0.013297872340425532,
+            "counting": 0.01875,
+            "position": 0.02,
+            "single_object": -0.01875,
+            "two_object": 0.0
+          }
+        }
+      }
+    },
+    "hps": {
+      "arms": {
+        "prune_P": {
+          "macro": 0.2536783117055893,
+          "ci95": [
+            0.2495527904778719,
+            0.2577964505571872
+          ],
+          "categories": {
+            "holdout": 0.2536783117055893
+          }
+        },
+        "prune_D": {
+          "macro": 0.2527440696209669,
+          "ci95": [
+            0.24878403949178754,
+            0.2568738399744034
+          ],
+          "categories": {
+            "holdout": 0.2527440696209669
+          }
+        },
+        "prune_F": {
+          "macro": 0.25583529643714426,
+          "ci95": [
+            0.2517829449772835,
+            0.2598802485764027
+          ],
+          "categories": {
+            "holdout": 0.25583529643714426
+          }
+        },
+        "prune_P31": {
+          "macro": 0.261666142642498,
+          "ci95": [
+            0.2572799396459013,
+            0.26601021813973785
+          ],
+          "categories": {
+            "holdout": 0.261666142642498
+          }
+        }
+      },
+      "contrasts": {
+        "prune_D-prune_P": {
+          "macro": -0.0009342420846223832,
+          "ci95": [
+            -0.002633753079921007,
+            0.0008020458556711667
+          ],
+          "categories": {
+            "holdout": -0.0009342420846223832
+          }
+        },
+        "prune_F-prune_P": {
+          "macro": 0.0021569847315549852,
+          "ci95": [
+            0.00019994380697608001,
+            0.004082115450873971
+          ],
+          "categories": {
+            "holdout": 0.0021569847315549852
+          }
+        },
+        "prune_D-prune_F": {
+          "macro": -0.003091226816177368,
+          "ci95": [
+            -0.00490214073844254,
+            -0.0012019286621361971
+          ],
+          "categories": {
+            "holdout": -0.003091226816177368
+          }
+        },
+        "prune_P31-prune_P": {
+          "macro": 0.007987830936908722,
+          "ci95": [
+            0.005881309516727924,
+            0.010076648179441691
+          ],
+          "categories": {
+            "holdout": 0.007987830936908722
+          }
+        }
+      }
+    },
+    "clip": {
+      "arms": {
+        "prune_P": {
+          "macro": 27.375739879608155,
+          "ci95": [
+            26.928937259435653,
+            27.82028208231926
+          ],
+          "categories": {
+            "holdout": 27.375739879608155
+          }
+        },
+        "prune_D": {
+          "macro": 27.46359697341919,
+          "ci95": [
+            27.024006516218186,
+            27.90908983540535
+          ],
+          "categories": {
+            "holdout": 27.46359697341919
+          }
+        },
+        "prune_F": {
+          "macro": 27.502025356292723,
+          "ci95": [
+            27.022142441272734,
+            27.979810445308686
+          ],
+          "categories": {
+            "holdout": 27.502025356292723
+          }
+        },
+        "prune_P31": {
+          "macro": 27.44136474609375,
+          "ci95": [
+            26.98664655661583,
+            27.88143939399719
+          ],
+          "categories": {
+            "holdout": 27.44136474609375
+          }
+        }
+      },
+      "contrasts": {
+        "prune_D-prune_P": {
+          "macro": 0.08785709381103515,
+          "ci95": [
+            -0.16873538589477538,
+            0.349467231273651
+          ],
+          "categories": {
+            "holdout": 0.08785709381103515
+          }
+        },
+        "prune_F-prune_P": {
+          "macro": 0.12628547668457032,
+          "ci95": [
+            -0.13195795822143555,
+            0.39632331109046937
+          ],
+          "categories": {
+            "holdout": 0.12628547668457032
+          }
+        },
+        "prune_D-prune_F": {
+          "macro": -0.03842838287353516,
+          "ci95": [
+            -0.3184202492237091,
+            0.2375541608333587
+          ],
+          "categories": {
+            "holdout": -0.03842838287353516
+          }
+        },
+        "prune_P31-prune_P": {
+          "macro": 0.0656248664855957,
+          "ci95": [
+            -0.18195362043380736,
+            0.3198661394119262
+          ],
+          "categories": {
+            "holdout": 0.0656248664855957
+          }
+        }
+      }
+    }
+  },
+  "coverage": {
+    "geneval": {
+      "available": 4,
+      "expected": 4,
+      "missing": [],
+      "prompts": 553,
+      "samples": 4,
+      "generation_seeds": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "categories": {
+        "counting": 80,
+        "two_object": 99,
+        "colors": 94,
+        "single_object": 80,
+        "color_attr": 100,
+        "position": 100
+      }
+    },
+    "hps": {
+      "available": 4,
+      "expected": 4,
+      "missing": [],
+      "prompts": 200,
+      "samples": 1,
+      "generation_seeds": [
+        42
+      ],
+      "categories": {
+        "holdout": 200
+      }
+    },
+    "clip": {
+      "available": 4,
+      "expected": 4,
+      "missing": [],
+      "prompts": 200,
+      "samples": 1,
+      "generation_seeds": [
+        42
+      ],
+      "categories": {
+        "holdout": 200
+      }
+    }
+  },
+  "draws": 10000,
+  "bootstrap_seed": 7241,
+  "ci": "按提示词配对，在题内绑定生成种子，先取题内均值，再等权平均各类。在每类内按提示词有放回重抽，报告 95% 百分位区间。差值按左减右计算。仅有一个剪枝恢复种子 681，区间不反映训练方差。探索性比较未校正多重性。",
+  "limitations": "未达目标 ±0.5% 或缺少回执时不能视为等参数比较。回滚会减少保留的训练预算。P31 与 P 比较保留更多 Single Block 的整体策略。留出集曾用于旧实验，结果限于本轮条件。",
+  "missing": []
+}

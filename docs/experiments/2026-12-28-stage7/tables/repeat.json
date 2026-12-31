@@ -1,0 +1,42 @@
+{
+  "all": {
+    "n": 192,
+    "both_judged": 165,
+    "exact_including_NA": 0.8645833333333334,
+    "both_NA": 13,
+    "first": 0.3151515151515151,
+    "repeat": 0.2787878787878788,
+    "agreement": 0.9636363636363636,
+    "kappa": 0.9130511154048832
+  },
+  "people": {
+    "n": 64,
+    "both_judged": 57,
+    "exact_including_NA": 0.90625,
+    "both_NA": 2,
+    "first": 0.49122807017543857,
+    "repeat": 0.47368421052631576,
+    "agreement": 0.9824561403508771,
+    "kappa": 0.964879852125693
+  },
+  "objects": {
+    "n": 64,
+    "both_judged": 51,
+    "exact_including_NA": 0.8125,
+    "both_NA": 7,
+    "first": 0.4117647058823529,
+    "repeat": 0.37254901960784315,
+    "agreement": 0.9607843137254902,
+    "kappa": 0.9178743961352658
+  },
+  "scenes": {
+    "n": 64,
+    "both_judged": 57,
+    "exact_including_NA": 0.875,
+    "both_NA": 4,
+    "first": 0.05263157894736842,
+    "repeat": 0.0,
+    "agreement": 0.9473684210526315,
+    "kappa": -2.1094237467877998e-15
+  }
+}

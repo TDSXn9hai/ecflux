@@ -1,0 +1,624 @@
+{
+  "protocol": {
+    "schema": "stage7-paired-structure-v1",
+    "human": false,
+    "arms": [
+      "v4",
+      "n4"
+    ],
+    "seeds": [
+      681,
+      682
+    ],
+    "single_seed_demo": false,
+    "steps": 800,
+    "generation_seeds": [
+      812,
+      813
+    ],
+    "draws": 10000,
+    "bootstrap_seed": 83011,
+    "bootstrap": "类别内按提示词有放回重抽，所有组和训练种子共享抽样，保留两次生成。95% 百分位区间仅反映提示词抽样波动，不能推断训练方差。",
+    "sensitivity": "敏感性界限以全样本为分母，保留已知判断。下界只将来源的 NA 计为错误，上界只将目标的 NA 计为错误。",
+    "primary": "2、3 计错误。各训练种子分别按共同可判图计算目标减来源，双种子等权。零分母记 null。"
+  },
+  "sources": [
+    {
+      "directory": "outputs/stage7_20261228/review_complement/report",
+      "summary_sha256": "97f41d874d9405826097f623b5ed293c992be4432feed34bb9e6f3fd19aff6ff",
+      "models": [
+        "vel_s682_800",
+        "legacy_s682_800",
+        "new_s682_800",
+        "vel_mix_s682_800",
+        "new_mix_s682_800",
+        "v4_s681_800",
+        "n4_s681_800"
+      ],
+      "schema": "stage7-candidate-ai-v1",
+      "draws": 10000,
+      "seed": 83011,
+      "study_id": "d801634d64c2ea7b3ae4a8120076e1b53baa560bd269ca0c15f9f53faf2b4c9c",
+      "manifest_sha256": "6f1ddd011cbba994abf3dad6f75c48a675236b815a93e0d7e395efb0fe6c6d7c",
+      "observations_sha256": "58309fae18753f82e6505f62b536265f62da9c087e61702230d9f3d1fbd1b403",
+      "selected": [
+        "n4_s681_800",
+        "v4_s681_800"
+      ]
+    },
+    {
+      "directory": "outputs/stage7_20261228/review_real_682/report",
+      "summary_sha256": "f1717226eea0214661692ee50bc13e48c12ac48ecc898349b2d9759d6bee7d2a",
+      "models": [
+        "v4_s682_800",
+        "n4_s682_800"
+      ],
+      "schema": "stage7-candidate-ai-v1",
+      "draws": 10000,
+      "seed": 83011,
+      "study_id": "c88afd054b10d5fea9295063046a603b9f5c68f0e1a3929ca8fd5d2225a9438c",
+      "manifest_sha256": "bcdb42dd37c0161ce551e21992b65cfc6cebc26a81b7814525fcceb580df3bed",
+      "observations_sha256": "cf3729a9a2c98cef45694fe7dc5f40259c85fcaa302b1da0c7f5f39690a059af",
+      "selected": [
+        "n4_s682_800",
+        "v4_s682_800"
+      ]
+    }
+  ],
+  "people": {
+    "prompts": 40,
+    "models": {
+      "v4_s681_800": {
+        "n": 80,
+        "counts": {
+          "0": 4,
+          "1": 3,
+          "2": 35,
+          "3": 18,
+          "NA": 20
+        },
+        "judged": 60,
+        "severe": 53,
+        "rate": 0.8833333333333333,
+        "lower": 0.6625,
+        "upper": 0.9125
+      },
+      "v4_s682_800": {
+        "n": 80,
+        "counts": {
+          "0": 10,
+          "1": 2,
+          "2": 39,
+          "3": 7,
+          "NA": 22
+        },
+        "judged": 58,
+        "severe": 46,
+        "rate": 0.7931034482758621,
+        "lower": 0.575,
+        "upper": 0.85
+      },
+      "n4_s681_800": {
+        "n": 80,
+        "counts": {
+          "0": 3,
+          "1": 7,
+          "2": 38,
+          "3": 15,
+          "NA": 17
+        },
+        "judged": 63,
+        "severe": 53,
+        "rate": 0.8412698412698413,
+        "lower": 0.6625,
+        "upper": 0.875
+      },
+      "n4_s682_800": {
+        "n": 80,
+        "counts": {
+          "0": 9,
+          "1": 3,
+          "2": 33,
+          "3": 8,
+          "NA": 27
+        },
+        "judged": 53,
+        "severe": 41,
+        "rate": 0.7735849056603774,
+        "lower": 0.5125,
+        "upper": 0.85
+      }
+    },
+    "contrasts": {
+      "n4-v4": {
+        "source": "v4",
+        "target": "n4",
+        "by_seed": {
+          "681": {
+            "source": "v4_s681_800",
+            "target": "n4_s681_800",
+            "total": 80,
+            "paired_n": 56,
+            "excluded": 24,
+            "both_pass": 5,
+            "both_fail": 47,
+            "repairs": 2,
+            "new_failures": 2,
+            "source_failed": 49,
+            "source_passed": 7,
+            "repair_rate": 0.04081632653061224,
+            "new_failure_rate": 0.2857142857142857,
+            "source_failure_rate": 0.875,
+            "target_failure_rate": 0.875,
+            "failure_rate_delta": 0.0,
+            "ci95": [
+              -0.06896551724137931,
+              0.07272727272727272
+            ],
+            "valid_draws": 10000,
+            "source_na": 20,
+            "target_na": 17,
+            "both_na": 13,
+            "lower": -0.25,
+            "upper": 0.21250000000000002
+          },
+          "682": {
+            "source": "v4_s682_800",
+            "target": "n4_s682_800",
+            "total": 80,
+            "paired_n": 50,
+            "excluded": 30,
+            "both_pass": 10,
+            "both_fail": 36,
+            "repairs": 2,
+            "new_failures": 2,
+            "source_failed": 38,
+            "source_passed": 12,
+            "repair_rate": 0.05263157894736842,
+            "new_failure_rate": 0.16666666666666666,
+            "source_failure_rate": 0.76,
+            "target_failure_rate": 0.76,
+            "failure_rate_delta": 0.0,
+            "ci95": [
+              -0.08,
+              0.07696078431372494
+            ],
+            "valid_draws": 10000,
+            "source_na": 22,
+            "target_na": 27,
+            "both_na": 19,
+            "lower": -0.3375,
+            "upper": 0.275
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.0,
+          "ci95": [
+            -0.045454545454545456,
+            0.045002320954907124
+          ],
+          "valid_draws": 10000,
+          "lower": -0.29375,
+          "upper": 0.24375000000000002
+        }
+      }
+    }
+  },
+  "objects": {
+    "prompts": 40,
+    "models": {
+      "v4_s681_800": {
+        "n": 80,
+        "counts": {
+          "0": 7,
+          "1": 5,
+          "2": 43,
+          "3": 4,
+          "NA": 21
+        },
+        "judged": 59,
+        "severe": 47,
+        "rate": 0.7966101694915254,
+        "lower": 0.5875,
+        "upper": 0.85
+      },
+      "v4_s682_800": {
+        "n": 80,
+        "counts": {
+          "0": 5,
+          "1": 5,
+          "2": 37,
+          "3": 4,
+          "NA": 29
+        },
+        "judged": 51,
+        "severe": 41,
+        "rate": 0.803921568627451,
+        "lower": 0.5125,
+        "upper": 0.875
+      },
+      "n4_s681_800": {
+        "n": 80,
+        "counts": {
+          "0": 8,
+          "1": 6,
+          "2": 36,
+          "3": 8,
+          "NA": 22
+        },
+        "judged": 58,
+        "severe": 44,
+        "rate": 0.7586206896551724,
+        "lower": 0.55,
+        "upper": 0.825
+      },
+      "n4_s682_800": {
+        "n": 80,
+        "counts": {
+          "0": 8,
+          "1": 6,
+          "2": 35,
+          "3": 4,
+          "NA": 27
+        },
+        "judged": 53,
+        "severe": 39,
+        "rate": 0.7358490566037735,
+        "lower": 0.4875,
+        "upper": 0.825
+      }
+    },
+    "contrasts": {
+      "n4-v4": {
+        "source": "v4",
+        "target": "n4",
+        "by_seed": {
+          "681": {
+            "source": "v4_s681_800",
+            "target": "n4_s681_800",
+            "total": 80,
+            "paired_n": 54,
+            "excluded": 26,
+            "both_pass": 10,
+            "both_fail": 38,
+            "repairs": 4,
+            "new_failures": 2,
+            "source_failed": 42,
+            "source_passed": 12,
+            "repair_rate": 0.09523809523809523,
+            "new_failure_rate": 0.16666666666666666,
+            "source_failure_rate": 0.7777777777777778,
+            "target_failure_rate": 0.7407407407407407,
+            "failure_rate_delta": -0.037037037037037035,
+            "ci95": [
+              -0.13333333333333333,
+              0.04
+            ],
+            "valid_draws": 10000,
+            "source_na": 21,
+            "target_na": 22,
+            "both_na": 17,
+            "lower": -0.29999999999999993,
+            "upper": 0.23749999999999993
+          },
+          "682": {
+            "source": "v4_s682_800",
+            "target": "n4_s682_800",
+            "total": 80,
+            "paired_n": 48,
+            "excluded": 32,
+            "both_pass": 10,
+            "both_fail": 34,
+            "repairs": 4,
+            "new_failures": 0,
+            "source_failed": 38,
+            "source_passed": 10,
+            "repair_rate": 0.10526315789473684,
+            "new_failure_rate": 0.0,
+            "source_failure_rate": 0.7916666666666666,
+            "target_failure_rate": 0.7083333333333334,
+            "failure_rate_delta": -0.08333333333333333,
+            "ci95": [
+              -0.16666666666666666,
+              -0.019230769230769232
+            ],
+            "valid_draws": 10000,
+            "source_na": 29,
+            "target_na": 27,
+            "both_na": 24,
+            "lower": -0.3875,
+            "upper": 0.3125
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.06018518518518518,
+          "ci95": [
+            -0.1259407796101949,
+            -0.0018921905442938548
+          ],
+          "valid_draws": 10000,
+          "lower": -0.34375,
+          "upper": 0.27499999999999997
+        }
+      }
+    }
+  },
+  "scenes": {
+    "prompts": 40,
+    "models": {
+      "v4_s681_800": {
+        "n": 80,
+        "counts": {
+          "0": 31,
+          "1": 3,
+          "2": 18,
+          "3": 1,
+          "NA": 27
+        },
+        "judged": 53,
+        "severe": 19,
+        "rate": 0.3584905660377358,
+        "lower": 0.2375,
+        "upper": 0.575
+      },
+      "v4_s682_800": {
+        "n": 80,
+        "counts": {
+          "0": 35,
+          "1": 3,
+          "2": 14,
+          "3": 0,
+          "NA": 28
+        },
+        "judged": 52,
+        "severe": 14,
+        "rate": 0.2692307692307692,
+        "lower": 0.175,
+        "upper": 0.525
+      },
+      "n4_s681_800": {
+        "n": 80,
+        "counts": {
+          "0": 32,
+          "1": 4,
+          "2": 13,
+          "3": 1,
+          "NA": 30
+        },
+        "judged": 50,
+        "severe": 14,
+        "rate": 0.28,
+        "lower": 0.175,
+        "upper": 0.55
+      },
+      "n4_s682_800": {
+        "n": 80,
+        "counts": {
+          "0": 30,
+          "1": 9,
+          "2": 12,
+          "3": 1,
+          "NA": 28
+        },
+        "judged": 52,
+        "severe": 13,
+        "rate": 0.25,
+        "lower": 0.1625,
+        "upper": 0.5125
+      }
+    },
+    "contrasts": {
+      "n4-v4": {
+        "source": "v4",
+        "target": "n4",
+        "by_seed": {
+          "681": {
+            "source": "v4_s681_800",
+            "target": "n4_s681_800",
+            "total": 80,
+            "paired_n": 49,
+            "excluded": 31,
+            "both_pass": 32,
+            "both_fail": 14,
+            "repairs": 3,
+            "new_failures": 0,
+            "source_failed": 17,
+            "source_passed": 32,
+            "repair_rate": 0.17647058823529413,
+            "new_failure_rate": 0.0,
+            "source_failure_rate": 0.3469387755102041,
+            "target_failure_rate": 0.2857142857142857,
+            "failure_rate_delta": -0.061224489795918366,
+            "ci95": [
+              -0.1346153846153846,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "source_na": 27,
+            "target_na": 30,
+            "both_na": 26,
+            "lower": -0.39999999999999997,
+            "upper": 0.31250000000000006
+          },
+          "682": {
+            "source": "v4_s682_800",
+            "target": "n4_s682_800",
+            "total": 80,
+            "paired_n": 48,
+            "excluded": 32,
+            "both_pass": 35,
+            "both_fail": 11,
+            "repairs": 1,
+            "new_failures": 1,
+            "source_failed": 12,
+            "source_passed": 36,
+            "repair_rate": 0.08333333333333333,
+            "new_failure_rate": 0.027777777777777776,
+            "source_failure_rate": 0.25,
+            "target_failure_rate": 0.25,
+            "failure_rate_delta": 0.0,
+            "ci95": [
+              -0.06,
+              0.058823529411764705
+            ],
+            "valid_draws": 10000,
+            "source_na": 28,
+            "target_na": 28,
+            "both_na": 24,
+            "lower": -0.36250000000000004,
+            "upper": 0.33749999999999997
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.030612244897959183,
+          "ci95": [
+            -0.08805728987665634,
+            0.012057543520309466
+          ],
+          "valid_draws": 10000,
+          "lower": -0.38125,
+          "upper": 0.325
+        }
+      }
+    }
+  },
+  "overall": {
+    "prompts": 120,
+    "models": {
+      "v4_s681_800": {
+        "n": 240,
+        "counts": {
+          "0": 42,
+          "1": 11,
+          "2": 96,
+          "3": 23,
+          "NA": 68
+        },
+        "judged": 172,
+        "severe": 119,
+        "rate": 0.6918604651162791,
+        "lower": 0.49583333333333335,
+        "upper": 0.7791666666666667
+      },
+      "v4_s682_800": {
+        "n": 240,
+        "counts": {
+          "0": 50,
+          "1": 10,
+          "2": 90,
+          "3": 11,
+          "NA": 79
+        },
+        "judged": 161,
+        "severe": 101,
+        "rate": 0.6273291925465838,
+        "lower": 0.42083333333333334,
+        "upper": 0.75
+      },
+      "n4_s681_800": {
+        "n": 240,
+        "counts": {
+          "0": 43,
+          "1": 17,
+          "2": 87,
+          "3": 24,
+          "NA": 69
+        },
+        "judged": 171,
+        "severe": 111,
+        "rate": 0.6491228070175439,
+        "lower": 0.4625,
+        "upper": 0.75
+      },
+      "n4_s682_800": {
+        "n": 240,
+        "counts": {
+          "0": 47,
+          "1": 18,
+          "2": 80,
+          "3": 13,
+          "NA": 82
+        },
+        "judged": 158,
+        "severe": 93,
+        "rate": 0.5886075949367089,
+        "lower": 0.3875,
+        "upper": 0.7291666666666666
+      }
+    },
+    "contrasts": {
+      "n4-v4": {
+        "source": "v4",
+        "target": "n4",
+        "by_seed": {
+          "681": {
+            "source": "v4_s681_800",
+            "target": "n4_s681_800",
+            "total": 240,
+            "paired_n": 159,
+            "excluded": 81,
+            "both_pass": 47,
+            "both_fail": 99,
+            "repairs": 9,
+            "new_failures": 4,
+            "source_failed": 108,
+            "source_passed": 51,
+            "repair_rate": 0.08333333333333333,
+            "new_failure_rate": 0.0784313725490196,
+            "source_failure_rate": 0.6792452830188679,
+            "target_failure_rate": 0.6477987421383647,
+            "failure_rate_delta": -0.031446540880503145,
+            "ci95": [
+              -0.07692307692307693,
+              0.012195121951219513
+            ],
+            "valid_draws": 10000,
+            "source_na": 68,
+            "target_na": 69,
+            "both_na": 56,
+            "lower": -0.31666666666666665,
+            "upper": 0.25416666666666665
+          },
+          "682": {
+            "source": "v4_s682_800",
+            "target": "n4_s682_800",
+            "total": 240,
+            "paired_n": 146,
+            "excluded": 94,
+            "both_pass": 55,
+            "both_fail": 81,
+            "repairs": 7,
+            "new_failures": 3,
+            "source_failed": 88,
+            "source_passed": 58,
+            "repair_rate": 0.07954545454545454,
+            "new_failure_rate": 0.05172413793103448,
+            "source_failure_rate": 0.6027397260273972,
+            "target_failure_rate": 0.5753424657534246,
+            "failure_rate_delta": -0.0273972602739726,
+            "ci95": [
+              -0.06993341053850609,
+              0.013513513513513514
+            ],
+            "valid_draws": 10000,
+            "source_na": 79,
+            "target_na": 82,
+            "both_na": 67,
+            "lower": -0.3625,
+            "upper": 0.3083333333333333
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.029421900577237873,
+          "ci95": [
+            -0.061787480466374806,
+            0.00016030515004055023
+          ],
+          "valid_draws": 10000,
+          "lower": -0.33958333333333335,
+          "upper": 0.28125
+        }
+      }
+    }
+  }
+}

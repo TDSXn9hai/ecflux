@@ -84,6 +84,23 @@ def infinite(loader):
             yield b
 
 
+class PairedOrder:
+    """Deterministic full-epoch permutations, seekable at an optimizer step."""
+
+    def __init__(self, length, seed, offset):
+        if length <= 0 or offset < 0:
+            raise ValueError("invalid training length or offset")
+        self.length, self.seed, self.offset = length, seed, offset
+
+    def __iter__(self):
+        epoch, start = divmod(self.offset, self.length)
+        while True:
+            rng = torch.Generator().manual_seed(self.seed + epoch)
+            yield from torch.randperm(self.length, generator=rng).tolist()[start:]
+            epoch += 1
+            start = 0
+
+
 class Distiller:
     def __init__(self, student, teacher, cfg: dict, device):
         self.student, self.teacher, self.cfg, self.device = student, teacher, cfg, device
@@ -135,14 +152,19 @@ class Distiller:
         dcfg = self.cfg["distill"]
         dtype = next(self.student.parameters()).dtype
         fb = prepare_fm_batch(batch, self.device, dtype, generator, self.cfg.get("timesteps"))
-        v_t, t_hid, t_att = self.teacher_targets(fb, batch)
+        if self.cfg.get("train", {}).get("skip_unused_teacher", False) and not any(
+                self.loss.weights(10**9)[k] for k in ("vel", "hid", "attn")):
+            v_t, t_hid, t_att = None, {}, {}
+        else:
+            v_t, t_hid, t_att = self.teacher_targets(fb, batch)
         x_in = fb["x_t"]
         sigma = float(dcfg.get("robust_sigma", 0.01))
         if dcfg.get("robust", True) and sigma > 0:
             x_in = x_in + sigma * torch.randn_like(x_in)
         self.s_rec.clear()
         v_s = fm_forward(self.student, fb, x_t=x_in)
-        return self.loss(step, v_s, v_t, self.s_rec, t_hid, t_att, fb["target"], self.head_index())
+        kwargs = {"txt_mask": fb.get("txt_mask")} if dcfg.get("attn_kind") == "spatial" else {}
+        return self.loss(step, v_s, v_t, self.s_rec, t_hid, t_att, fb["target"], self.head_index(), **kwargs)
 
     def close(self):
         self.s_rec.__exit__(None, None, None)
@@ -209,12 +231,18 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
     start = load_resume(student, distiller, opt, sched, out_dir, device)
     seed = int(cfg.get("seed", 0))
     # 单卡沿用原来的全局 RNG 打乱；多卡 / 续训时各卡用不同种子，避免数据顺序重复
-    lg = torch.Generator().manual_seed(seed + 1000 * rank + start) if world > 1 or start else None
-    loader = DataLoader(dataset, batch_size=micro, shuffle=True, num_workers=int(tcfg.get("num_workers", 2)),
+    replay = tcfg.get("paired_order", False)
+    if replay and (world != 1 or cfg["distill"].get("robust", True) or n_micro * micro != tcfg["global_batch_size"]):
+        raise ValueError("paired_order requires a single GPU, robust=false and a divisible global batch size")
+    offset = 0 if replay else start
+    lg = torch.Generator().manual_seed(seed + 1000 * rank + offset) if world > 1 or start or replay else None
+    sampler = PairedOrder(len(dataset), seed, start * accum * micro) if replay else None
+    loader = DataLoader(dataset, batch_size=micro, shuffle=not replay, sampler=sampler,
+                        num_workers=int(tcfg.get("num_workers", 2)),
                         collate_fn=collate_any, drop_last=True, generator=lg)
     it = infinite(loader)
     tracker = Tracker(cfg.get("wandb"), cfg) if rank == 0 else None
-    g = torch.Generator().manual_seed(seed + 1000 * rank + start)
+    g = torch.Generator().manual_seed(seed + 1000 * rank + offset)
     mp = tcfg.get("mixed_precision", "bf16")
     use_amp = device.type == "cuda" and mp != "no"
     amp_dtype = torch.float16 if mp == "fp16" else torch.bfloat16
@@ -227,6 +255,8 @@ def train(student, teacher, dataset, cfg: dict, device, out_dir: str, encoder=No
     save_every = int(tcfg.get("save_every", 2000))
     for step in range(start, steps):
         agg = {}
+        if replay:
+            g.manual_seed(seed * 1_000_003 + step)
         for _ in range(accum):
             batch = next(it)
             if encoder is not None:

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>图像结构盲评</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #202827; background: #f6f7f9; font: 15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif; font-variant-numeric: tabular-nums }
+button, input { font: inherit; color: inherit }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; min-height: 38px;
+  border: 1px solid #d5dbdc; background: white; border-radius: 6px; cursor: pointer; white-space: nowrap; font-size: 14px }
+button:hover:not(:disabled), .option:hover { background: #eff7f5; border-color: #65a39b }
+button:disabled { opacity: .48; cursor: default }
+button.primary { background: #066961; color: white; border-color: #066961 }
+button.primary:hover:not(:disabled) { background: #00534c }
+button:focus-visible, input:focus-visible, .option:has(:focus-visible) { outline: 3px solid #e69820; outline-offset: 2px }
+svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
+header { background: white; border-bottom: 1px solid #dce1e2 }
+.wrap { max-width: 1450px; margin: auto; padding: 0 4% }
+.bar, .row, h1 { display: flex; align-items: center; gap: 10px }
+.bar { min-height: 72px; gap: 18px }
+h1 { margin: 0; font-size: 19px; white-space: nowrap }
+h1 svg { width: 27px; height: 27px; color: #066961 }
+.muted, #reviewer { color: #576565; font-size: 14px }
+#reviewer { padding-left: 18px; border-left: 1px solid #dce1e2 }
+.end { margin-left: auto }
+.status { padding: 18px 0; font-size: 14px }
+progress { flex: 1; max-width: 300px; height: 7px; border: none; background: #dfe5e6; accent-color: #087870; border-radius: 4px; overflow: hidden }
+progress::-webkit-progress-bar { background: #dfe5e6 }
+progress::-webkit-progress-value { background: #087870 }
+main { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(456px, 1fr); background: white; border-block: 1px solid #d6dddf }
+.viewer { display: flex; flex-direction: column; min-width: 0; background: #e8ebef }
+.stage { display: grid; flex: 1; min-height: min(65vh, 760px); place-items: center; position: relative }
+#photo { position: absolute; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in }
+#error { color: #a03218; margin: 20px; text-align: center }
+.tools { background: #fdfdfd; padding: 10px 16px; border-top: 1px solid #d6dddf; font-size: 14px; white-space: nowrap }
+.square { width: 38px; padding: 0 }
+#jump { width: 68px; padding: 4px; text-align: center; background: white; border: 1px solid #d5dbdc; border-radius: 4px }
+section { padding: 24px 28px; border-left: 1px solid #d6dddf; min-width: 0 }
+h2, legend { font-size: 16px; font-weight: 650; margin: 0; padding: 0 }
+#prompt, #focus { overflow-wrap: anywhere; white-space: pre-wrap; margin: 8px 0 0 }
+#prompt { line-height: 1.55; font-size: 16px }
+.focus { border-left: 3px solid #c88424; padding-left: 12px; margin-top: 18px }
+.focus b { color: #925311; font-size: 14px }
+#focus { margin-top: 2px }
+hr { border: none; border-top: 1px solid #e2e6e7; margin: 22px 0 0 }
+fieldset { min-width: 0; border: 0; margin: 20px 0 0; padding: 0 }
+.choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 9px }
+.option { position: relative; color: #445050; border: 1px solid #d8dedf; border-radius: 6px; padding: 6px 1px; text-align: center;
+  cursor: pointer; font-size: 13px; line-height: 1.6; display: grid; place-content: center }
+.option b { font-size: 17px; font-weight: 600; color: #202827 }
+.option:last-child:nth-child(5) { grid-column: 1 / -1; font-size: 14px }
+.option input { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+.option:has(:checked) { background: #e4f5f0; color: #005e54; border-color: #087568; box-shadow: inset 0 0 0 1px #087568; font-weight: 600 }
+.option:has(:checked) b { color: #005e54 }
+footer { margin: 12px 0 22px; font-size: 13px; color: #516261 }
+#warning { color: #a03218; font-weight: 600; margin: 12px 0 }
+dialog { border: 0; padding: 0; max-width: 96vw; max-height: 96vh; background: #19201f }
+dialog::backdrop { background: #171a1be6 }
+dialog img { display: block; width: max(95vw, 1200px); cursor: zoom-out }
+dialog button { position: fixed; right: 4vw; top: 4vh }
+@media (min-width: 801px) and (max-height: 820px) {
+  .bar { min-height: 58px }
+  .status { padding: 12px 0 }
+  section { padding: 16px 22px }
+  fieldset, hr, .focus { margin-top: 14px }
+}
+@media (max-width: 1000px) {
+  .wrap { padding: 0 2% }
+  section { padding: 18px }
+  main { grid-template-columns: minmax(0, 1fr) minmax(400px, 1fr) }
+  .tools { padding: 9px; gap: 7px }
+}
+@media (max-width: 800px) {
+  main { display: block }
+  .bar { flex-wrap: wrap; gap: 6px 12px; padding: 12px 0 }
+  .bar .end { width: 100%; margin: 4px 0 0; gap: 6px }
+  .bar button { flex: 1; padding: 0 6px }
+  .status { padding: 10px 0; flex-wrap: wrap }
+  .stage { min-height: min(90vw, 57vh) }
+  section { padding: 16px 10px; border-left: none }
+  .tools button { padding: 0 8px }
+  .choices { gap: 4px }
+  .option { font-size: 12px }
+  .wrap { padding: 0 10px }
+  #jump { width: 50px }
+  #reviewer { padding-left: 12px }
+  #saved { flex-basis: 100% }
+}
+@media (max-width: 364px) {
+  .tools { padding: 7px 0; gap: 4px }
+  .tools button { padding: 0 4px; font-size: 13px }
+  .square { width: 32px }
+  .option { text-wrap: balance }
+  #jump { padding: 2px; appearance: textfield }
+  #jump::-webkit-inner-spin-button { appearance: none }
+}
+</style>
+</head>
+<body>
+<!-- Lucide icons, ISC License
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. -->
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <h1><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>图像结构盲评</h1>
+      <span id="reviewer"></span>
+      <div class="row end">
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <button id="restore"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>导入进度</button>
+        <button id="export"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span id="exportLabel">导出草稿</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="row status">
+    <b id="count" aria-live="polite"></b>
+    <progress id="progress" aria-label="完成进度"></progress>
+    <span id="saved" class="muted end" role="status"></span>
+  </div>
+  <p id="warning" role="alert" hidden></p>
+  <main>
+    <div class="viewer">
+      <div class="stage">
+        <img id="photo" alt="待评图片" hidden>
+        <p id="error" role="alert" hidden>图片读取失败，请完整解压评审包。</p>
+      </div>
+      <div class="row tools">
+        <button class="square" id="zoom" title="放大查看" aria-label="放大查看"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button>
+        <input type="number" min="1" id="jump" aria-label="当前序号">
+        <span id="total"></span>
+        <button class="end" id="missing">下一张未评</button>
+        <button class="square" id="prev" title="上一张" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="primary square" id="next" title="下一张" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <section>
+      <h2>提示词</h2>
+      <p id="prompt" lang="en"></p>
+      <div class="focus"><b>观察重点</b><p id="focus"></p></div>
+      <hr>
+      <div id="ratings"></div>
+    </section>
+  </main>
+  <footer>独立评审 · 结构只评可见部位的形态与连接。模糊、方位或动作偏差分别计入清晰度和指令符合度。</footer>
+</div>
+<dialog id="detail" aria-label="放大图片">
+  <img alt="放大图片" id="large">
+  <button class="square" aria-label="关闭" title="关闭" id="close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+</dialog>
+<noscript>请启用 JavaScript 以进行离线标注。</noscript>
+<script id="study" type="application/json">__STUDY_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {schema, study_id, reviewer, items} = JSON.parse($("study").textContent);
+const storageKey = [schema, study_id, reviewer].join("/");
+const ids = new Set(items.map(item => item.id));
+const scales = {
+  structure: ["结构严重度", "正常", "局部瑕疵", "明显结构错误", "主体不可用", "无法判断（遮挡、裁切或看不清）"],
+  clarity: ["清晰度", "严重模糊", "较模糊", "较清晰", "清晰"],
+  adherence: ["指令符合度", "完全不符", "少量符合", "大致符合", "完全符合"]
+};
+const fields = Object.keys(scales);
+let position = 0, votes = new Map(), writable = true;
+const complete = vote => fields.every(field => vote?.[field] !== undefined);
+const finished = () => items.every(item => complete(votes.get(item.id)));
+const asScore = input => input.value === "NA" ? "NA" : Number(input.value);
+
+function warn(text) {
+  $("warning").textContent = text;
+  $("warning").hidden = !text;
+}
+
+function snapshot() {
+  return {schema: finished() ? schema : schema + "-draft", study_id, reviewer, ratings: [...votes.values()]};
+}
+
+function validate(doc) {
+  if (![schema, schema + "-draft"].includes(doc.schema) || doc.study_id !== study_id ||
+      doc.reviewer !== reviewer || !Array.isArray(doc.ratings) || Object.keys(doc).length !== 4)
+    throw Error("评审编号、批次或文件格式不符");
+  const records = new Map();
+  for (const vote of doc.ratings) {
+    if (!ids.has(vote?.id) || records.has(vote.id)) throw Error("未知或重复图片编号");
+    for (const [field, value] of Object.entries(vote)) {
+      if (field === "id" || (field === "structure" && value === "NA")) continue;
+      if (!fields.includes(field) || ![0, 1, 2, 3].includes(value)) throw Error("评分字段或分值无效");
+    }
+    records.set(vote.id, vote);
+  }
+  if (doc.schema === schema && items.some(i => !complete(records.get(i.id)))) throw Error("结果缺少评分");
+  return records;
+}
+
+function save() {
+  try {
+    if (!writable) throw Error();
+    localStorage.setItem(storageKey, JSON.stringify({position, data: snapshot()}));
+    $("saved").textContent = "已保存在本机";
+  } catch {
+    $("saved").textContent = "本机保存不可用，请导出备份";
+  }
+}
+
+function update() {
+  const count = items.filter(i => complete(votes.get(i.id))).length;
+  $("count").textContent = `已完成 ${count} / ${items.length}`;
+  $("progress").value = count;
+  $("missing").disabled = count === items.length;
+  $("exportLabel").textContent = finished() ? "导出结果" : "导出草稿";
+  $("export").classList.toggle("primary", finished());
+}
+
+function show(index) {
+  if (!items[index]) return;
+  position = index;
+  const item = items[index];
+  $("jump").value = index + 1;
+  $("prev").disabled = index === 0;
+  $("next").disabled = index === items.length - 1;
+  $("prompt").textContent = item.prompt;
+  $("focus").textContent = Array.isArray(item.focus) ? item.focus.join("、") : item.focus;
+  for (const input of document.querySelectorAll("input[type=radio]"))
+    input.checked = votes.get(item.id)?.[input.name] === asScore(input);
+  $("photo").hidden = $("error").hidden = $("zoom").disabled = true;
+  for (const group of document.querySelectorAll("fieldset")) group.disabled = true;
+  $("photo").src = `images/${item.id}.png`;
+  update();
+}
+
+function move(index) {
+  show(index);
+  save();
+  if (matchMedia("(max-width:800px)").matches) window.scrollTo(0, 0);
+}
+
+for (const [name, [title, ...labels]] of Object.entries(scales)) {
+  const group = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.textContent = title;
+  const choices = document.createElement("div");
+  choices.className = "choices";
+  labels.forEach((text, i) => {
+    const label = document.createElement("label");
+    label.className = "option";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = name;
+    input.value = i === 4 ? "NA" : String(i);
+    input.onchange = () => {
+      const id = items[position].id;
+      votes.set(id, {...votes.get(id), id, [name]: asScore(input)});
+      update();
+      save();
+    };
+    label.append(input);
+    if (i < 4) {
+      const number = document.createElement("b");
+      number.textContent = i;
+      label.append(number);
+    }
+    label.append(text);
+    choices.append(label);
+  });
+  group.append(legend, choices);
+  $("ratings").append(group);
+}
+
+$("photo").onload = () => {
+  $("photo").hidden = $("zoom").disabled = false;
+  for (const group of document.querySelectorAll("fieldset")) group.disabled = false;
+};
+$("photo").onerror = () => { $("error").hidden = false; };
+$("photo").onclick = $("zoom").onclick = () => {
+  $("large").src = $("photo").src;
+  $("detail").showModal();
+  $("detail").scrollTo(0, 0);
+};
+$("large").onclick = $("close").onclick = () => $("detail").close();
+$("prev").onclick = () => move(position - 1);
+$("next").onclick = () => move(position + 1);
+$("missing").onclick = () => {
+  for (let offset = 1; offset <= items.length; offset++) {
+    const index = (position + offset) % items.length;
+    if (!complete(votes.get(items[index].id))) return move(index);
+  }
+};
+$("jump").onchange = () => {
+  const index = $("jump").valueAsNumber - 1;
+  if (items[index]) move(index);
+  else $("jump").value = position + 1;
+};
+$("export").onclick = () => {
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot())], {type: "application/json"}));
+  link.href = url;
+  link.download = reviewer + (finished() ? ".json" : "-draft.json");
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+};
+$("restore").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  if (!file) return;
+  $("file").value = "";
+  try {
+    const records = validate(JSON.parse(await file.text()));
+    const done = [...records.values()].filter(complete).length;
+    if ((votes.size || !writable) && !confirm(`导入的进度有 ${done} 张已完成。替换本机当前进度？`)) return;
+    votes = records;
+    writable = true;
+    warn("");
+    move(Math.max(0, items.findIndex(i => !complete(votes.get(i.id)))));
+  } catch (error) {
+    warn("导入失败，原进度已保留。" + error.message);
+  }
+};
+$("reviewer").textContent = `评审 ${reviewer}`;
+$("total").textContent = `/ ${items.length}`;
+$("progress").max = $("jump").max = items.length;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved) {
+    votes = validate(saved.data);
+    if (Number.isInteger(saved.position) && items[saved.position]) position = saved.position;
+    $("saved").textContent = "已恢复本机进度";
+  }
+} catch {
+  writable = false;
+  warn("本机记录无法读取，已暂停自动保存。请导入有效备份或定期导出。");
+}
+show(position);
+</script>
+</body>
+</html>

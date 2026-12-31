@@ -1,0 +1,53 @@
+{
+  "all": {
+    "n": 960,
+    "old_judged": 669,
+    "new_judged": 667,
+    "old_na": 291,
+    "new_na": 293,
+    "old_judged_rate": 0.696875,
+    "new_judged_rate": 0.6947916666666667,
+    "judged_rate_delta": -0.0020833333333333333,
+    "both_judged": 596,
+    "judged_to_na": 73,
+    "na_to_judged": 71,
+    "both_na": 220,
+    "both_pass": 220,
+    "pass_to_fail": 27,
+    "fail_to_pass": 13,
+    "both_fail": 336,
+    "binary_agreement": 0.9328859060402684,
+    "chance_agreement": 0.5186646997882979,
+    "kappa": 0.8605668565546445
+  },
+  "681": {
+    "na_to_na": 87,
+    "na_to_repair": 1,
+    "na_to_unchanged": 24,
+    "new_failure_to_na": 1,
+    "new_failure_to_new_failure": 1,
+    "new_failure_to_unchanged": 3,
+    "repair_to_na": 1,
+    "repair_to_repair": 1,
+    "repair_to_unchanged": 6,
+    "unchanged_to_na": 9,
+    "unchanged_to_new_failure": 4,
+    "unchanged_to_repair": 3,
+    "unchanged_to_unchanged": 99
+  },
+  "682": {
+    "na_to_na": 67,
+    "na_to_new_failure": 1,
+    "na_to_repair": 1,
+    "na_to_unchanged": 11,
+    "new_failure_to_new_failure": 3,
+    "new_failure_to_unchanged": 2,
+    "repair_to_na": 6,
+    "repair_to_repair": 4,
+    "repair_to_unchanged": 5,
+    "unchanged_to_na": 17,
+    "unchanged_to_new_failure": 3,
+    "unchanged_to_repair": 1,
+    "unchanged_to_unchanged": 119
+  }
+}

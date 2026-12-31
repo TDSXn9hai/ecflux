@@ -1,0 +1,1694 @@
+{
+  "protocol": {
+    "schema": "stage7-bridge-stats-v1",
+    "human": false,
+    "primary": "capp31_mix-full",
+    "references": [
+      "full",
+      "base"
+    ],
+    "arms": [
+      "capp_mix",
+      "capp31_mix"
+    ],
+    "seeds": [
+      683,
+      684
+    ],
+    "steps": 2400,
+    "generation_seeds": [
+      812,
+      813
+    ],
+    "draws": 10000,
+    "bootstrap_seed": 83011,
+    "bootstrap": "类别内按提示词有放回重抽，所有组和训练种子共享抽样，保留两次生成。95% 百分位区间仅反映提示词抽样波动，不能推断训练方差。",
+    "sensitivity": "敏感性界限以全样本为分母，保留已知判断。下界只将来源的 NA 计为错误，上界只将目标的 NA 计为错误。",
+    "grades": "0、1 级为非错误，2、3 级为错误，NA 为不可判。零分母记「无」（JSON 为 null）。",
+    "paired": "仅用复评，按提示词和生成种子配对。参照错误而目标非错误记修复，反向记新增。每个训练种子内，错误率差为（新增 − 修复）/ 共同可判数。两种子共享同一参照，先算差值再等权平均。",
+    "rates": "修复率和新增率的分母分别为共同可判图中参照错误数和参照非错误数。",
+    "diagnostic": "历史观察只用于同图可靠性诊断。每图只计一次，不合并打分或投票，不能替代人工评审。",
+    "agreement": "共同可判图按错误与非错误二分。一致率 Po 为两轮判定相同的比例。设 p、q 为这些图在旧轮、复评的错误率，机会一致率 Pe = pq + (1−p)(1−q)。Cohen κ = (Po−Pe)/(1−Pe)。没有共同可判图时一致率与 κ 均无定义，Pe 为 1 时 κ 无定义。"
+  },
+  "sources": [
+    {
+      "directory": "outputs/stage7_20261228/review_deployment/report",
+      "summary_sha256": "2f7960ed7825d99c1c15d185ce0410389a7e4018230dd9f7aa99ea07174a2892",
+      "models": [
+        "base",
+        "full",
+        "capp_mix_s683_2400",
+        "capp_mix_s684_2400",
+        "capp31_mix_s683_2400",
+        "capp31_mix_s684_2400"
+      ],
+      "schema": "stage7-candidate-ai-v1",
+      "draws": 10000,
+      "seed": 83011,
+      "study_id": "3caa96ff0e3c920d6b4b3cdabc869e432c41f4043f2b0635973f97f3609ba5d6",
+      "manifest_sha256": "8471eb7a1f9b353aef849a91eaf1f3415809cb250abe74e118ae6ac542f4b069",
+      "observations_sha256": "3ca7930a2be831b40cd4bf45f321030c5a5035ac3bf15774c9bf46032c6cb5bf",
+      "selected": [
+        "base",
+        "capp31_mix_s683_2400",
+        "capp31_mix_s684_2400",
+        "capp_mix_s683_2400",
+        "capp_mix_s684_2400",
+        "full"
+      ]
+    }
+  ],
+  "reliability": {
+    "by_source": {
+      "ai_review": {
+        "n": 480,
+        "old_judged": 435,
+        "new_judged": 319,
+        "old_na": 45,
+        "new_na": 161,
+        "old_judged_rate": 0.90625,
+        "new_judged_rate": 0.6645833333333333,
+        "judged_rate_delta": -0.24166666666666667,
+        "both_judged": 315,
+        "judged_to_na": 120,
+        "na_to_judged": 4,
+        "both_na": 41,
+        "both_pass": 194,
+        "pass_to_fail": 16,
+        "fail_to_pass": 13,
+        "both_fail": 92,
+        "binary_agreement": 0.9079365079365079,
+        "chance_agreement": 0.5523809523809524,
+        "kappa": 0.7943262411347518
+      },
+      "review_extension": {
+        "n": 960,
+        "old_judged": 659,
+        "new_judged": 637,
+        "old_na": 301,
+        "new_na": 323,
+        "old_judged_rate": 0.6864583333333333,
+        "new_judged_rate": 0.6635416666666667,
+        "judged_rate_delta": -0.022916666666666665,
+        "both_judged": 582,
+        "judged_to_na": 77,
+        "na_to_judged": 55,
+        "both_na": 246,
+        "both_pass": 270,
+        "pass_to_fail": 16,
+        "fail_to_pass": 15,
+        "both_fail": 281,
+        "binary_agreement": 0.9467353951890034,
+        "chance_agreement": 0.5001771353668474,
+        "kappa": 0.8934330368217741
+      }
+    },
+    "overall": {
+      "n": 1440,
+      "old_judged": 1094,
+      "new_judged": 956,
+      "old_na": 346,
+      "new_na": 484,
+      "old_judged_rate": 0.7597222222222222,
+      "new_judged_rate": 0.6638888888888889,
+      "judged_rate_delta": -0.09583333333333334,
+      "both_judged": 897,
+      "judged_to_na": 197,
+      "na_to_judged": 59,
+      "both_na": 287,
+      "both_pass": 464,
+      "pass_to_fail": 32,
+      "fail_to_pass": 28,
+      "both_fail": 373,
+      "binary_agreement": 0.9331103678929766,
+      "chance_agreement": 0.5051360350182511,
+      "kappa": 0.8648322835357584
+    },
+    "sources": {
+      "ai_review": {
+        "path": "outputs/stage7_20261228/ai_review/observations.jsonl",
+        "observations_sha256": "d0da6430565c0b86e7a750731f6fa58287314bb05983650e0de56b743bdbe599",
+        "selected": [
+          "full",
+          "base"
+        ],
+        "study_id": null
+      },
+      "review_extension": {
+        "path": "outputs/stage7_20261228/review_extension/report/observations.jsonl",
+        "observations_sha256": "c1223da944e5b628ed22887c4e0e5cb84eff43f8eab053cb68311a58a3f0f4fd",
+        "selected": [
+          "capp_mix_s683_2400",
+          "capp_mix_s684_2400",
+          "capp31_mix_s683_2400",
+          "capp31_mix_s684_2400"
+        ],
+        "study_id": "e6650c62d774415e9381ffee2b252d62f99b2b25abf096ec3b7c323c9cafdb4c"
+      }
+    }
+  },
+  "people": {
+    "prompts": 40,
+    "n": 480,
+    "models": {
+      "full": {
+        "n": 80,
+        "counts": {
+          "0": 5,
+          "1": 6,
+          "2": 22,
+          "3": 13,
+          "NA": 34
+        },
+        "judged": 46,
+        "severe": 35,
+        "rate": 0.7608695652173914,
+        "lower": 0.4375,
+        "upper": 0.8625
+      },
+      "capp_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 11,
+          "1": 3,
+          "2": 30,
+          "3": 10,
+          "NA": 26
+        },
+        "judged": 54,
+        "severe": 40,
+        "rate": 0.7407407407407407,
+        "lower": 0.5,
+        "upper": 0.825
+      },
+      "capp_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 10,
+          "1": 5,
+          "2": 24,
+          "3": 13,
+          "NA": 28
+        },
+        "judged": 52,
+        "severe": 37,
+        "rate": 0.7115384615384616,
+        "lower": 0.4625,
+        "upper": 0.8125
+      },
+      "base": {
+        "n": 80,
+        "counts": {
+          "0": 38,
+          "1": 1,
+          "2": 8,
+          "3": 2,
+          "NA": 31
+        },
+        "judged": 49,
+        "severe": 10,
+        "rate": 0.20408163265306123,
+        "lower": 0.125,
+        "upper": 0.5125
+      },
+      "capp31_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 13,
+          "1": 7,
+          "2": 22,
+          "3": 9,
+          "NA": 29
+        },
+        "judged": 51,
+        "severe": 31,
+        "rate": 0.6078431372549019,
+        "lower": 0.3875,
+        "upper": 0.75
+      },
+      "capp31_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 15,
+          "1": 1,
+          "2": 24,
+          "3": 8,
+          "NA": 32
+        },
+        "judged": 48,
+        "severe": 32,
+        "rate": 0.6666666666666666,
+        "lower": 0.4,
+        "upper": 0.8
+      }
+    },
+    "contrasts": {
+      "capp_mix-full": {
+        "source": "full",
+        "target": "capp_mix",
+        "by_seed": {
+          "683": {
+            "source": "full",
+            "target": "capp_mix_s683_2400",
+            "total": 80,
+            "paired_n": 36,
+            "excluded": 44,
+            "both_pass": 5,
+            "both_fail": 24,
+            "repairs": 4,
+            "new_failures": 3,
+            "source_failed": 28,
+            "source_passed": 8,
+            "repair_rate": 0.14285714285714285,
+            "new_failure_rate": 0.375,
+            "source_failure_rate": 0.7777777777777778,
+            "target_failure_rate": 0.75,
+            "failure_rate_delta": -0.027777777777777776,
+            "ci95": [
+              -0.16279069767441862,
+              0.12121212121212122
+            ],
+            "valid_draws": 10000,
+            "source_na": 34,
+            "target_na": 26,
+            "both_na": 16,
+            "lower": -0.36250000000000004,
+            "upper": 0.38749999999999996
+          },
+          "684": {
+            "source": "full",
+            "target": "capp_mix_s684_2400",
+            "total": 80,
+            "paired_n": 35,
+            "excluded": 45,
+            "both_pass": 6,
+            "both_fail": 21,
+            "repairs": 5,
+            "new_failures": 3,
+            "source_failed": 26,
+            "source_passed": 9,
+            "repair_rate": 0.19230769230769232,
+            "new_failure_rate": 0.3333333333333333,
+            "source_failure_rate": 0.7428571428571429,
+            "target_failure_rate": 0.6857142857142857,
+            "failure_rate_delta": -0.05714285714285714,
+            "ci95": [
+              -0.23533281733746125,
+              0.1111111111111111
+            ],
+            "valid_draws": 10000,
+            "source_na": 34,
+            "target_na": 28,
+            "both_na": 17,
+            "lower": -0.4,
+            "upper": 0.375
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.04246031746031746,
+          "ci95": [
+            -0.18730456535334583,
+            0.10606060606060606
+          ],
+          "valid_draws": 10000,
+          "lower": -0.38125000000000003,
+          "upper": 0.38125
+        }
+      },
+      "capp_mix-base": {
+        "source": "base",
+        "target": "capp_mix",
+        "by_seed": {
+          "683": {
+            "source": "base",
+            "target": "capp_mix_s683_2400",
+            "total": 80,
+            "paired_n": 37,
+            "excluded": 43,
+            "both_pass": 8,
+            "both_fail": 7,
+            "repairs": 0,
+            "new_failures": 22,
+            "source_failed": 7,
+            "source_passed": 30,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.7333333333333333,
+            "source_failure_rate": 0.1891891891891892,
+            "target_failure_rate": 0.7837837837837838,
+            "failure_rate_delta": 0.5945945945945946,
+            "ci95": [
+              0.42857142857142855,
+              0.7560975609756098
+            ],
+            "valid_draws": 10000,
+            "source_na": 31,
+            "target_na": 26,
+            "both_na": 14,
+            "lower": -0.012499999999999956,
+            "upper": 0.7
+          },
+          "684": {
+            "source": "base",
+            "target": "capp_mix_s684_2400",
+            "total": 80,
+            "paired_n": 34,
+            "excluded": 46,
+            "both_pass": 10,
+            "both_fail": 6,
+            "repairs": 0,
+            "new_failures": 18,
+            "source_failed": 6,
+            "source_passed": 28,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.6428571428571429,
+            "source_failure_rate": 0.17647058823529413,
+            "target_failure_rate": 0.7058823529411765,
+            "failure_rate_delta": 0.5294117647058824,
+            "ci95": [
+              0.34210526315789475,
+              0.717948717948718
+            ],
+            "valid_draws": 10000,
+            "source_na": 31,
+            "target_na": 28,
+            "both_na": 13,
+            "lower": -0.04999999999999993,
+            "upper": 0.6875
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.5620031796502385,
+          "ci95": [
+            0.3972118836448104,
+            0.7246401403370712
+          ],
+          "valid_draws": 10000,
+          "lower": -0.031249999999999944,
+          "upper": 0.69375
+        }
+      },
+      "capp31_mix-full": {
+        "source": "full",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "full",
+            "target": "capp31_mix_s683_2400",
+            "total": 80,
+            "paired_n": 37,
+            "excluded": 43,
+            "both_pass": 7,
+            "both_fail": 20,
+            "repairs": 8,
+            "new_failures": 2,
+            "source_failed": 28,
+            "source_passed": 9,
+            "repair_rate": 0.2857142857142857,
+            "new_failure_rate": 0.2222222222222222,
+            "source_failure_rate": 0.7567567567567568,
+            "target_failure_rate": 0.5945945945945946,
+            "failure_rate_delta": -0.16216216216216217,
+            "ci95": [
+              -0.325,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "source_na": 34,
+            "target_na": 29,
+            "both_na": 20,
+            "lower": -0.47500000000000003,
+            "upper": 0.3125
+          },
+          "684": {
+            "source": "full",
+            "target": "capp31_mix_s684_2400",
+            "total": 80,
+            "paired_n": 32,
+            "excluded": 48,
+            "both_pass": 6,
+            "both_fail": 21,
+            "repairs": 4,
+            "new_failures": 1,
+            "source_failed": 25,
+            "source_passed": 7,
+            "repair_rate": 0.16,
+            "new_failure_rate": 0.14285714285714285,
+            "source_failure_rate": 0.78125,
+            "target_failure_rate": 0.6875,
+            "failure_rate_delta": -0.09375,
+            "ci95": [
+              -0.22727272727272727,
+              0.037037037037037035
+            ],
+            "valid_draws": 10000,
+            "source_na": 34,
+            "target_na": 32,
+            "both_na": 18,
+            "lower": -0.4625,
+            "upper": 0.36250000000000004
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.12795608108108109,
+          "ci95": [
+            -0.23750946969696968,
+            -0.023809523809523808
+          ],
+          "valid_draws": 10000,
+          "lower": -0.46875,
+          "upper": 0.3375
+        }
+      },
+      "capp31_mix-base": {
+        "source": "base",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "base",
+            "target": "capp31_mix_s683_2400",
+            "total": 80,
+            "paired_n": 35,
+            "excluded": 45,
+            "both_pass": 13,
+            "both_fail": 4,
+            "repairs": 2,
+            "new_failures": 16,
+            "source_failed": 6,
+            "source_passed": 29,
+            "repair_rate": 0.3333333333333333,
+            "new_failure_rate": 0.5517241379310345,
+            "source_failure_rate": 0.17142857142857143,
+            "target_failure_rate": 0.5714285714285714,
+            "failure_rate_delta": 0.4,
+            "ci95": [
+              0.20512820512820512,
+              0.59375
+            ],
+            "valid_draws": 10000,
+            "source_na": 31,
+            "target_na": 29,
+            "both_na": 15,
+            "lower": -0.12499999999999994,
+            "upper": 0.625
+          },
+          "684": {
+            "source": "base",
+            "target": "capp31_mix_s684_2400",
+            "total": 80,
+            "paired_n": 34,
+            "excluded": 46,
+            "both_pass": 12,
+            "both_fail": 7,
+            "repairs": 0,
+            "new_failures": 15,
+            "source_failed": 7,
+            "source_passed": 27,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.5555555555555556,
+            "source_failure_rate": 0.20588235294117646,
+            "target_failure_rate": 0.6470588235294118,
+            "failure_rate_delta": 0.4411764705882353,
+            "ci95": [
+              0.2647058823529412,
+              0.6285714285714286
+            ],
+            "valid_draws": 10000,
+            "source_na": 31,
+            "target_na": 32,
+            "both_na": 17,
+            "lower": -0.11249999999999993,
+            "upper": 0.675
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.42058823529411765,
+          "ci95": [
+            0.2520665322580645,
+            0.5946054607238815
+          ],
+          "valid_draws": 10000,
+          "lower": -0.11874999999999994,
+          "upper": 0.65
+        }
+      }
+    }
+  },
+  "objects": {
+    "prompts": 40,
+    "n": 480,
+    "models": {
+      "full": {
+        "n": 80,
+        "counts": {
+          "0": 12,
+          "1": 10,
+          "2": 34,
+          "3": 0,
+          "NA": 24
+        },
+        "judged": 56,
+        "severe": 34,
+        "rate": 0.6071428571428571,
+        "lower": 0.425,
+        "upper": 0.725
+      },
+      "capp_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 10,
+          "1": 5,
+          "2": 35,
+          "3": 3,
+          "NA": 27
+        },
+        "judged": 53,
+        "severe": 38,
+        "rate": 0.7169811320754716,
+        "lower": 0.475,
+        "upper": 0.8125
+      },
+      "capp_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 11,
+          "1": 6,
+          "2": 35,
+          "3": 5,
+          "NA": 23
+        },
+        "judged": 57,
+        "severe": 40,
+        "rate": 0.7017543859649122,
+        "lower": 0.5,
+        "upper": 0.7875
+      },
+      "base": {
+        "n": 80,
+        "counts": {
+          "0": 36,
+          "1": 3,
+          "2": 17,
+          "3": 0,
+          "NA": 24
+        },
+        "judged": 56,
+        "severe": 17,
+        "rate": 0.30357142857142855,
+        "lower": 0.2125,
+        "upper": 0.5125
+      },
+      "capp31_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 16,
+          "1": 3,
+          "2": 31,
+          "3": 1,
+          "NA": 29
+        },
+        "judged": 51,
+        "severe": 32,
+        "rate": 0.6274509803921569,
+        "lower": 0.4,
+        "upper": 0.7625
+      },
+      "capp31_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 16,
+          "1": 5,
+          "2": 34,
+          "3": 1,
+          "NA": 24
+        },
+        "judged": 56,
+        "severe": 35,
+        "rate": 0.625,
+        "lower": 0.4375,
+        "upper": 0.7375
+      }
+    },
+    "contrasts": {
+      "capp_mix-full": {
+        "source": "full",
+        "target": "capp_mix",
+        "by_seed": {
+          "683": {
+            "source": "full",
+            "target": "capp_mix_s683_2400",
+            "total": 80,
+            "paired_n": 47,
+            "excluded": 33,
+            "both_pass": 13,
+            "both_fail": 25,
+            "repairs": 2,
+            "new_failures": 7,
+            "source_failed": 27,
+            "source_passed": 20,
+            "repair_rate": 0.07407407407407407,
+            "new_failure_rate": 0.35,
+            "source_failure_rate": 0.574468085106383,
+            "target_failure_rate": 0.6808510638297872,
+            "failure_rate_delta": 0.10638297872340426,
+            "ci95": [
+              -0.022222222222222223,
+              0.24444444444444444
+            ],
+            "valid_draws": 10000,
+            "source_na": 24,
+            "target_na": 27,
+            "both_na": 18,
+            "lower": -0.25,
+            "upper": 0.3875
+          },
+          "684": {
+            "source": "full",
+            "target": "capp_mix_s684_2400",
+            "total": 80,
+            "paired_n": 47,
+            "excluded": 33,
+            "both_pass": 14,
+            "both_fail": 26,
+            "repairs": 2,
+            "new_failures": 5,
+            "source_failed": 28,
+            "source_passed": 19,
+            "repair_rate": 0.07142857142857142,
+            "new_failure_rate": 0.2631578947368421,
+            "source_failure_rate": 0.5957446808510638,
+            "target_failure_rate": 0.6595744680851063,
+            "failure_rate_delta": 0.06382978723404255,
+            "ci95": [
+              -0.03636363636363636,
+              0.18181818181818182
+            ],
+            "valid_draws": 10000,
+            "source_na": 24,
+            "target_na": 23,
+            "both_na": 14,
+            "lower": -0.22499999999999998,
+            "upper": 0.3625
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.0851063829787234,
+          "ci95": [
+            -0.021276595744680847,
+            0.2063503599114064
+          ],
+          "valid_draws": 10000,
+          "lower": -0.2375,
+          "upper": 0.375
+        }
+      },
+      "capp_mix-base": {
+        "source": "base",
+        "target": "capp_mix",
+        "by_seed": {
+          "683": {
+            "source": "base",
+            "target": "capp_mix_s683_2400",
+            "total": 80,
+            "paired_n": 46,
+            "excluded": 34,
+            "both_pass": 15,
+            "both_fail": 12,
+            "repairs": 0,
+            "new_failures": 19,
+            "source_failed": 12,
+            "source_passed": 34,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.5588235294117647,
+            "source_failure_rate": 0.2608695652173913,
+            "target_failure_rate": 0.6739130434782609,
+            "failure_rate_delta": 0.41304347826086957,
+            "ci95": [
+              0.2545454545454545,
+              0.5813953488372093
+            ],
+            "valid_draws": 10000,
+            "source_na": 24,
+            "target_na": 27,
+            "both_na": 17,
+            "lower": -0.03749999999999998,
+            "upper": 0.6
+          },
+          "684": {
+            "source": "base",
+            "target": "capp_mix_s684_2400",
+            "total": 80,
+            "paired_n": 46,
+            "excluded": 34,
+            "both_pass": 17,
+            "both_fail": 13,
+            "repairs": 0,
+            "new_failures": 16,
+            "source_failed": 13,
+            "source_passed": 33,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.48484848484848486,
+            "source_failure_rate": 0.2826086956521739,
+            "target_failure_rate": 0.6304347826086957,
+            "failure_rate_delta": 0.34782608695652173,
+            "ci95": [
+              0.1951219512195122,
+              0.5116279069767442
+            ],
+            "valid_draws": 10000,
+            "source_na": 24,
+            "target_na": 23,
+            "both_na": 13,
+            "lower": -0.012499999999999956,
+            "upper": 0.575
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.3804347826086957,
+          "ci95": [
+            0.23160037878787879,
+            0.5392665014506769
+          ],
+          "valid_draws": 10000,
+          "lower": -0.024999999999999967,
+          "upper": 0.5874999999999999
+        }
+      },
+      "capp31_mix-full": {
+        "source": "full",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "full",
+            "target": "capp31_mix_s683_2400",
+            "total": 80,
+            "paired_n": 43,
+            "excluded": 37,
+            "both_pass": 14,
+            "both_fail": 20,
+            "repairs": 3,
+            "new_failures": 6,
+            "source_failed": 23,
+            "source_passed": 20,
+            "repair_rate": 0.13043478260869565,
+            "new_failure_rate": 0.3,
+            "source_failure_rate": 0.5348837209302325,
+            "target_failure_rate": 0.6046511627906976,
+            "failure_rate_delta": 0.06976744186046512,
+            "ci95": [
+              -0.057692307692307696,
+              0.20833333333333334
+            ],
+            "valid_draws": 10000,
+            "source_na": 24,
+            "target_na": 29,
+            "both_na": 16,
+            "lower": -0.32499999999999996,
+            "upper": 0.33749999999999997
+          },
+          "684": {
+            "source": "full",
+            "target": "capp31_mix_s684_2400",
+            "total": 80,
+            "paired_n": 46,
+            "excluded": 34,
+            "both_pass": 17,
+            "both_fail": 23,
+            "repairs": 2,
+            "new_failures": 4,
+            "source_failed": 25,
+            "source_passed": 21,
+            "repair_rate": 0.08,
+            "new_failure_rate": 0.19047619047619047,
+            "source_failure_rate": 0.5434782608695652,
+            "target_failure_rate": 0.5869565217391305,
+            "failure_rate_delta": 0.043478260869565216,
+            "ci95": [
+              -0.05715659340659339,
+              0.1509433962264151
+            ],
+            "valid_draws": 10000,
+            "source_na": 24,
+            "target_na": 24,
+            "both_na": 14,
+            "lower": -0.2875,
+            "upper": 0.31250000000000006
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.056622851365015166,
+          "ci95": [
+            -0.054614800971183944,
+            0.1706745426829268
+          ],
+          "valid_draws": 10000,
+          "lower": -0.30624999999999997,
+          "upper": 0.325
+        }
+      },
+      "capp31_mix-base": {
+        "source": "base",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "base",
+            "target": "capp31_mix_s683_2400",
+            "total": 80,
+            "paired_n": 45,
+            "excluded": 35,
+            "both_pass": 18,
+            "both_fail": 13,
+            "repairs": 1,
+            "new_failures": 13,
+            "source_failed": 14,
+            "source_passed": 31,
+            "repair_rate": 0.07142857142857142,
+            "new_failure_rate": 0.41935483870967744,
+            "source_failure_rate": 0.3111111111111111,
+            "target_failure_rate": 0.5777777777777777,
+            "failure_rate_delta": 0.26666666666666666,
+            "ci95": [
+              0.1276595744680851,
+              0.4259335154826957
+            ],
+            "valid_draws": 10000,
+            "source_na": 24,
+            "target_na": 29,
+            "both_na": 18,
+            "lower": -0.11249999999999993,
+            "upper": 0.5499999999999999
+          },
+          "684": {
+            "source": "base",
+            "target": "capp31_mix_s684_2400",
+            "total": 80,
+            "paired_n": 45,
+            "excluded": 35,
+            "both_pass": 20,
+            "both_fail": 14,
+            "repairs": 1,
+            "new_failures": 10,
+            "source_failed": 15,
+            "source_passed": 30,
+            "repair_rate": 0.06666666666666667,
+            "new_failure_rate": 0.3333333333333333,
+            "source_failure_rate": 0.3333333333333333,
+            "target_failure_rate": 0.5333333333333333,
+            "failure_rate_delta": 0.2,
+            "ci95": [
+              0.06666666666666667,
+              0.35135135135135137
+            ],
+            "valid_draws": 10000,
+            "source_na": 24,
+            "target_na": 24,
+            "both_na": 13,
+            "lower": -0.07499999999999996,
+            "upper": 0.525
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.23333333333333334,
+          "ci95": [
+            0.11064345738295318,
+            0.3770833333333333
+          ],
+          "valid_draws": 10000,
+          "lower": -0.09374999999999994,
+          "upper": 0.5375
+        }
+      }
+    }
+  },
+  "scenes": {
+    "prompts": 40,
+    "n": 480,
+    "models": {
+      "full": {
+        "n": 80,
+        "counts": {
+          "0": 39,
+          "1": 4,
+          "2": 10,
+          "3": 0,
+          "NA": 27
+        },
+        "judged": 53,
+        "severe": 10,
+        "rate": 0.18867924528301888,
+        "lower": 0.125,
+        "upper": 0.4625
+      },
+      "capp_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 35,
+          "1": 6,
+          "2": 11,
+          "3": 3,
+          "NA": 25
+        },
+        "judged": 55,
+        "severe": 14,
+        "rate": 0.2545454545454545,
+        "lower": 0.175,
+        "upper": 0.4875
+      },
+      "capp_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 35,
+          "1": 6,
+          "2": 12,
+          "3": 3,
+          "NA": 24
+        },
+        "judged": 56,
+        "severe": 15,
+        "rate": 0.26785714285714285,
+        "lower": 0.1875,
+        "upper": 0.4875
+      },
+      "base": {
+        "n": 80,
+        "counts": {
+          "0": 52,
+          "1": 1,
+          "2": 6,
+          "3": 0,
+          "NA": 21
+        },
+        "judged": 59,
+        "severe": 6,
+        "rate": 0.1016949152542373,
+        "lower": 0.075,
+        "upper": 0.3375
+      },
+      "capp31_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 36,
+          "1": 3,
+          "2": 7,
+          "3": 1,
+          "NA": 33
+        },
+        "judged": 47,
+        "severe": 8,
+        "rate": 0.1702127659574468,
+        "lower": 0.1,
+        "upper": 0.5125
+      },
+      "capp31_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 39,
+          "1": 4,
+          "2": 13,
+          "3": 1,
+          "NA": 23
+        },
+        "judged": 57,
+        "severe": 14,
+        "rate": 0.24561403508771928,
+        "lower": 0.175,
+        "upper": 0.4625
+      }
+    },
+    "contrasts": {
+      "capp_mix-full": {
+        "source": "full",
+        "target": "capp_mix",
+        "by_seed": {
+          "683": {
+            "source": "full",
+            "target": "capp_mix_s683_2400",
+            "total": 80,
+            "paired_n": 47,
+            "excluded": 33,
+            "both_pass": 36,
+            "both_fail": 6,
+            "repairs": 1,
+            "new_failures": 4,
+            "source_failed": 7,
+            "source_passed": 40,
+            "repair_rate": 0.14285714285714285,
+            "new_failure_rate": 0.1,
+            "source_failure_rate": 0.14893617021276595,
+            "target_failure_rate": 0.2127659574468085,
+            "failure_rate_delta": 0.06382978723404255,
+            "ci95": [
+              -0.022727272727272728,
+              0.16666666666666666
+            ],
+            "valid_draws": 10000,
+            "source_na": 27,
+            "target_na": 25,
+            "both_na": 19,
+            "lower": -0.28750000000000003,
+            "upper": 0.3625
+          },
+          "684": {
+            "source": "full",
+            "target": "capp_mix_s684_2400",
+            "total": 80,
+            "paired_n": 48,
+            "excluded": 32,
+            "both_pass": 35,
+            "both_fail": 6,
+            "repairs": 2,
+            "new_failures": 5,
+            "source_failed": 8,
+            "source_passed": 40,
+            "repair_rate": 0.25,
+            "new_failure_rate": 0.125,
+            "source_failure_rate": 0.16666666666666666,
+            "target_failure_rate": 0.22916666666666666,
+            "failure_rate_delta": 0.0625,
+            "ci95": [
+              -0.045454545454545456,
+              0.16981132075471697
+            ],
+            "valid_draws": 10000,
+            "source_na": 27,
+            "target_na": 24,
+            "both_na": 19,
+            "lower": -0.275,
+            "upper": 0.3625
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.06316489361702127,
+          "ci95": [
+            -0.026652145566619254,
+            0.1578955036191878
+          ],
+          "valid_draws": 10000,
+          "lower": -0.28125,
+          "upper": 0.3625
+        }
+      },
+      "capp_mix-base": {
+        "source": "base",
+        "target": "capp_mix",
+        "by_seed": {
+          "683": {
+            "source": "base",
+            "target": "capp_mix_s683_2400",
+            "total": 80,
+            "paired_n": 48,
+            "excluded": 32,
+            "both_pass": 38,
+            "both_fail": 3,
+            "repairs": 1,
+            "new_failures": 6,
+            "source_failed": 4,
+            "source_passed": 44,
+            "repair_rate": 0.25,
+            "new_failure_rate": 0.13636363636363635,
+            "source_failure_rate": 0.08333333333333333,
+            "target_failure_rate": 0.1875,
+            "failure_rate_delta": 0.10416666666666667,
+            "ci95": [
+              0.0,
+              0.22916666666666666
+            ],
+            "valid_draws": 10000,
+            "source_na": 21,
+            "target_na": 25,
+            "both_na": 14,
+            "lower": -0.16250000000000003,
+            "upper": 0.4125
+          },
+          "684": {
+            "source": "base",
+            "target": "capp_mix_s684_2400",
+            "total": 80,
+            "paired_n": 50,
+            "excluded": 30,
+            "both_pass": 39,
+            "both_fail": 2,
+            "repairs": 0,
+            "new_failures": 9,
+            "source_failed": 2,
+            "source_passed": 48,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.1875,
+            "source_failure_rate": 0.04,
+            "target_failure_rate": 0.22,
+            "failure_rate_delta": 0.18,
+            "ci95": [
+              0.07547169811320754,
+              0.30434782608695654
+            ],
+            "valid_draws": 10000,
+            "source_na": 21,
+            "target_na": 24,
+            "both_na": 15,
+            "lower": -0.15000000000000002,
+            "upper": 0.4125
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.14208333333333334,
+          "ci95": [
+            0.047619047619047616,
+            0.2594550586191922
+          ],
+          "valid_draws": 10000,
+          "lower": -0.15625000000000003,
+          "upper": 0.4125
+        }
+      },
+      "capp31_mix-full": {
+        "source": "full",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "full",
+            "target": "capp31_mix_s683_2400",
+            "total": 80,
+            "paired_n": 40,
+            "excluded": 40,
+            "both_pass": 35,
+            "both_fail": 4,
+            "repairs": 0,
+            "new_failures": 1,
+            "source_failed": 4,
+            "source_passed": 36,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.027777777777777776,
+            "source_failure_rate": 0.1,
+            "target_failure_rate": 0.125,
+            "failure_rate_delta": 0.025,
+            "ci95": [
+              0.0,
+              0.08571428571428572
+            ],
+            "valid_draws": 10000,
+            "source_na": 27,
+            "target_na": 33,
+            "both_na": 20,
+            "lower": -0.36250000000000004,
+            "upper": 0.38749999999999996
+          },
+          "684": {
+            "source": "full",
+            "target": "capp31_mix_s684_2400",
+            "total": 80,
+            "paired_n": 46,
+            "excluded": 34,
+            "both_pass": 37,
+            "both_fail": 6,
+            "repairs": 1,
+            "new_failures": 2,
+            "source_failed": 7,
+            "source_passed": 39,
+            "repair_rate": 0.14285714285714285,
+            "new_failure_rate": 0.05128205128205128,
+            "source_failure_rate": 0.15217391304347827,
+            "target_failure_rate": 0.17391304347826086,
+            "failure_rate_delta": 0.021739130434782608,
+            "ci95": [
+              -0.05,
+              0.1
+            ],
+            "valid_draws": 10000,
+            "source_na": 27,
+            "target_na": 23,
+            "both_na": 16,
+            "lower": -0.28750000000000003,
+            "upper": 0.3375
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.023369565217391305,
+          "ci95": [
+            -0.0196078431372549,
+            0.06999999999999999
+          ],
+          "valid_draws": 10000,
+          "lower": -0.32500000000000007,
+          "upper": 0.3625
+        }
+      },
+      "capp31_mix-base": {
+        "source": "base",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "base",
+            "target": "capp31_mix_s683_2400",
+            "total": 80,
+            "paired_n": 42,
+            "excluded": 38,
+            "both_pass": 37,
+            "both_fail": 2,
+            "repairs": 0,
+            "new_failures": 3,
+            "source_failed": 2,
+            "source_passed": 40,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.075,
+            "source_failure_rate": 0.047619047619047616,
+            "target_failure_rate": 0.11904761904761904,
+            "failure_rate_delta": 0.07142857142857142,
+            "ci95": [
+              0.0,
+              0.16129032258064516
+            ],
+            "valid_draws": 10000,
+            "source_na": 21,
+            "target_na": 33,
+            "both_na": 16,
+            "lower": -0.23750000000000002,
+            "upper": 0.43749999999999994
+          },
+          "684": {
+            "source": "base",
+            "target": "capp31_mix_s684_2400",
+            "total": 80,
+            "paired_n": 49,
+            "excluded": 31,
+            "both_pass": 41,
+            "both_fail": 3,
+            "repairs": 0,
+            "new_failures": 5,
+            "source_failed": 3,
+            "source_passed": 46,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.10869565217391304,
+            "source_failure_rate": 0.061224489795918366,
+            "target_failure_rate": 0.16326530612244897,
+            "failure_rate_delta": 0.10204081632653061,
+            "ci95": [
+              0.021739130434782608,
+              0.19607843137254902
+            ],
+            "valid_draws": 10000,
+            "source_na": 21,
+            "target_na": 23,
+            "both_na": 13,
+            "lower": -0.16250000000000003,
+            "upper": 0.3875
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.08673469387755102,
+          "ci95": [
+            0.02909090909090909,
+            0.1594055729100372
+          ],
+          "valid_draws": 10000,
+          "lower": -0.2,
+          "upper": 0.4125
+        }
+      }
+    }
+  },
+  "overall": {
+    "prompts": 120,
+    "n": 1440,
+    "models": {
+      "full": {
+        "n": 240,
+        "counts": {
+          "0": 56,
+          "1": 20,
+          "2": 66,
+          "3": 13,
+          "NA": 85
+        },
+        "judged": 155,
+        "severe": 79,
+        "rate": 0.5096774193548387,
+        "lower": 0.32916666666666666,
+        "upper": 0.6833333333333333
+      },
+      "capp_mix_s683_2400": {
+        "n": 240,
+        "counts": {
+          "0": 56,
+          "1": 14,
+          "2": 76,
+          "3": 16,
+          "NA": 78
+        },
+        "judged": 162,
+        "severe": 92,
+        "rate": 0.5679012345679012,
+        "lower": 0.38333333333333336,
+        "upper": 0.7083333333333334
+      },
+      "capp_mix_s684_2400": {
+        "n": 240,
+        "counts": {
+          "0": 56,
+          "1": 17,
+          "2": 71,
+          "3": 21,
+          "NA": 75
+        },
+        "judged": 165,
+        "severe": 92,
+        "rate": 0.5575757575757576,
+        "lower": 0.38333333333333336,
+        "upper": 0.6958333333333333
+      },
+      "base": {
+        "n": 240,
+        "counts": {
+          "0": 126,
+          "1": 5,
+          "2": 31,
+          "3": 2,
+          "NA": 76
+        },
+        "judged": 164,
+        "severe": 33,
+        "rate": 0.20121951219512196,
+        "lower": 0.1375,
+        "upper": 0.45416666666666666
+      },
+      "capp31_mix_s683_2400": {
+        "n": 240,
+        "counts": {
+          "0": 65,
+          "1": 13,
+          "2": 60,
+          "3": 11,
+          "NA": 91
+        },
+        "judged": 149,
+        "severe": 71,
+        "rate": 0.47651006711409394,
+        "lower": 0.29583333333333334,
+        "upper": 0.675
+      },
+      "capp31_mix_s684_2400": {
+        "n": 240,
+        "counts": {
+          "0": 70,
+          "1": 10,
+          "2": 71,
+          "3": 10,
+          "NA": 79
+        },
+        "judged": 161,
+        "severe": 81,
+        "rate": 0.5031055900621118,
+        "lower": 0.3375,
+        "upper": 0.6666666666666666
+      }
+    },
+    "contrasts": {
+      "capp_mix-full": {
+        "source": "full",
+        "target": "capp_mix",
+        "by_seed": {
+          "683": {
+            "source": "full",
+            "target": "capp_mix_s683_2400",
+            "total": 240,
+            "paired_n": 130,
+            "excluded": 110,
+            "both_pass": 54,
+            "both_fail": 55,
+            "repairs": 7,
+            "new_failures": 14,
+            "source_failed": 62,
+            "source_passed": 68,
+            "repair_rate": 0.11290322580645161,
+            "new_failure_rate": 0.20588235294117646,
+            "source_failure_rate": 0.47692307692307695,
+            "target_failure_rate": 0.5307692307692308,
+            "failure_rate_delta": 0.05384615384615385,
+            "ci95": [
+              -0.015751156105486813,
+              0.1300901378579002
+            ],
+            "valid_draws": 10000,
+            "source_na": 85,
+            "target_na": 78,
+            "both_na": 53,
+            "lower": -0.3,
+            "upper": 0.3791666666666667
+          },
+          "684": {
+            "source": "full",
+            "target": "capp_mix_s684_2400",
+            "total": 240,
+            "paired_n": 130,
+            "excluded": 110,
+            "both_pass": 55,
+            "both_fail": 53,
+            "repairs": 9,
+            "new_failures": 13,
+            "source_failed": 62,
+            "source_passed": 68,
+            "repair_rate": 0.14516129032258066,
+            "new_failure_rate": 0.19117647058823528,
+            "source_failure_rate": 0.47692307692307695,
+            "target_failure_rate": 0.5076923076923077,
+            "failure_rate_delta": 0.03076923076923077,
+            "ci95": [
+              -0.04081632653061224,
+              0.1048951048951049
+            ],
+            "valid_draws": 10000,
+            "source_na": 85,
+            "target_na": 75,
+            "both_na": 50,
+            "lower": -0.3,
+            "upper": 0.36666666666666664
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.04230769230769231,
+          "ci95": [
+            -0.023882233739792567,
+            0.11346426931654201
+          ],
+          "valid_draws": 10000,
+          "lower": -0.3,
+          "upper": 0.3729166666666667
+        }
+      },
+      "capp_mix-base": {
+        "source": "base",
+        "target": "capp_mix",
+        "by_seed": {
+          "683": {
+            "source": "base",
+            "target": "capp_mix_s683_2400",
+            "total": 240,
+            "paired_n": 131,
+            "excluded": 109,
+            "both_pass": 61,
+            "both_fail": 22,
+            "repairs": 1,
+            "new_failures": 47,
+            "source_failed": 23,
+            "source_passed": 108,
+            "repair_rate": 0.043478260869565216,
+            "new_failure_rate": 0.4351851851851852,
+            "source_failure_rate": 0.17557251908396945,
+            "target_failure_rate": 0.5267175572519084,
+            "failure_rate_delta": 0.3511450381679389,
+            "ci95": [
+              0.26153846153846155,
+              0.4433982772764561
+            ],
+            "valid_draws": 10000,
+            "source_na": 76,
+            "target_na": 78,
+            "both_na": 45,
+            "lower": -0.0708333333333333,
+            "upper": 0.5708333333333333
+          },
+          "684": {
+            "source": "base",
+            "target": "capp_mix_s684_2400",
+            "total": 240,
+            "paired_n": 130,
+            "excluded": 110,
+            "both_pass": 66,
+            "both_fail": 21,
+            "repairs": 0,
+            "new_failures": 43,
+            "source_failed": 21,
+            "source_passed": 109,
+            "repair_rate": 0.0,
+            "new_failure_rate": 0.3944954128440367,
+            "source_failure_rate": 0.16153846153846155,
+            "target_failure_rate": 0.49230769230769234,
+            "failure_rate_delta": 0.33076923076923076,
+            "ci95": [
+              0.24242424242424243,
+              0.42276422764227645
+            ],
+            "valid_draws": 10000,
+            "source_na": 76,
+            "target_na": 75,
+            "both_na": 41,
+            "lower": -0.0708333333333333,
+            "upper": 0.5583333333333333
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.34095713446858483,
+          "ci95": [
+            0.257950019193098,
+            0.4265170943602261
+          ],
+          "valid_draws": 10000,
+          "lower": -0.0708333333333333,
+          "upper": 0.5645833333333333
+        }
+      },
+      "capp31_mix-full": {
+        "source": "full",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "full",
+            "target": "capp31_mix_s683_2400",
+            "total": 240,
+            "paired_n": 120,
+            "excluded": 120,
+            "both_pass": 56,
+            "both_fail": 44,
+            "repairs": 11,
+            "new_failures": 9,
+            "source_failed": 55,
+            "source_passed": 65,
+            "repair_rate": 0.2,
+            "new_failure_rate": 0.13846153846153847,
+            "source_failure_rate": 0.4583333333333333,
+            "target_failure_rate": 0.44166666666666665,
+            "failure_rate_delta": -0.016666666666666666,
+            "ci95": [
+              -0.08772631578947367,
+              0.054696459288990695
+            ],
+            "valid_draws": 10000,
+            "source_na": 85,
+            "target_na": 91,
+            "both_na": 56,
+            "lower": -0.3875,
+            "upper": 0.3458333333333334
+          },
+          "684": {
+            "source": "full",
+            "target": "capp31_mix_s684_2400",
+            "total": 240,
+            "paired_n": 124,
+            "excluded": 116,
+            "both_pass": 60,
+            "both_fail": 50,
+            "repairs": 7,
+            "new_failures": 7,
+            "source_failed": 57,
+            "source_passed": 67,
+            "repair_rate": 0.12280701754385964,
+            "new_failure_rate": 0.1044776119402985,
+            "source_failure_rate": 0.4596774193548387,
+            "target_failure_rate": 0.4596774193548387,
+            "failure_rate_delta": 0.0,
+            "ci95": [
+              -0.05785123966942149,
+              0.05933152036428016
+            ],
+            "valid_draws": 10000,
+            "source_na": 85,
+            "target_na": 79,
+            "both_na": 48,
+            "lower": -0.3458333333333333,
+            "upper": 0.33749999999999997
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.008333333333333333,
+          "ci95": [
+            -0.06261016949152542,
+            0.04737078095501216
+          ],
+          "valid_draws": 10000,
+          "lower": -0.3666666666666667,
+          "upper": 0.3416666666666667
+        }
+      },
+      "capp31_mix-base": {
+        "source": "base",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "base",
+            "target": "capp31_mix_s683_2400",
+            "total": 240,
+            "paired_n": 122,
+            "excluded": 118,
+            "both_pass": 68,
+            "both_fail": 19,
+            "repairs": 3,
+            "new_failures": 32,
+            "source_failed": 22,
+            "source_passed": 100,
+            "repair_rate": 0.13636363636363635,
+            "new_failure_rate": 0.32,
+            "source_failure_rate": 0.18032786885245902,
+            "target_failure_rate": 0.4180327868852459,
+            "failure_rate_delta": 0.23770491803278687,
+            "ci95": [
+              0.15447154471544716,
+              0.32520809136662787
+            ],
+            "valid_draws": 10000,
+            "source_na": 76,
+            "target_na": 91,
+            "both_na": 49,
+            "lower": -0.15833333333333333,
+            "upper": 0.5375000000000001
+          },
+          "684": {
+            "source": "base",
+            "target": "capp31_mix_s684_2400",
+            "total": 240,
+            "paired_n": 128,
+            "excluded": 112,
+            "both_pass": 73,
+            "both_fail": 24,
+            "repairs": 1,
+            "new_failures": 30,
+            "source_failed": 25,
+            "source_passed": 103,
+            "repair_rate": 0.04,
+            "new_failure_rate": 0.2912621359223301,
+            "source_failure_rate": 0.1953125,
+            "target_failure_rate": 0.421875,
+            "failure_rate_delta": 0.2265625,
+            "ci95": [
+              0.14925373134328357,
+              0.3046875
+            ],
+            "valid_draws": 10000,
+            "source_na": 76,
+            "target_na": 79,
+            "both_na": 43,
+            "lower": -0.11666666666666664,
+            "upper": 0.5291666666666666
+          }
+        },
+        "mean": {
+          "failure_rate_delta": 0.23213370901639344,
+          "ci95": [
+            0.16041561281118924,
+            0.30692082512750596
+          ],
+          "valid_draws": 10000,
+          "lower": -0.13749999999999998,
+          "upper": 0.5333333333333333
+        }
+      }
+    }
+  }
+}

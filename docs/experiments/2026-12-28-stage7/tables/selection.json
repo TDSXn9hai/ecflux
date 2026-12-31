@@ -1,0 +1,539 @@
+{
+  "primary": "ai_review/full/hps/error_delta",
+  "draws": 10000,
+  "bootstrap_seed": 812813,
+  "seeds": [
+    812,
+    813
+  ],
+  "runs": [
+    {
+      "study": "ai_review",
+      "model": "full",
+      "observations_sha256": "d0da6430565c0b86e7a750731f6fa58287314bb05983650e0de56b743bdbe599",
+      "scores_sha256": "b45fdf6a246ed264baf1c76ee87300ecc6d8b8a7fa4b5afb3628fe7bdc81c1fe",
+      "metrics": {
+        "hps": {
+          "prompts": 120,
+          "both_visible": 97,
+          "discordant": 30,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.36666666666666664,
+            "ci95": [
+              0.19444444444444445,
+              0.5454545454545454
+            ],
+            "valid_draws": 10000
+          },
+          "random_error": {
+            "value": 0.422680412371134,
+            "ci95": [
+              0.3489583333333333,
+              0.5
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.4639175257731959,
+            "ci95": [
+              0.37,
+              0.5578947368421052
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": 0.041237113402061855,
+            "ci95": [
+              -0.011245753854193876,
+              0.09659549120234596
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.11666666666666667,
+          "selected_na": 0.1
+        },
+        "clip": {
+          "prompts": 120,
+          "both_visible": 97,
+          "discordant": 30,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.5,
+            "ci95": [
+              0.3225806451612903,
+              0.6818181818181818
+            ],
+            "valid_draws": 10000
+          },
+          "random_error": {
+            "value": 0.422680412371134,
+            "ci95": [
+              0.3489583333333333,
+              0.5
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.422680412371134,
+            "ci95": [
+              0.3333333333333333,
+              0.5116279069767442
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": 0.0,
+            "ci95": [
+              -0.05612244897959184,
+              0.05434782608695652
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.11666666666666667,
+          "selected_na": 0.1
+        }
+      }
+    },
+    {
+      "study": "ai_review",
+      "model": "pruned",
+      "observations_sha256": "d0da6430565c0b86e7a750731f6fa58287314bb05983650e0de56b743bdbe599",
+      "scores_sha256": "387540e612a07ba34310b3bf5a4c1c1fcc281a3f7525f14d8478288b32306517",
+      "metrics": {
+        "hps": {
+          "prompts": 120,
+          "both_visible": 81,
+          "discordant": 13,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.38461538461538464,
+            "ci95": [
+              0.1111111111111111,
+              0.6666666666666666
+            ],
+            "valid_draws": 10000
+          },
+          "random_error": {
+            "value": 0.5987654320987654,
+            "ci95": [
+              0.512987012987013,
+              0.6839156079854808
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.6172839506172839,
+            "ci95": [
+              0.5238095238095238,
+              0.7125035919540229
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": 0.018518518518518517,
+            "ci95": [
+              -0.024390243902439025,
+              0.0625
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.20833333333333334,
+          "selected_na": 0.15833333333333333
+        },
+        "clip": {
+          "prompts": 120,
+          "both_visible": 81,
+          "discordant": 13,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.46153846153846156,
+            "ci95": [
+              0.1875,
+              0.75
+            ],
+            "valid_draws": 10000
+          },
+          "random_error": {
+            "value": 0.5987654320987654,
+            "ci95": [
+              0.512987012987013,
+              0.6839156079854808
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.6049382716049383,
+            "ci95": [
+              0.5068493150684932,
+              0.7012987012987013
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": 0.006172839506172839,
+            "ci95": [
+              -0.03614457831325301,
+              0.04938271604938271
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.20833333333333334,
+          "selected_na": 0.175
+        }
+      }
+    },
+    {
+      "study": "ai_review",
+      "model": "base",
+      "observations_sha256": "d0da6430565c0b86e7a750731f6fa58287314bb05983650e0de56b743bdbe599",
+      "scores_sha256": "f18242f2b2bc3acc5ecfe505bfe595afc532452123f777556edb0d620ab84611",
+      "metrics": {
+        "hps": {
+          "prompts": 120,
+          "both_visible": 106,
+          "discordant": 15,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.6,
+            "ci95": [
+              0.3333333333333333,
+              0.8571428571428571
+            ],
+            "valid_draws": 10000
+          },
+          "random_error": {
+            "value": 0.14622641509433962,
+            "ci95": [
+              0.09259259259259259,
+              0.20476190476190476
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.1320754716981132,
+            "ci95": [
+              0.07207207207207207,
+              0.19801980198019803
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": -0.014150943396226415,
+            "ci95": [
+              -0.049560810810810804,
+              0.0196078431372549
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.07083333333333333,
+          "selected_na": 0.08333333333333333
+        },
+        "clip": {
+          "prompts": 120,
+          "both_visible": 106,
+          "discordant": 15,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.5333333333333333,
+            "ci95": [
+              0.2727272727272727,
+              0.7857142857142857
+            ],
+            "valid_draws": 10000
+          },
+          "random_error": {
+            "value": 0.14622641509433962,
+            "ci95": [
+              0.09259259259259259,
+              0.20476190476190476
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.14150943396226415,
+            "ci95": [
+              0.0784313725490196,
+              0.20952380952380953
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": -0.0047169811320754715,
+            "ci95": [
+              -0.04090909090909091,
+              0.030303030303030304
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.07083333333333333,
+          "selected_na": 0.06666666666666667
+        }
+      }
+    },
+    {
+      "study": "ai_review",
+      "model": "cloud",
+      "observations_sha256": "d0da6430565c0b86e7a750731f6fa58287314bb05983650e0de56b743bdbe599",
+      "scores_sha256": "5defeea2cb9104ce4cff0ac0ab8be0a22d4961ad6848b30c314e3c6e5b72f953",
+      "metrics": {
+        "hps": {
+          "prompts": 120,
+          "both_visible": 111,
+          "discordant": 8,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.625,
+            "ci95": [
+              0.25,
+              1.0
+            ],
+            "valid_draws": 10000
+          },
+          "random_error": {
+            "value": 0.05405405405405406,
+            "ci95": [
+              0.022935779816513763,
+              0.09009009009009009
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.04504504504504504,
+            "ci95": [
+              0.009174311926605505,
+              0.08771929824561403
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": -0.009009009009009009,
+            "ci95": [
+              -0.03333333333333333,
+              0.013888888888888888
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.05,
+          "selected_na": 0.05
+        },
+        "clip": {
+          "prompts": 120,
+          "both_visible": 111,
+          "discordant": 8,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.375,
+            "ci95": [
+              0.0,
+              0.75
+            ],
+            "valid_draws": 10000
+          },
+          "random_error": {
+            "value": 0.05405405405405406,
+            "ci95": [
+              0.022935779816513763,
+              0.09009009009009009
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.06306306306306306,
+            "ci95": [
+              0.02608695652173913,
+              0.11009174311926606
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": 0.009009009009009009,
+            "ci95": [
+              -0.013888888888888888,
+              0.0330188679245283
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.05,
+          "selected_na": 0.05
+        }
+      }
+    },
+    {
+      "study": "review_bridge/report",
+      "model": "full",
+      "observations_sha256": "960d6451c005e6158aec07534df64d20900067ddcc6109921f803afbabd66ccf",
+      "scores_sha256": "b45fdf6a246ed264baf1c76ee87300ecc6d8b8a7fa4b5afb3628fe7bdc81c1fe",
+      "metrics": {
+        "hps": {
+          "prompts": 120,
+          "both_visible": 51,
+          "discordant": 9,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.3333333333333333,
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ],
+            "valid_draws": 9998
+          },
+          "random_error": {
+            "value": 0.5,
+            "ci95": [
+              0.3902439024390244,
+              0.6087055335968379
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.5294117647058824,
+            "ci95": [
+              0.4090909090909091,
+              0.65
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": 0.029411764705882353,
+            "ci95": [
+              -0.02631578947368421,
+              0.08653846153846154
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.36666666666666664,
+          "selected_na": 0.325
+        },
+        "clip": {
+          "prompts": 120,
+          "both_visible": 51,
+          "discordant": 9,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.5555555555555556,
+            "ci95": [
+              0.2,
+              0.8888888888888888
+            ],
+            "valid_draws": 9998
+          },
+          "random_error": {
+            "value": 0.5,
+            "ci95": [
+              0.3902439024390244,
+              0.6087055335968379
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.49019607843137253,
+            "ci95": [
+              0.3673469387755102,
+              0.6140350877192983
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": -0.00980392156862745,
+            "ci95": [
+              -0.06521739130434782,
+              0.04807692307692308
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.36666666666666664,
+          "selected_na": 0.35
+        }
+      }
+    },
+    {
+      "study": "review_deployment/report",
+      "model": "full",
+      "observations_sha256": "3ca7930a2be831b40cd4bf45f321030c5a5035ac3bf15774c9bf46032c6cb5bf",
+      "scores_sha256": "b45fdf6a246ed264baf1c76ee87300ecc6d8b8a7fa4b5afb3628fe7bdc81c1fe",
+      "metrics": {
+        "hps": {
+          "prompts": 120,
+          "both_visible": 57,
+          "discordant": 5,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.4,
+            "ci95": [
+              0.0,
+              1.0
+            ],
+            "valid_draws": 9937
+          },
+          "random_error": {
+            "value": 0.5,
+            "ci95": [
+              0.3854166666666667,
+              0.6111111111111112
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.5087719298245614,
+            "ci95": [
+              0.38596491228070173,
+              0.6271186440677966
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": 0.008771929824561403,
+            "ci95": [
+              -0.028578296703296695,
+              0.04807692307692308
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.3541666666666667,
+          "selected_na": 0.2916666666666667
+        },
+        "clip": {
+          "prompts": 120,
+          "both_visible": 57,
+          "discordant": 5,
+          "ties_on_discordant": 0,
+          "correct": {
+            "value": 0.8,
+            "ci95": [
+              0.3333333333333333,
+              1.0
+            ],
+            "valid_draws": 9937
+          },
+          "random_error": {
+            "value": 0.5,
+            "ci95": [
+              0.3854166666666667,
+              0.6111111111111112
+            ],
+            "valid_draws": 10000
+          },
+          "selected_error": {
+            "value": 0.47368421052631576,
+            "ci95": [
+              0.3508771929824561,
+              0.5925925925925926
+            ],
+            "valid_draws": 10000
+          },
+          "error_delta": {
+            "value": -0.02631578947368421,
+            "ci95": [
+              -0.06666666666666667,
+              0.00909090909090909
+            ],
+            "valid_draws": 10000
+          },
+          "random_na": 0.3541666666666667,
+          "selected_na": 0.3333333333333333
+        }
+      }
+    }
+  ]
+}

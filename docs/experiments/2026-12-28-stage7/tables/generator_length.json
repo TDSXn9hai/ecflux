@@ -1,0 +1,26 @@
+{
+  "4B_holdout": {
+    "count": 200,
+    "over_512": 0,
+    "max": 232,
+    "median": 164.0
+  },
+  "4B_hpsv2_filtered": {
+    "count": 3185,
+    "over_512": 0,
+    "max": 105,
+    "median": 27
+  },
+  "9B_holdout": {
+    "count": 200,
+    "over_512": 0,
+    "max": 232,
+    "median": 164.0
+  },
+  "9B_hpsv2_filtered": {
+    "count": 3185,
+    "over_512": 0,
+    "max": 105,
+    "median": 27
+  }
+}

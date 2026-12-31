@@ -1,0 +1,25 @@
+_base_: distill.yaml
+student: outputs/stage5_apra/main/pruned
+data:
+  mode: cache
+  cache_dirs: [data/cache/stage7_A]
+distill:
+  robust: false
+  hidden_kind: relations
+  attn_kind: spatial
+  lambda_hid: 0.1
+  lambda_attn: 0.12
+  ramp_start: 100
+  ramp_end: 500
+  grad_diagnostics:
+    steps: [0, 150, 300, 500, 650, 799]
+train:
+  micro_batch_size: 4
+  global_batch_size: 64
+  paired_order: true
+  skip_unused_teacher: true
+  max_steps: 800
+  log_every: 10
+  save_every: 400
+  warmup_steps: 40
+  num_workers: 3

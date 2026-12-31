@@ -2,7 +2,13 @@
 
 python scripts/distill.py --config configs/distill.yaml --out outputs/distill/full
 python scripts/distill.py --config configs/distill.yaml --out outputs/distill/no_attn --set distill.use_attn=false
+python scripts/distill.py --out outputs/distill/probe --set 'distill.grad_diagnostics.steps=[0,2000,5000]'
 CUDA_VISIBLE_DEVICES=1,3,4 torchrun --nproc_per_node 3 scripts/distill.py ...   # 多卡数据并行（每卡一份学生 + 在线教师）
+
+梯度诊断仅取指定 step（从 0 开始）上 rank 0 的首个微批，写入输出目录的 grad_diagnostics.jsonl。
+默认测量学生 x_embedder.weight，可用 distill.grad_diagnostics.params 指定共享参数名列表。
+纯 RF 对照使用 --set distill.use_vel=false distill.use_hid=false distill.use_attn=false
+distill.lambda_gt=1.0 distill.robust=false（训练器仍会计算教师前向）。
 """
 
 import os
@@ -20,6 +26,9 @@ def main():
     args = base_parser(__doc__, "configs/distill.yaml").parse_args()
     cfg = init(args)
     out = args.out or os.path.join(cfg["paths"]["output_root"], "distill", "default")
+    diagnostics = cfg["distill"].get("grad_diagnostics")
+    if diagnostics:
+        diagnostics.setdefault("path", os.path.join(out, "grad_diagnostics.jsonl"))
     device = get_device(cfg.get("device"))
     if "LOCAL_RANK" in os.environ:  # torchrun
         local = int(os.environ["LOCAL_RANK"])

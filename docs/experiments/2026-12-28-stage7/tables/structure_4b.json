@@ -1,0 +1,705 @@
+{
+  "people": {
+    "prompts": 40,
+    "models": {
+      "v4_mix_s681_800": {
+        "counts": {
+          "0": 4,
+          "1": 6,
+          "2": 34,
+          "3": 16,
+          "NA": 20
+        },
+        "n": 80,
+        "judged": 60,
+        "severe": 50,
+        "rate": 0.8333333333333334,
+        "ci95": [
+          0.7454545454545455,
+          0.9152542372881356
+        ],
+        "valid_draws": 10000,
+        "lower": 0.625,
+        "upper": 0.875
+      },
+      "n4_mix_s681_800": {
+        "counts": {
+          "0": 4,
+          "1": 2,
+          "2": 36,
+          "3": 13,
+          "NA": 25
+        },
+        "n": 80,
+        "judged": 55,
+        "severe": 49,
+        "rate": 0.8909090909090909,
+        "ci95": [
+          0.8,
+          0.9636363636363636
+        ],
+        "valid_draws": 10000,
+        "lower": 0.6125,
+        "upper": 0.925
+      },
+      "rf_mix_s681_800": {
+        "counts": {
+          "0": 3,
+          "1": 3,
+          "2": 40,
+          "3": 15,
+          "NA": 19
+        },
+        "n": 80,
+        "judged": 61,
+        "severe": 55,
+        "rate": 0.9016393442622951,
+        "ci95": [
+          0.8245614035087719,
+          0.967741935483871
+        ],
+        "valid_draws": 10000,
+        "lower": 0.6875,
+        "upper": 0.925
+      }
+    },
+    "comparisons": [
+      {
+        "source": "v4_mix_s681_800",
+        "target": "n4_mix_s681_800",
+        "total": 80,
+        "paired_n": 50,
+        "excluded": 30,
+        "both_pass": 5,
+        "both_fail": 42,
+        "repairs": 0,
+        "new_failures": 3,
+        "source_failed": 42,
+        "source_passed": 8,
+        "repair_rate": 0.0,
+        "new_failure_rate": 0.375,
+        "source_failure_rate": 0.84,
+        "target_failure_rate": 0.9,
+        "failure_rate_delta": 0.06,
+        "ci95": [
+          0.0,
+          0.12727272727272726
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "new_failure_rate_ci95": [
+          0.0,
+          0.75
+        ],
+        "lower": -0.26249999999999996,
+        "upper": 0.30000000000000004
+      },
+      {
+        "source": "v4_mix_s681_800",
+        "target": "rf_mix_s681_800",
+        "total": 80,
+        "paired_n": 51,
+        "excluded": 29,
+        "both_pass": 4,
+        "both_fail": 40,
+        "repairs": 2,
+        "new_failures": 5,
+        "source_failed": 42,
+        "source_passed": 9,
+        "repair_rate": 0.047619047619047616,
+        "new_failure_rate": 0.5555555555555556,
+        "source_failure_rate": 0.8235294117647058,
+        "target_failure_rate": 0.8823529411764706,
+        "failure_rate_delta": 0.058823529411764705,
+        "ci95": [
+          -0.04081632653061224,
+          0.16
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.0,
+          0.11904761904761904
+        ],
+        "new_failure_rate_ci95": [
+          0.2,
+          0.8888888888888888
+        ],
+        "lower": -0.1875,
+        "upper": 0.30000000000000004
+      },
+      {
+        "source": "n4_mix_s681_800",
+        "target": "rf_mix_s681_800",
+        "total": 80,
+        "paired_n": 46,
+        "excluded": 34,
+        "both_pass": 1,
+        "both_fail": 37,
+        "repairs": 4,
+        "new_failures": 4,
+        "source_failed": 41,
+        "source_passed": 5,
+        "repair_rate": 0.0975609756097561,
+        "new_failure_rate": 0.8,
+        "source_failure_rate": 0.8913043478260869,
+        "target_failure_rate": 0.8913043478260869,
+        "failure_rate_delta": 0.0,
+        "ci95": [
+          -0.12,
+          0.125
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.022727272727272728,
+          0.1951219512195122
+        ],
+        "new_failure_rate_ci95": [
+          0.3333333333333333,
+          1.0
+        ],
+        "lower": -0.23750000000000004,
+        "upper": 0.3125
+      }
+    ]
+  },
+  "objects": {
+    "prompts": 40,
+    "models": {
+      "v4_mix_s681_800": {
+        "counts": {
+          "0": 11,
+          "1": 3,
+          "2": 32,
+          "3": 7,
+          "NA": 27
+        },
+        "n": 80,
+        "judged": 53,
+        "severe": 39,
+        "rate": 0.7358490566037735,
+        "ci95": [
+          0.5769230769230769,
+          0.8823529411764706
+        ],
+        "valid_draws": 10000,
+        "lower": 0.4875,
+        "upper": 0.825
+      },
+      "n4_mix_s681_800": {
+        "counts": {
+          "0": 11,
+          "1": 2,
+          "2": 35,
+          "3": 5,
+          "NA": 27
+        },
+        "n": 80,
+        "judged": 53,
+        "severe": 40,
+        "rate": 0.7547169811320755,
+        "ci95": [
+          0.5964912280701754,
+          0.9
+        ],
+        "valid_draws": 10000,
+        "lower": 0.5,
+        "upper": 0.8375
+      },
+      "rf_mix_s681_800": {
+        "counts": {
+          "0": 13,
+          "1": 5,
+          "2": 32,
+          "3": 7,
+          "NA": 23
+        },
+        "n": 80,
+        "judged": 57,
+        "severe": 39,
+        "rate": 0.6842105263157895,
+        "ci95": [
+          0.5357142857142857,
+          0.8253968253968254
+        ],
+        "valid_draws": 10000,
+        "lower": 0.4875,
+        "upper": 0.775
+      }
+    },
+    "comparisons": [
+      {
+        "source": "v4_mix_s681_800",
+        "target": "n4_mix_s681_800",
+        "total": 80,
+        "paired_n": 48,
+        "excluded": 32,
+        "both_pass": 12,
+        "both_fail": 34,
+        "repairs": 1,
+        "new_failures": 1,
+        "source_failed": 35,
+        "source_passed": 13,
+        "repair_rate": 0.02857142857142857,
+        "new_failure_rate": 0.07692307692307693,
+        "source_failure_rate": 0.7291666666666666,
+        "target_failure_rate": 0.7291666666666666,
+        "failure_rate_delta": 0.0,
+        "ci95": [
+          -0.057692307692307696,
+          0.061224489795918366
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.0,
+          0.09375
+        ],
+        "new_failure_rate_ci95": [
+          0.0,
+          0.2857142857142857
+        ],
+        "lower": -0.32499999999999996,
+        "upper": 0.35000000000000003
+      },
+      {
+        "source": "v4_mix_s681_800",
+        "target": "rf_mix_s681_800",
+        "total": 80,
+        "paired_n": 46,
+        "excluded": 34,
+        "both_pass": 11,
+        "both_fail": 28,
+        "repairs": 4,
+        "new_failures": 3,
+        "source_failed": 32,
+        "source_passed": 14,
+        "repair_rate": 0.125,
+        "new_failure_rate": 0.21428571428571427,
+        "source_failure_rate": 0.6956521739130435,
+        "target_failure_rate": 0.6739130434782609,
+        "failure_rate_delta": -0.021739130434782608,
+        "ci95": [
+          -0.14583333333333334,
+          0.11627906976744186
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.02857142857142857,
+          0.25
+        ],
+        "new_failure_rate_ci95": [
+          0.0,
+          0.545707070707067
+        ],
+        "lower": -0.33749999999999997,
+        "upper": 0.28750000000000003
+      },
+      {
+        "source": "n4_mix_s681_800",
+        "target": "rf_mix_s681_800",
+        "total": 80,
+        "paired_n": 44,
+        "excluded": 36,
+        "both_pass": 10,
+        "both_fail": 26,
+        "repairs": 5,
+        "new_failures": 3,
+        "source_failed": 31,
+        "source_passed": 13,
+        "repair_rate": 0.16129032258064516,
+        "new_failure_rate": 0.23076923076923078,
+        "source_failure_rate": 0.7045454545454546,
+        "target_failure_rate": 0.6590909090909091,
+        "failure_rate_delta": -0.045454545454545456,
+        "ci95": [
+          -0.16666666666666666,
+          0.08888888888888889
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.038461538461538464,
+          0.3
+        ],
+        "new_failure_rate_ci95": [
+          0.0,
+          0.6
+        ],
+        "lower": -0.35000000000000003,
+        "upper": 0.275
+      }
+    ]
+  },
+  "scenes": {
+    "prompts": 40,
+    "models": {
+      "v4_mix_s681_800": {
+        "counts": {
+          "0": 36,
+          "1": 3,
+          "2": 10,
+          "3": 1,
+          "NA": 30
+        },
+        "n": 80,
+        "judged": 50,
+        "severe": 11,
+        "rate": 0.22,
+        "ci95": [
+          0.10638297872340426,
+          0.35294117647058826
+        ],
+        "valid_draws": 10000,
+        "lower": 0.1375,
+        "upper": 0.5125
+      },
+      "n4_mix_s681_800": {
+        "counts": {
+          "0": 31,
+          "1": 5,
+          "2": 9,
+          "3": 1,
+          "NA": 34
+        },
+        "n": 80,
+        "judged": 46,
+        "severe": 10,
+        "rate": 0.21739130434782608,
+        "ci95": [
+          0.06818181818181818,
+          0.3902439024390244
+        ],
+        "valid_draws": 10000,
+        "lower": 0.125,
+        "upper": 0.55
+      },
+      "rf_mix_s681_800": {
+        "counts": {
+          "0": 35,
+          "1": 6,
+          "2": 11,
+          "3": 1,
+          "NA": 27
+        },
+        "n": 80,
+        "judged": 53,
+        "severe": 12,
+        "rate": 0.22641509433962265,
+        "ci95": [
+          0.09803921568627451,
+          0.37254901960784315
+        ],
+        "valid_draws": 10000,
+        "lower": 0.15,
+        "upper": 0.4875
+      }
+    },
+    "comparisons": [
+      {
+        "source": "v4_mix_s681_800",
+        "target": "n4_mix_s681_800",
+        "total": 80,
+        "paired_n": 41,
+        "excluded": 39,
+        "both_pass": 32,
+        "both_fail": 5,
+        "repairs": 2,
+        "new_failures": 2,
+        "source_failed": 7,
+        "source_passed": 34,
+        "repair_rate": 0.2857142857142857,
+        "new_failure_rate": 0.058823529411764705,
+        "source_failure_rate": 0.17073170731707318,
+        "target_failure_rate": 0.17073170731707318,
+        "failure_rate_delta": 0.0,
+        "ci95": [
+          -0.1,
+          0.0975609756097561
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.0,
+          0.7777777777777778
+        ],
+        "new_failure_rate_ci95": [
+          0.0,
+          0.15625
+        ],
+        "lower": -0.38749999999999996,
+        "upper": 0.41250000000000003
+      },
+      {
+        "source": "v4_mix_s681_800",
+        "target": "rf_mix_s681_800",
+        "total": 80,
+        "paired_n": 43,
+        "excluded": 37,
+        "both_pass": 33,
+        "both_fail": 7,
+        "repairs": 1,
+        "new_failures": 2,
+        "source_failed": 8,
+        "source_passed": 35,
+        "repair_rate": 0.125,
+        "new_failure_rate": 0.05714285714285714,
+        "source_failure_rate": 0.18604651162790697,
+        "target_failure_rate": 0.20930232558139536,
+        "failure_rate_delta": 0.023255813953488372,
+        "ci95": [
+          -0.05,
+          0.1111111111111111
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.0,
+          0.5
+        ],
+        "new_failure_rate_ci95": [
+          0.0,
+          0.15384615384615385
+        ],
+        "lower": -0.36249999999999993,
+        "upper": 0.35
+      },
+      {
+        "source": "n4_mix_s681_800",
+        "target": "rf_mix_s681_800",
+        "total": 80,
+        "paired_n": 43,
+        "excluded": 37,
+        "both_pass": 32,
+        "both_fail": 6,
+        "repairs": 3,
+        "new_failures": 2,
+        "source_failed": 9,
+        "source_passed": 34,
+        "repair_rate": 0.3333333333333333,
+        "new_failure_rate": 0.058823529411764705,
+        "source_failure_rate": 0.20930232558139536,
+        "target_failure_rate": 0.18604651162790697,
+        "failure_rate_delta": -0.023255813953488372,
+        "ci95": [
+          -0.1282051282051282,
+          0.08
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.0,
+          0.7142857142857143
+        ],
+        "new_failure_rate_ci95": [
+          0.0,
+          0.16003225806451565
+        ],
+        "lower": -0.4,
+        "upper": 0.3625
+      }
+    ]
+  },
+  "overall": {
+    "prompts": 120,
+    "models": {
+      "v4_mix_s681_800": {
+        "counts": {
+          "0": 51,
+          "1": 12,
+          "2": 76,
+          "3": 24,
+          "NA": 77
+        },
+        "n": 240,
+        "judged": 163,
+        "severe": 100,
+        "rate": 0.6134969325153374,
+        "ci95": [
+          0.5380116959064327,
+          0.6875
+        ],
+        "valid_draws": 10000,
+        "lower": 0.4166666666666667,
+        "upper": 0.7375
+      },
+      "n4_mix_s681_800": {
+        "counts": {
+          "0": 46,
+          "1": 9,
+          "2": 80,
+          "3": 19,
+          "NA": 86
+        },
+        "n": 240,
+        "judged": 154,
+        "severe": 99,
+        "rate": 0.6428571428571429,
+        "ci95": [
+          0.5605095541401274,
+          0.7234112541993281
+        ],
+        "valid_draws": 10000,
+        "lower": 0.4125,
+        "upper": 0.7708333333333334
+      },
+      "rf_mix_s681_800": {
+        "counts": {
+          "0": 51,
+          "1": 14,
+          "2": 83,
+          "3": 23,
+          "NA": 69
+        },
+        "n": 240,
+        "judged": 171,
+        "severe": 106,
+        "rate": 0.6198830409356725,
+        "ci95": [
+          0.5454545454545454,
+          0.6941176470588235
+        ],
+        "valid_draws": 10000,
+        "lower": 0.44166666666666665,
+        "upper": 0.7291666666666666
+      }
+    },
+    "comparisons": [
+      {
+        "source": "v4_mix_s681_800",
+        "target": "n4_mix_s681_800",
+        "total": 240,
+        "paired_n": 139,
+        "excluded": 101,
+        "both_pass": 49,
+        "both_fail": 81,
+        "repairs": 3,
+        "new_failures": 6,
+        "source_failed": 84,
+        "source_passed": 55,
+        "repair_rate": 0.03571428571428571,
+        "new_failure_rate": 0.10909090909090909,
+        "source_failure_rate": 0.60431654676259,
+        "target_failure_rate": 0.6258992805755396,
+        "failure_rate_delta": 0.02158273381294964,
+        "ci95": [
+          -0.020551487954652805,
+          0.06428571428571428
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.0,
+          0.07954545454545454
+        ],
+        "new_failure_rate_ci95": [
+          0.03571428571428571,
+          0.20290421195652167
+        ],
+        "lower": -0.32500000000000007,
+        "upper": 0.3541666666666667
+      },
+      {
+        "source": "v4_mix_s681_800",
+        "target": "rf_mix_s681_800",
+        "total": 240,
+        "paired_n": 140,
+        "excluded": 100,
+        "both_pass": 48,
+        "both_fail": 75,
+        "repairs": 7,
+        "new_failures": 10,
+        "source_failed": 82,
+        "source_passed": 58,
+        "repair_rate": 0.08536585365853659,
+        "new_failure_rate": 0.1724137931034483,
+        "source_failure_rate": 0.5857142857142857,
+        "target_failure_rate": 0.6071428571428571,
+        "failure_rate_delta": 0.02142857142857143,
+        "ci95": [
+          -0.03875968992248062,
+          0.08391608391608392
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.030295454545454552,
+          0.14865583668775148
+        ],
+        "new_failure_rate_ci95": [
+          0.07246376811594203,
+          0.2857142857142857
+        ],
+        "lower": -0.2958333333333334,
+        "upper": 0.31249999999999994
+      },
+      {
+        "source": "n4_mix_s681_800",
+        "target": "rf_mix_s681_800",
+        "total": 240,
+        "paired_n": 133,
+        "excluded": 107,
+        "both_pass": 43,
+        "both_fail": 69,
+        "repairs": 12,
+        "new_failures": 9,
+        "source_failed": 81,
+        "source_passed": 52,
+        "repair_rate": 0.14814814814814814,
+        "new_failure_rate": 0.17307692307692307,
+        "source_failure_rate": 0.6090225563909775,
+        "target_failure_rate": 0.5864661654135338,
+        "failure_rate_delta": -0.022556390977443608,
+        "ci95": [
+          -0.08871415770609319,
+          0.044646188699360295
+        ],
+        "valid_draws": 10000,
+        "repair_rate_ci95": [
+          0.07765123226288276,
+          0.22666666666666666
+        ],
+        "new_failure_rate_ci95": [
+          0.06666666666666667,
+          0.3
+        ],
+        "lower": -0.3291666666666667,
+        "upper": 0.31666666666666665
+      }
+    ]
+  },
+  "protocol": {
+    "schema": "stage7-candidate-ai-v1",
+    "study_id": "9034fab57d239709695d131d93b0170ec3e70d5d9d991f883d1b225f02454f23",
+    "human": false,
+    "ratings": {
+      "B001": {
+        "file": "B001.tsv",
+        "sha256": "d5d529ae40bba9e182ed41d6e90191d50371c1c2d95ea84aeeb4222d6f43222a"
+      },
+      "B002": {
+        "file": "B002.tsv",
+        "sha256": "4cf00aba780a42375e5c83c8ff805fc9166352d883266316662673109fedfdf9"
+      },
+      "B003": {
+        "file": "B003.tsv",
+        "sha256": "2dc635e8d10f4b48ccf189840c48318e635a998f756c2af0447d7299c7e1e466"
+      },
+      "B004": {
+        "file": "B004.tsv",
+        "sha256": "448609bf83fc97e15a51bec5cfee3f593e4948dafaf07c1437edf41cd1c2fddd"
+      },
+      "B005": {
+        "file": "B005.tsv",
+        "sha256": "0a9f4c4f4babc4ee3e5fa0a7ad452a77b62ab901ca7bb194bf7c78d82bb13cbf"
+      },
+      "B006": {
+        "file": "B006.tsv",
+        "sha256": "74b75ad82d80af8a0f52b51f12a7fd6f0f7ad977fc5d173402deb2b8f0b63fe3"
+      }
+    },
+    "manifest_sha256": "b2995e64b9afdea7fbd72ffee716c46551375fd1bd8b9f843e82a5f020c4a034",
+    "observations_sha256": "e43696308f87dcb73453339e5a5ce9677b8fd4f3f846a97bdad8bd4e9d488968",
+    "draws": 10000,
+    "seed": 83011,
+    "bootstrap": "类别内整条提示词有放回重抽，保留两个种子及全部模型，取有效抽样的 2.5% 和 97.5% 分位。",
+    "primary": "每图一次 AI 观察。2、3 计错误，排除 NA。配对仅限双方可判，差值为目标减来源。零分母记 null。",
+    "paired": "修复率以来源错误数为分母，新增率以来源非错误数为分母。配对 ci95 为差值区间。",
+    "sensitivity": "lower、upper 以全样本为分母，分别取 NA 全正常和全错误。差值下界取目标下界减来源上界，上界反之。"
+  }
+}

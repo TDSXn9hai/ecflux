@@ -57,11 +57,11 @@ Python 3.10 也可运行（NumPy 使用 2.2.x）。硬件按报告设定为单�
 - `.venv-hpsv3`：HPSv3 打分，torch 2.4.1 + transformers 4.45.2，完整版本见 `requirements.hpsv3.lock.txt`。
 - 同时下载 HPSv3 与 Qwen2-VL-7B-Instruct 权重到 `weights/hpsv3`（ModelScope，约 31GB），并把 T2I-CompBench 的 BLIP / UniDet / DPT 权重指向 `weights/benchmark_eval`。T2I-CompBench 的 CLIP 固定从 `~/.cache/clip` 读取，该目录不存在时会链接到 `weights/clip_cache`。
 
-内网下载可设置：
+如需代理，请替换示例地址并取消前两行的注释。
 
 ```bash
-export https_proxy=http://agent.baidu.com:8891
-export http_proxy=$https_proxy
+# export https_proxy=http://proxy.example.org:8080
+# export http_proxy=$https_proxy
 export HF_ENDPOINT=https://hf-mirror.com
 ```
 
@@ -305,3 +305,13 @@ python tests/real_weights_check.py weights/FLUX.2-klein-base-4B   # 真实 4B Di
 - 路由模型、冻结特征、回放和归一化逐图分数存放于
   <https://huggingface.co/TDSXn9hai/ecflux> 的 `router_20261225/`。
 - 路由相关单元测试与集成测试共 161 项，均可在 CPU 上运行。
+
+## 12. 结构畸变与多级蒸馏补实验
+
+[论文结果、图表与复核入口](docs/experiments/2026-12-28-stage7/README.md)汇总了结构畸变定向题、
+等参数剪枝、2.891B 与 3.120B 容量对照、教师与训练数据消融、真值 RF 联合监督，以及固定云调用次数的路由回放。
+首次实验与事后追加的顺序见[实验协议](STAGE7_EXPERIMENT.md)。
+
+多级蒸馏同时测量教师目标拟合、独立生成的组合正确率和图像结构。辅助误差降低并不保证生成分数提高。
+结构表为匿名 AI 观察，无法判断的图片单列。真人评审包与训练权重保存在本地实验目录。
+本轮沿用原路由器与部署权重，未进行消费级显卡时延测量。

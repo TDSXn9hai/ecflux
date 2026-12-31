@@ -1,0 +1,609 @@
+{
+  "protocol": {
+    "schema": "stage7-paired-structure-v1",
+    "human": false,
+    "arms": [
+      "capp_mix",
+      "capp31_mix"
+    ],
+    "seeds": [
+      683,
+      684
+    ],
+    "single_seed_demo": false,
+    "steps": 2400,
+    "generation_seeds": [
+      812,
+      813
+    ],
+    "draws": 10000,
+    "bootstrap_seed": 83011,
+    "bootstrap": "类别内按提示词有放回重抽，所有组和训练种子共享抽样，保留两次生成。95% 百分位区间仅反映提示词抽样波动，不能推断训练方差。",
+    "sensitivity": "敏感性界限以全样本为分母，保留已知判断。下界只将来源的 NA 计为错误，上界只将目标的 NA 计为错误。",
+    "primary": "2、3 计错误。各训练种子分别按共同可判图计算目标减来源，双种子等权。零分母记 null。"
+  },
+  "sources": [
+    {
+      "directory": "outputs/stage7_20261228/review_extension/report",
+      "summary_sha256": "6a9c0200d85bae90f1efa307afaacb56ee677d8bf67afc234b94a92eda8436af",
+      "models": [
+        "rv4_mix_s683_2400",
+        "rv4_mix_s684_2400",
+        "rn4_mix_s683_2400",
+        "rn4_mix_s684_2400",
+        "capp_mix_s683_2400",
+        "capp_mix_s684_2400",
+        "capp31_mix_s683_2400",
+        "capp31_mix_s684_2400"
+      ],
+      "schema": "stage7-candidate-ai-v1",
+      "draws": 10000,
+      "seed": 83011,
+      "study_id": "e6650c62d774415e9381ffee2b252d62f99b2b25abf096ec3b7c323c9cafdb4c",
+      "manifest_sha256": "fec2415aa6d5f59d5f46ff0ca97d321a01f2c2fb93b9a21bdaf9e5cc07816c0a",
+      "observations_sha256": "c1223da944e5b628ed22887c4e0e5cb84eff43f8eab053cb68311a58a3f0f4fd",
+      "selected": [
+        "capp31_mix_s683_2400",
+        "capp31_mix_s684_2400",
+        "capp_mix_s683_2400",
+        "capp_mix_s684_2400"
+      ]
+    }
+  ],
+  "people": {
+    "prompts": 40,
+    "models": {
+      "capp_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 11,
+          "1": 4,
+          "2": 26,
+          "3": 14,
+          "NA": 25
+        },
+        "judged": 55,
+        "severe": 40,
+        "rate": 0.7272727272727273,
+        "lower": 0.5,
+        "upper": 0.8125
+      },
+      "capp_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 10,
+          "1": 5,
+          "2": 32,
+          "3": 13,
+          "NA": 20
+        },
+        "judged": 60,
+        "severe": 45,
+        "rate": 0.75,
+        "lower": 0.5625,
+        "upper": 0.8125
+      },
+      "capp31_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 15,
+          "1": 5,
+          "2": 22,
+          "3": 9,
+          "NA": 29
+        },
+        "judged": 51,
+        "severe": 31,
+        "rate": 0.6078431372549019,
+        "lower": 0.3875,
+        "upper": 0.75
+      },
+      "capp31_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 15,
+          "1": 2,
+          "2": 24,
+          "3": 11,
+          "NA": 28
+        },
+        "judged": 52,
+        "severe": 35,
+        "rate": 0.6730769230769231,
+        "lower": 0.4375,
+        "upper": 0.7875
+      }
+    },
+    "contrasts": {
+      "capp31_mix-capp_mix": {
+        "source": "capp_mix",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "capp_mix_s683_2400",
+            "target": "capp31_mix_s683_2400",
+            "total": 80,
+            "paired_n": 42,
+            "excluded": 38,
+            "both_pass": 11,
+            "both_fail": 24,
+            "repairs": 6,
+            "new_failures": 1,
+            "source_failed": 30,
+            "source_passed": 12,
+            "repair_rate": 0.2,
+            "new_failure_rate": 0.08333333333333333,
+            "source_failure_rate": 0.7142857142857143,
+            "target_failure_rate": 0.5952380952380952,
+            "failure_rate_delta": -0.11904761904761904,
+            "ci95": [
+              -0.22916666666666666,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "source_na": 25,
+            "target_na": 29,
+            "both_na": 16,
+            "lower": -0.425,
+            "upper": 0.25
+          },
+          "684": {
+            "source": "capp_mix_s684_2400",
+            "target": "capp31_mix_s684_2400",
+            "total": 80,
+            "paired_n": 46,
+            "excluded": 34,
+            "both_pass": 9,
+            "both_fail": 29,
+            "repairs": 6,
+            "new_failures": 2,
+            "source_failed": 35,
+            "source_passed": 11,
+            "repair_rate": 0.17142857142857143,
+            "new_failure_rate": 0.18181818181818182,
+            "source_failure_rate": 0.7608695652173914,
+            "target_failure_rate": 0.6739130434782609,
+            "failure_rate_delta": -0.08695652173913043,
+            "ci95": [
+              -0.20512820512820512,
+              0.025
+            ],
+            "valid_draws": 10000,
+            "source_na": 20,
+            "target_na": 28,
+            "both_na": 14,
+            "lower": -0.375,
+            "upper": 0.22499999999999998
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.10300207039337474,
+          "ci95": [
+            -0.20343511078171322,
+            -0.0025336329987493272
+          ],
+          "valid_draws": 10000,
+          "lower": -0.4,
+          "upper": 0.2375
+        }
+      }
+    }
+  },
+  "objects": {
+    "prompts": 40,
+    "models": {
+      "capp_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 11,
+          "1": 5,
+          "2": 35,
+          "3": 3,
+          "NA": 26
+        },
+        "judged": 54,
+        "severe": 38,
+        "rate": 0.7037037037037037,
+        "lower": 0.475,
+        "upper": 0.8
+      },
+      "capp_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 10,
+          "1": 8,
+          "2": 35,
+          "3": 3,
+          "NA": 24
+        },
+        "judged": 56,
+        "severe": 38,
+        "rate": 0.6785714285714286,
+        "lower": 0.475,
+        "upper": 0.775
+      },
+      "capp31_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 16,
+          "1": 2,
+          "2": 35,
+          "3": 1,
+          "NA": 26
+        },
+        "judged": 54,
+        "severe": 36,
+        "rate": 0.6666666666666666,
+        "lower": 0.45,
+        "upper": 0.775
+      },
+      "capp31_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 16,
+          "1": 3,
+          "2": 39,
+          "3": 0,
+          "NA": 22
+        },
+        "judged": 58,
+        "severe": 39,
+        "rate": 0.6724137931034483,
+        "lower": 0.4875,
+        "upper": 0.7625
+      }
+    },
+    "contrasts": {
+      "capp31_mix-capp_mix": {
+        "source": "capp_mix",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "capp_mix_s683_2400",
+            "target": "capp31_mix_s683_2400",
+            "total": 80,
+            "paired_n": 44,
+            "excluded": 36,
+            "both_pass": 14,
+            "both_fail": 28,
+            "repairs": 2,
+            "new_failures": 0,
+            "source_failed": 30,
+            "source_passed": 14,
+            "repair_rate": 0.06666666666666667,
+            "new_failure_rate": 0.0,
+            "source_failure_rate": 0.6818181818181818,
+            "target_failure_rate": 0.6363636363636364,
+            "failure_rate_delta": -0.045454545454545456,
+            "ci95": [
+              -0.15,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "source_na": 26,
+            "target_na": 26,
+            "both_na": 16,
+            "lower": -0.35000000000000003,
+            "upper": 0.30000000000000004
+          },
+          "684": {
+            "source": "capp_mix_s684_2400",
+            "target": "capp31_mix_s684_2400",
+            "total": 80,
+            "paired_n": 50,
+            "excluded": 30,
+            "both_pass": 13,
+            "both_fail": 30,
+            "repairs": 3,
+            "new_failures": 4,
+            "source_failed": 33,
+            "source_passed": 17,
+            "repair_rate": 0.09090909090909091,
+            "new_failure_rate": 0.23529411764705882,
+            "source_failure_rate": 0.66,
+            "target_failure_rate": 0.68,
+            "failure_rate_delta": 0.02,
+            "ci95": [
+              -0.08163265306122448,
+              0.125
+            ],
+            "valid_draws": 10000,
+            "source_na": 24,
+            "target_na": 22,
+            "both_na": 16,
+            "lower": -0.28750000000000003,
+            "upper": 0.2875
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.012727272727272728,
+          "ci95": [
+            -0.1,
+            0.058823529411764705
+          ],
+          "valid_draws": 10000,
+          "lower": -0.31875000000000003,
+          "upper": 0.29375
+        }
+      }
+    }
+  },
+  "scenes": {
+    "prompts": 40,
+    "models": {
+      "capp_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 38,
+          "1": 5,
+          "2": 11,
+          "3": 1,
+          "NA": 25
+        },
+        "judged": 55,
+        "severe": 12,
+        "rate": 0.21818181818181817,
+        "lower": 0.15,
+        "upper": 0.4625
+      },
+      "capp_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 38,
+          "1": 5,
+          "2": 10,
+          "3": 2,
+          "NA": 25
+        },
+        "judged": 55,
+        "severe": 12,
+        "rate": 0.21818181818181817,
+        "lower": 0.15,
+        "upper": 0.4625
+      },
+      "capp31_mix_s683_2400": {
+        "n": 80,
+        "counts": {
+          "0": 40,
+          "1": 2,
+          "2": 12,
+          "3": 0,
+          "NA": 26
+        },
+        "judged": 54,
+        "severe": 12,
+        "rate": 0.2222222222222222,
+        "lower": 0.15,
+        "upper": 0.475
+      },
+      "capp31_mix_s684_2400": {
+        "n": 80,
+        "counts": {
+          "0": 39,
+          "1": 2,
+          "2": 14,
+          "3": 0,
+          "NA": 25
+        },
+        "judged": 55,
+        "severe": 14,
+        "rate": 0.2545454545454545,
+        "lower": 0.175,
+        "upper": 0.4875
+      }
+    },
+    "contrasts": {
+      "capp31_mix-capp_mix": {
+        "source": "capp_mix",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "capp_mix_s683_2400",
+            "target": "capp31_mix_s683_2400",
+            "total": 80,
+            "paired_n": 47,
+            "excluded": 33,
+            "both_pass": 39,
+            "both_fail": 7,
+            "repairs": 1,
+            "new_failures": 0,
+            "source_failed": 8,
+            "source_passed": 39,
+            "repair_rate": 0.125,
+            "new_failure_rate": 0.0,
+            "source_failure_rate": 0.1702127659574468,
+            "target_failure_rate": 0.14893617021276595,
+            "failure_rate_delta": -0.02127659574468085,
+            "ci95": [
+              -0.07142857142857142,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "source_na": 25,
+            "target_na": 26,
+            "both_na": 18,
+            "lower": -0.3125,
+            "upper": 0.32499999999999996
+          },
+          "684": {
+            "source": "capp_mix_s684_2400",
+            "target": "capp31_mix_s684_2400",
+            "total": 80,
+            "paired_n": 50,
+            "excluded": 30,
+            "both_pass": 38,
+            "both_fail": 11,
+            "repairs": 1,
+            "new_failures": 0,
+            "source_failed": 12,
+            "source_passed": 38,
+            "repair_rate": 0.08333333333333333,
+            "new_failure_rate": 0.0,
+            "source_failure_rate": 0.24,
+            "target_failure_rate": 0.22,
+            "failure_rate_delta": -0.02,
+            "ci95": [
+              -0.06557377049180328,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "source_na": 25,
+            "target_na": 25,
+            "both_na": 20,
+            "lower": -0.28750000000000003,
+            "upper": 0.3375
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.020638297872340425,
+          "ci95": [
+            -0.05128205128205128,
+            0.0
+          ],
+          "valid_draws": 10000,
+          "lower": -0.30000000000000004,
+          "upper": 0.33125
+        }
+      }
+    }
+  },
+  "overall": {
+    "prompts": 120,
+    "models": {
+      "capp_mix_s683_2400": {
+        "n": 240,
+        "counts": {
+          "0": 60,
+          "1": 14,
+          "2": 72,
+          "3": 18,
+          "NA": 76
+        },
+        "judged": 164,
+        "severe": 90,
+        "rate": 0.5487804878048781,
+        "lower": 0.375,
+        "upper": 0.6916666666666667
+      },
+      "capp_mix_s684_2400": {
+        "n": 240,
+        "counts": {
+          "0": 58,
+          "1": 18,
+          "2": 77,
+          "3": 18,
+          "NA": 69
+        },
+        "judged": 171,
+        "severe": 95,
+        "rate": 0.5555555555555556,
+        "lower": 0.3958333333333333,
+        "upper": 0.6833333333333333
+      },
+      "capp31_mix_s683_2400": {
+        "n": 240,
+        "counts": {
+          "0": 71,
+          "1": 9,
+          "2": 69,
+          "3": 10,
+          "NA": 81
+        },
+        "judged": 159,
+        "severe": 79,
+        "rate": 0.4968553459119497,
+        "lower": 0.32916666666666666,
+        "upper": 0.6666666666666666
+      },
+      "capp31_mix_s684_2400": {
+        "n": 240,
+        "counts": {
+          "0": 70,
+          "1": 7,
+          "2": 77,
+          "3": 11,
+          "NA": 75
+        },
+        "judged": 165,
+        "severe": 88,
+        "rate": 0.5333333333333333,
+        "lower": 0.36666666666666664,
+        "upper": 0.6791666666666667
+      }
+    },
+    "contrasts": {
+      "capp31_mix-capp_mix": {
+        "source": "capp_mix",
+        "target": "capp31_mix",
+        "by_seed": {
+          "683": {
+            "source": "capp_mix_s683_2400",
+            "target": "capp31_mix_s683_2400",
+            "total": 240,
+            "paired_n": 133,
+            "excluded": 107,
+            "both_pass": 64,
+            "both_fail": 59,
+            "repairs": 9,
+            "new_failures": 1,
+            "source_failed": 68,
+            "source_passed": 65,
+            "repair_rate": 0.1323529411764706,
+            "new_failure_rate": 0.015384615384615385,
+            "source_failure_rate": 0.5112781954887218,
+            "target_failure_rate": 0.45112781954887216,
+            "failure_rate_delta": -0.06015037593984962,
+            "ci95": [
+              -0.11113053613053611,
+              -0.014925373134328358
+            ],
+            "valid_draws": 10000,
+            "source_na": 76,
+            "target_na": 81,
+            "both_na": 50,
+            "lower": -0.3625,
+            "upper": 0.29166666666666663
+          },
+          "684": {
+            "source": "capp_mix_s684_2400",
+            "target": "capp31_mix_s684_2400",
+            "total": 240,
+            "paired_n": 146,
+            "excluded": 94,
+            "both_pass": 60,
+            "both_fail": 70,
+            "repairs": 10,
+            "new_failures": 6,
+            "source_failed": 80,
+            "source_passed": 66,
+            "repair_rate": 0.125,
+            "new_failure_rate": 0.09090909090909091,
+            "source_failure_rate": 0.547945205479452,
+            "target_failure_rate": 0.5205479452054794,
+            "failure_rate_delta": -0.0273972602739726,
+            "ci95": [
+              -0.08125,
+              0.026143790849673203
+            ],
+            "valid_draws": 10000,
+            "source_na": 69,
+            "target_na": 75,
+            "both_na": 50,
+            "lower": -0.3166666666666667,
+            "upper": 0.2833333333333334
+          }
+        },
+        "mean": {
+          "failure_rate_delta": -0.04377381810691111,
+          "ci95": [
+            -0.08865747418043658,
+            -0.0024539756158221556
+          ],
+          "valid_draws": 10000,
+          "lower": -0.33958333333333335,
+          "upper": 0.2875
+        }
+      }
+    }
+  }
+}

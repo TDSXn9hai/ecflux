@@ -109,6 +109,29 @@ class CachedLatentDataset(Dataset):
         return torch.load(path, map_location="cpu", weights_only=False)
 
 
+class FixedMixDataset(Dataset):
+    """Pair one control epoch with a fixed set of synthetic substitutions."""
+
+    def __init__(self, roots, seed):
+        if len(roots) != 2:
+            raise ValueError("fixed mix expects a real and a synthetic cache")
+        self.base, self.extra = (CachedLatentDataset(r) for r in roots)
+        n, m = len(self.base), len(self.extra)
+        if n % (5 * m):
+            raise ValueError("20% replacement must be a multiple of the synthetic pool size")
+        rng = random.Random(seed)
+        positions = rng.sample(range(n), n // 5)
+        picks = list(range(m)) * (n // (5 * m))
+        rng.shuffle(picks)
+        self.slots = dict(zip(positions, picks))
+
+    def __len__(self):
+        return len(self.base)
+
+    def __getitem__(self, i):
+        return self.extra[self.slots[i]] if i in self.slots else self.base[i]
+
+
 def collate_cached(batch: list[dict]) -> dict:
     out = {"caption": [b["caption"] for b in batch], "latents": torch.stack([b["latents"] for b in batch])}
     for k in ("prompt_embeds", "teacher_prompt_embeds"):
@@ -167,6 +190,8 @@ def build_train_data(cfg: dict, device, dtype, teacher_pipeline: str | None = No
     d = cfg["data"]
     mode = d.get("mode", "cache")
     if mode == "cache":
+        if d.get("fixed_mix_seed") is not None:
+            return FixedMixDataset(d["cache_dirs"], d["fixed_mix_seed"]), None, collate_cached
         return CachedLatentDataset(d["cache_dirs"], d.get("mix_ratios")), None, collate_cached
     if mode != "online":
         raise ValueError(f"unknown data.mode {mode}")

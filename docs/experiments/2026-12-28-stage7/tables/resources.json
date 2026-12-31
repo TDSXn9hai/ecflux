@@ -1,0 +1,94 @@
+{
+  "gpu": {
+    "source": "gpu.csv",
+    "sha256": "1342003c4a3dc5328f3d42d2ec39df7d209a8ecbc7a90762cf5a49cc1621dabf",
+    "start_beijing": "2026-12-28T14:25:18.242963+08:00",
+    "end_beijing": "2026-12-31T09:11:30.081851+08:00",
+    "samples": 23301,
+    "min_gap_seconds": 10.16211,
+    "max_gap_seconds": 11.139837,
+    "gap_limit_seconds": 35,
+    "gaps_over_limit": 0,
+    "mean_util_pct": 96.24251105102785,
+    "zero_filled_mean_util_pct": 90.8284301102957,
+    "per_gpu": [
+      {
+        "gpu": 0,
+        "mean_util_pct": 96.49886270975495,
+        "run_positive_samples": 21788,
+        "run_positive_fraction": 0.9350671644993777,
+        "zero_filled_mean_util_pct": 90.23526887258058
+      },
+      {
+        "gpu": 1,
+        "mean_util_pct": 96.4753444058195,
+        "run_positive_samples": 21542,
+        "run_positive_fraction": 0.9245096776962363,
+        "zero_filled_mean_util_pct": 89.16050813269817
+      },
+      {
+        "gpu": 2,
+        "mean_util_pct": 96.66615166731042,
+        "run_positive_samples": 21610,
+        "run_positive_fraction": 0.9274280073816574,
+        "zero_filled_mean_util_pct": 89.63812711900776
+      },
+      {
+        "gpu": 3,
+        "mean_util_pct": 96.32290459636926,
+        "run_positive_samples": 21865,
+        "run_positive_fraction": 0.9383717437019871,
+        "zero_filled_mean_util_pct": 90.46663233337625
+      },
+      {
+        "gpu": 4,
+        "mean_util_pct": 96.01154456890262,
+        "run_positive_samples": 23014,
+        "run_positive_fraction": 0.9876829320630016,
+        "zero_filled_mean_util_pct": 95.03763786961933
+      },
+      {
+        "gpu": 5,
+        "mean_util_pct": 95.96189004763744,
+        "run_positive_samples": 22144,
+        "run_positive_fraction": 0.9503454787348182,
+        "zero_filled_mean_util_pct": 91.16342646238358
+      },
+      {
+        "gpu": 6,
+        "mean_util_pct": 96.2459980258358,
+        "run_positive_samples": 22682,
+        "run_positive_fraction": 0.9734346165400627,
+        "zero_filled_mean_util_pct": 93.75850821853139
+      },
+      {
+        "gpu": 7,
+        "mean_util_pct": 95.75739238659285,
+        "run_positive_samples": 21244,
+        "run_positive_fraction": 0.9117205270160079,
+        "zero_filled_mean_util_pct": 87.1673318741685
+      }
+    ],
+    "run_above_used_card_samples": 139,
+    "longest_all_zero": {
+      "start_beijing": "2026-12-29T11:16:27.054757+08:00",
+      "end_beijing": "2026-12-29T11:43:38.725292+08:00",
+      "samples": 160,
+      "minutes": 27.194508916666667
+    }
+  },
+  "hardlinks": {
+    "source": "disk/saved.jsonl",
+    "sha256": "4e6d1ef25afe56047f8cccf83c0d1aa5e0a642f8e33e15c85cc0b9a99b3655f9",
+    "groups": 62,
+    "saved_bytes": 368337145856,
+    "saved_GiB": 343.04069900512695
+  },
+  "notes": {
+    "sampling": "整机利用率含占卡进程。先对每次采样的八卡取均值，再对各次采样等权平均。均值和比例均未按时长加权，非等间隔采样时不能精确换算为时间占比。",
+    "reference": "逐卡在项目显存 `run_MiB` 为正时保留整卡利用率，否则按 0 计。每卡对全部样本取均值，再对八卡等权平均得到整机参考均值。同卡其他进程也可能贡献负载，不能据此推算项目独占计算时间。",
+    "continuity": "相邻采样间隔超过 35 秒即断开。时长取段内首末采样时间之差，单点计 0 分钟。起止仅精确到采样点，无法判断两次采样之间的状态。",
+    "hardlinks": "按 `run` 和 `snapshot` 分组，累加 `bytes` 中各文件的节省字节数，1 GiB = 2³⁰ 字节。这两份记录无法确定磁盘剩余空间的最低值。",
+    "memory": "整卡与项目显存分两次查询，有 139 个卡次的 `run_MiB` 高于 `used_MiB`，按原始读数计入。"
+  }
+}
